@@ -1,533 +1,455 @@
-```{=html}
-<style>
-/* Jessica's section only: clip frames and figure labels. Prefixed .jj- so nothing leaks into other sections. */
-.reveal .jj-clip { display: block; width: 100%; height: auto; border: 1px solid #3a3b40; border-radius: 4px; background: #15161a; }
-.reveal .jj-side { font-size: 0.62em; line-height: 1.4; }
-.reveal .jj-side p { margin: 0 0 0.6em; }
-.reveal .jj-side blockquote { font-size: 1em; margin: 0 0 0.6em; }
-.reveal .jj-fails { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6em; margin: 0.3em 0 0.2em; }
-.reveal .jj-fail { position: relative; background: #1d1e23; border: 1px solid #3a3b40; border-radius: 4px; padding: 0.3em; }
-.reveal .jj-fail img { display: block; width: 100%; height: 250px; object-fit: contain; margin: 0; }
-.reveal .jj-fail .jj-name { font-size: 0.5em; color: #9a958a; text-align: center; margin-top: 0.2em; }
-.reveal .jj-fail .jj-x { position: absolute; left: 0.3em; right: 0.3em; top: 40%; text-align: center; font: 600 22px/1.3 system-ui, sans-serif; color: #f3ead3; background: rgba(192, 103, 79, 0.92); border-radius: 3px; padding: 0.25em 0.4em; }
-.reveal .jj-when { display: inline-block; min-width: 6.2em; color: #c9a227; font-family: Georgia, serif; }
-.reveal .jj-days { color: #8a857a; text-decoration: line-through; }
-.reveal .jj-map { position: absolute; top: -1.15em; left: 0; display: flex; gap: 0.35em; font: 600 13px/1 system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
-.reveal .jj-map span { color: #6f6a60; border: 1px solid #3a3b40; border-radius: 3px; padding: 0.3em 0.55em; }
-.reveal .jj-map span.on { color: #15161a; background: #c9a227; border-color: #c9a227; }
-.reveal .jj-agenda { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5em; margin-top: 1.2em; font-size: 0.6em; }
-.reveal .jj-agenda div { background: #1d1e23; border: 1px solid #3a3b40; border-top: 3px solid #c9a227; border-radius: 4px; padding: 0.5em 0.7em; }
-.reveal .jj-agenda b { display: block; color: #c9a227; font-family: Georgia, serif; font-size: 1.4em; font-weight: 400; }
-.reveal .jj-agenda span { color: #d9d3c4; }
-.reveal .jj-chips span { white-space: nowrap; }
-.reveal .jj-side .stat .num { font-size: 1.9em; }
-.reveal .jj-side .stat .lbl { font-size: 0.88em; line-height: 1.35; }
-.reveal .jj-side .def { font-size: 0.95em; }
-.reveal section[id^="jessica-"] .caption { display: block; line-height: 1.35; }
-.reveal .jj-img { display: block; width: 100%; height: auto; border: 1px solid #3a3b40; border-radius: 4px; margin: 0; }
-</style>
-```
+## Visualization as a research method {#jessica-divider .divider label="Section 2 of 4"}
 
-## {#jessica-divider}
+Jessica Jack, PhD Student
 
-[Jessica Jack<span class="gold">Getting started, and visualization as a research method</span>]{.divider-name}
+::: {.route}
+In this section:
 
-```{=html}
-<div class="jj-agenda">
-  <div><b>1</b><span>Starting point: no coding experience</span></div>
-  <div><b>2</b><span>Method: build a visualization, look, change it, repeat</span></div>
-  <div><b>3</b><span>Results: what the visualizations showed</span></div>
-  <div><b>4</b><span>Checking: failures, and testing what I saw</span></div>
-</div>
-```
-
-::: notes
-0. I'm a PhD student in History at USask, supervised by Jim. My research asks how Saskatchewan's network of settlements turned Indigenous land into private property between 1880 and 1930. This section is about how I got started, and how making visualizations became my research method. Read the four parts out loud. The same four labels sit at the top of every slide in this section.
+::: {.stop}
+Starting point
 :::
-
-## Where I started: three datasets, no coding {#jessica-start}
-
-```{=html}
-<div class="jj-map"><span class="on">1 Starting point</span><span>2 Method</span><span>3 Results</span><span>4 Checking</span></div>
-```
-
-My question: how did Saskatchewan's settlements relate to First Nations losing their land, 1880–1921? That needed **three datasets that had never been joined**:
-
-::: {.cards}
-::: {.card .accent}
-[Compiled by hand, summer 2025]{.kicker}
-
-#### A knowledge graph
-
-409 of the 429 urban municipalities in the 1921 census, built from more than 200 community-written local histories.
+::: {.stop}
+Method
 :::
-
-::: {.card}
-[GEORIA project, U of Toronto]{.kicker}
-
-#### Railway GIS
-
-Historical Canadian Railroads: every line, with its company and construction date.
+::: {.stop}
+Results
 :::
-
-::: {.card}
-[Mapping Settler Colonialism]{.kicker}
-
-#### Reserve surrenders
-
-54 surrendered parcels on 42 reserves, compiled by Ashley Rabbitskin and Julian Rioux.
+::: {.stop}
+Checking
 :::
-:::
-
-[Before 9 January 2026, I had never written code.]{.gold style="font-family: Georgia, serif; font-size: 1.05em;"}
-
-::: notes
-0–1. My background is anthropology: a BA, then an MA in medical anthropology. I came to history through mapping on the Sakitawak Traditional Land Use Study in 2024, where Ben Hoy taught me historical GIS software.
-
-I spent summer 2025 in archives and local history collections documenting when and how each settlement was established. I didn't realize at the time that the spreadsheet I was building was a knowledge graph. Jacob will come back to that.
-
-The three datasets were in different formats, at different scales, and built for different purposes. The interesting questions needed all three together. Getting them to talk to each other needed data engineering skills I didn't have.
-
-Sources: working paper (Jack 2026, *Working Papers in Critical Search* 003, doi:10.5281/zenodo.20706174), "The Constraints" and "Code and Data Availability." Before January 9 I had not coded, apart from some basic HTML.
-:::
-
-## Ten days from first prompt to public map {#jessica-timeline .motion}
-
-```{=html}
-<div class="jj-map"><span class="on">1 Starting point</span><span>2 Method</span><span>3 Results</span><span>4 Checking</span></div>
-```
-
-```{=html}
-<div class="motion-card rise" data-at="400"><span class="jj-when">Summer 2025</span> Three months in archives: a spreadsheet of 409 settlements</div>
-<div class="motion-card alt rise" data-at="1400"><span class="jj-when">9 Jan 2026</span> First session: <i>"I have my knowledge graph and the Historical Canadian Railroads GIS data, and I want to understand how they connect. Can you help me see that?"</i></div>
-<div class="motion-card rise" data-at="2800"><span class="jj-when">19 Jan</span> Interactive maps <b>public on GitHub</b></div>
-<div class="motion-card rise" data-at="3800"><span class="jj-when">16 Mar</span> 25th visualization: the Economic Hierarchy map</div>
-<div class="motion-card rise" data-at="4800"><span class="jj-when">1 Jun</span> Canadian Historical Association: "Unmaking the Prairies" (with Jim)</div>
-<div class="motion-card rise" data-at="5700"><span class="jj-when">15 Jun</span> Working paper: <i>What Became Possible</i></div>
-<p class="motion-caption rise" data-at="6900"><span class="gold">Ten days</span> from my first prompt to a public, interactive map.</p>
-```
-
-::: notes
-1–2. Animated, about 7 seconds. The first prompt is quoted word for word from the working paper.
-
-Dates come from the git histories. The `KnowledgeGraph` repository's first commit, and the `ClaudeCode` folder, are both from 9 January 2026. `Sask_Railway_Visualizations` was first committed and published on 19 January 2026. `economic_hierarchy.html` was added on 16 March 2026, the 25th HTML visualization in that repository. The CHA presentation and the working paper date (15 June 2026) are from my CV and the paper.
-:::
-
-## Skills flattening: what one person can now build {#jessica-flattening}
-
-```{=html}
-<div class="jj-map"><span class="on">1 Starting point</span><span>2 Method</span><span>3 Results</span><span>4 Checking</span></div>
-```
-
-::: {.def}
-[Skills flattening]{.def-term}
-The gap between knowing a computer *could* do a task and being able to make it do it has narrowed. I could work in plain English with a coding agent, so I was no longer waiting on someone else's time or skills.
-:::
-
-::: {.stats}
-::: {.stat}
-[$30 CAD]{.num}
-[a month: a Claude Pro subscription]{.lbl}
-:::
-
-::: {.stat}
-[1 laptop]{.num}
-[an ordinary consumer laptop; no high-performance computing]{.lbl}
-:::
-
-::: {.stat}
-[Mid-tier]{.num}
-[Claude Sonnet, not the largest model]{.lbl}
-:::
-:::
-
-What I built from that starting point:
-
-::: {.chips .jj-chips}
-[a Neo4j knowledge graph]{.hit} [25 interactive visualizations]{.hit} [two public websites]{.c} [entity extraction from 142 local histories]{.c} [6,061 people linked across court records]{.c}
 :::
 
 ::: notes
-2–3. This is the core of "skills flattening." Each of these used to need a programmer, a web developer or a data team.
+0. I'm a PhD student in History at USask, supervised by Jim. My research asks how Saskatchewan's network of settlements turned Indigenous land into private property between 1880 and 1930. This section is about how I got started with no coding experience, and how making visualizations became my research method. Read the four parts out loud; the same four words sit above every slide title in this section.
 
-Sources: the working paper's "Computational Resources" section (Pro subscription, $20 USD / $30 CAD a month; Claude Sonnet, claude-sonnet-4-5 then claude-sonnet-4-6; a consumer laptop, no HPC). Counts: 25 HTML visualizations in `Sask_Railway_Visualizations`; the public sites are Sask_Railway_Visualizations and Sask_Community_Sources on jjax07.github.io; 142 books in `OCR_NER/README.md`; 6,061 people in `Summer_JP_Work/README.md` (`Stable_ID_Roster_v6.csv`).
+Structure and wording from my template (`Do Better, Not More Template.pptx`, slide 2).
+:::
+
+## Ten days to a public map {#jessica-timeline .timeline label="Starting point"}
+
+::: {.route}
+::: {.stop}
+Summer 2025
+
+Three months\
+in archives:\
+a spreadsheet listing\
+409 settlements
+:::
+::: {.stop}
+9 Jan 2026
+
+First prompt,\
+no coding experience
+:::
+::: {.stop}
+19 Jan 2026
+
+First interactive map public on GitHub
+:::
+::: {.stop}
+16 Mar 2026
+
+25th interactive visualization
+:::
+:::
+
+::: notes
+0–1. I spent summer 2025 in archives and local history collections, documenting when and how each settlement was established, from more than 200 local history books. I didn't realize at the time that the spreadsheet I was building was a knowledge graph. Jacob will come back to that.
+
+On 9 January 2026 I typed my first prompt: "I have my knowledge graph and the Historical Canadian Railroads GIS data, and I want to understand how they connect. Can you help me see that?" Ten days later the first interactive maps were public.
+
+Sources: working paper (Jack 2026, *Working Papers in Critical Search* 003, doi:10.5281/zenodo.20706174) for the summer and the first prompt. Dates from the git histories: `KnowledgeGraph` first commit and the `ClaudeCode` folder, 9 January 2026; `Sask_Railway_Visualizations` first commit and publication, 19 January 2026; `economic_hierarchy.html`, the 25th HTML visualization in that repository, 16 March 2026. Stations are evenly spaced; they don't imply a time scale.
+:::
+
+## No programmer required {#jessica-flattening .definition .img-right label="Starting point"}
+
+::: {.define}
+Skills flattening
+
+The gap between knowing\
+a computer could do a task\
+and being able to make it\
+do it has narrowed.
+
+[For example:\
+I worked in plain English with a coding agent, so I no longer waited on someone else's time or skills.]{.second}
+:::
+
+::: {.img-col .contain}
+![](images/jessica/aberdeen-fire-insurance-1910.jpg){fig-alt="Fire insurance map of Aberdeen, Saskatchewan, 1910: a hand-drawn plan of the town's lots and buildings"}
+:::
+
+::: notes
+1–2. A few years ago we'd often meet tasks we knew a computer could do, but that would take weeks of broken code and searching for fixes. Nobody had those weeks, so the projects were deferred. That gap is what has narrowed. I'm not gated by other people's capacity.
+
+Sources: rough notes ("Skills flattening," "Not being gated by other peoples' capacity," "Breaking silos"); working paper, "The Constraints."
+
+Image: fire insurance map of Aberdeen, 1910 (Library and Archives Canada; `KnowledgeGraph/Fire_Insurance_Map_Analysis/Maps/Aberdeen_FIM_1910.jpg`). I read and transcribed fire insurance maps for 26 Saskatchewan settlements myself; the coding agent helped me parse those transcriptions and add them to the typology analysis (`parse_fima_docs.py`, `FIMA_Typology_Synthesis.md`, April 2026). Reading the maps took a historian's eye; getting them into the analysis no longer needed a programmer.
+:::
+
+## Minimal tools, maximum build {#jessica-resources .text .img-right label="Starting point"}
+
+::: {.lists}
+::: {}
+With:
+
+- $30 CAD a month: Claude Pro
+- A mid-tier model
+- An ordinary laptop
+:::
+::: {}
+I could make:
+
+- A knowledge graph\
+  of 406,697 nodes
+- 25 interactive visualizations
+- 6,061 people linked across court records
+:::
+:::
+
+::: {.img-col .stack}
+![](images/jessica/one-hour-corridor-poster.jpg){fig-alt="One-Hour Railway Corridor from Saskatoon"}
+
+![](images/jessica/network-graph-poster.jpg){fig-alt="Railway Network Graph, network view"}
+
+![](images/jessica/economic-hierarchy-poster.jpg){fig-alt="Economic Hierarchy map of Saskatchewan, 1921"}
+:::
+
+::: notes
+2–3. This is skills flattening in practice. Each of these used to need a programmer, a web developer or a data team.
 
 The mid-tier model mattered: Sonnet is more prone to easy but incorrect solutions, so I had to check outputs closely. Usage limits made me plan each session deliberately. That rigour became part of the method.
+
+Sources: wording follows my template, slide 3. The working paper's "Computational Resources" section: Claude Pro at $20 USD / $30 CAD a month; Claude Sonnet (claude-sonnet-4-5, then claude-sonnet-4-6 from 16 February 2026); a consumer laptop, no high-performance computing. Knowledge graph: 406,697 nodes and 1,352,713 relationships, counted from my local Neo4j on 13 November 2026. 25 HTML visualizations in `Sask_Railway_Visualizations`. 6,061 people across 12,521 Justice of the Peace appointments, linked to sentencing records (`Summer_JP_Work/README.md`, `Stable_ID_Roster_v6.csv`).
+
+Images: final frames of three of the clips in this section (One-Hour Corridor, Network Graph, Economic Hierarchy), all from jjax07.github.io/Sask_Railway_Visualizations.
 :::
 
-## Before: each new version of a map took days {#jessica-old}
+## Iteration got cheap {#jessica-days .comparison .img-right label="Method"}
 
-```{=html}
-<div class="jj-map"><span>1 Starting point</span><span class="on">2 Method</span><span>3 Results</span><span>4 Checking</span></div>
-```
+::: {.lists}
+::: {}
+Before: days
 
-> GIS software could map the data, but this software limited the kinds of questions I could ask.
+- The software\
+  sets the output,\
+  as in ArcGIS
+- Each change\
+  is made by hand
+:::
+::: {}
+Now: minutes
 
-::: {.cards}
-::: {.card}
-[Constraint 1]{.kicker}
-
-#### Translation
-
-Three datasets in different formats, scales and purposes. Joining them needed a data engineer, or a lot of my time.
+- I describe the change in plain English
+- I see the new version the same afternoon
+:::
 :::
 
-::: {.card}
-[Constraint 2]{.kicker}
-
-#### Scale
-
-429 municipalities, half a province, 50 years, on an MA timeline. Case studies were possible; the bigger picture was not.
-:::
-
-::: {.card}
-[Constraint 3]{.kicker}
-
-#### Code
-
-Learning to program mid-degree would have pulled my energy away from the historical problem and toward the technical one.
-:::
+::: {.img-col}
+[TBD: image of mapping before, for example an ArcGIS screenshot]{.second}
 :::
 
 ::: notes
-3–4. With desktop GIS such as ArcGIS, the software dictated the output. Each version of a map took days, so you made few versions and rarely tried an idea you weren't already sure of. The alternatives were pre-built tools designed for other purposes, or not asking the question at all.
+3–4. We used to be stuck with what specific software would output: ArcGIS for mapping, for example. Iterating on a visualization wasn't realistic because of the work involved; each version took days. Now it takes minutes. Being able to test an idea within a session rather than across weeks changed which ideas were worth testing.
 
-Quote and the three constraints: working paper, "The Constraints."
+Sources: rough notes ("Visualizations as method"); working paper, "The Process": a question became worth pursuing "when the time cost of trying it was an afternoon rather than a month."
+
+[TBD: Jessica to find an image of the "before" way of mapping.]
 :::
 
-## Now: each new version takes minutes {#jessica-loop .motion}
+## Visualize, analyze, iterate {#jessica-cycle .cycle label="Method"}
 
-```{=html}
-<div class="jj-map"><span>1 Starting point</span><span class="on">2 Method</span><span>3 Results</span><span>4 Checking</span></div>
-```
+::: {.route}
+::: {.stop}
+Ask
 
-```{=html}
-<div class="flow">
-  <div class="node rise" data-at="300"><b>Describe</b><span>a research question, in plain English</span></div>
-  <div class="arrow" data-at="900">→</div>
-  <div class="node blue rise" data-at="1200"><b>Generate</b><span>a visualization from the data</span></div>
-  <div class="arrow" data-at="1800">→</div>
-  <div class="node rise" data-at="2100"><b>React</b><span>what works, what's missing, what's unexpected</span></div>
-  <div class="arrow" data-at="2700">→</div>
-  <div class="node rise" data-at="3000"><b>Next prompt</b><span>the reaction drives the next question</span></div>
-</div>
-<div class="loopback" data-at="3800">↺ again, and again: within one session, not across weeks</div>
-<p class="motion-caption rise" data-at="4800" style="font-size:1.1em;font-family:Georgia,serif;">Each new version: <span class="jj-days">days</span> <span class="mk" data-at="5600">minutes</span></p>
-<blockquote class="rise" data-at="6600">Being able to test an idea within a session rather than across weeks changed which ideas were worth testing.</blockquote>
-```
+a question\
+in plain English
+:::
+::: {.stop}
+Visualize
+
+the agent\
+builds a version
+:::
+::: {.stop}
+Analyze
+
+what works,\
+what's missing
+:::
+::: {.stop}
+Iterate
+
+the reaction\
+is the next prompt
+:::
+:::
+
+[Repeat]{.repeat}
 
 ::: notes
-4–5. Animated, about 7 seconds. This cycle is the basic unit of the work. A question that might have been set aside as too ambitious or too uncertain became worth pursuing when the cost of trying it was an afternoon rather than a month.
+4–5. This cycle is the basic unit of the work, and it runs many times in one session. The speed is what makes it transformative: you can test problems and outcomes at a scale accessible even to grad students.
 
-Loop wording and quote: working paper, abstract and "The Process."
+The agent did not analyze the data or produce conclusions. It translated my questions into technical specifications, converted between formats and flagged misleading approaches. Over time I learned where it fell short: its assumptions and shortcuts, and the questions it would miss. Catching those meant going deeper into the data, and that is where much of my historical thinking happened.
+
+Sources: my template's agenda ("visualize, analyze, iterate, repeat"); rough notes ("interactive, iterative way of doing the visualizations"); working paper, "The Process" and "What Claude Code Did." "Ask" is added as a first station because the cycle type needs four.
 :::
 
-## Seeing distance as railway time changed my question {#jessica-corridor}
+## Distance measured in railway time {#jessica-corridor .visual .caption-below label="Method"}
 
+::: {.vis}
 ```{=html}
-<div class="jj-map"><span>1 Starting point</span><span class="on">2 Method</span><span>3 Results</span><span>4 Checking</span></div>
-```
-
-:::: {.columns}
-::: {.column width="64%"}
-```{=html}
-<video class="jj-clip" data-autoplay muted playsinline controls poster="images/jessica/one-hour-corridor-poster.jpg">
+<video data-autoplay muted playsinline controls poster="images/jessica/one-hour-corridor-poster.jpg">
   <source src="images/jessica/one-hour-corridor.mp4" type="video/mp4">
   <source src="images/jessica/one-hour-corridor.webm" type="video/webm">
 </video>
 ```
-[One-Hour Railway Corridor from Saskatoon, 1890–1920. [Open it live](https://jjax07.github.io/Sask_Railway_Visualizations/one_hour_map.html)]{.caption}
 :::
 
-::: {.column width="36%"}
-::: {.jj-side}
-> I have lived in Saskatchewan my whole life and have experienced its distances, but seeing them in railway time rather than driving time shifted my thinking.
-
-The myth of the lone pioneer started to give way.
-
-[These places were not isolated. They were nodes in a network, and the network had a shape.]{.gold}
-:::
-:::
-::::
+[Places within one hour of Saskatoon by train, 1890–1920]{.second}
 
 ::: notes
-5–6. The clip plays by itself: Saskatoon's one-hour reach by train, 1890 to 1920. Built within days of my first session, and the first thing I pushed to GitHub to share with Jim and colleagues.
+5–6. The clip plays by itself: Saskatoon's one-hour reach by train, 1890 to 1920. I built it within days of my first session; it was the first thing I pushed to GitHub to share with Jim and colleagues.
 
-One hour means 40 km at 40 km/h, a proxy for branch-line speeds, which varied.
+"I have lived in Saskatchewan my whole life and have experienced its distances, but seeing them in railway time rather than driving time shifted my thinking." The myth of the lone pioneer gave way to something structural. These places were not isolated. They were nodes in a network, and the network had a shape.
 
-[TBD: check before the talk. In the clip's sidebar, Osler shows "132.8 km by rail" and Dalmeny "127.5 km by rail," yet both count as within one hour. The Settlement Explorer filters by actual rail distance; this map may not.]
+One hour means 40 km at 40 km/h, a proxy for branch-line speeds.
 
-Quote: working paper, "The Process." Clip recorded from the local `Sask_Railway_Visualizations` repository by `scripts/record_jessica_clips.py`.
+[TBD: check before the talk. In the clip's sidebar, Osler shows "132.8 km by rail" and Dalmeny "127.5 km by rail," yet both count as within one hour.]
+
+Sources: working paper, "The Process." Live: jjax07.github.io/Sask_Railway_Visualizations/one_hour_map.html. Clip recorded by `scripts/record_jessica_clips.py`.
 :::
 
-## A network view showed the railway junctions {#jessica-network}
+## Junctions in the railway network {#jessica-network .visual label="Method"}
 
+::: {.vis-row}
+::: {.vis}
 ```{=html}
-<div class="jj-map"><span>1 Starting point</span><span class="on">2 Method</span><span>3 Results</span><span>4 Checking</span></div>
-```
-
-:::: {.columns}
-::: {.column width="64%"}
-```{=html}
-<video class="jj-clip" data-autoplay muted playsinline controls poster="images/jessica/network-graph-poster.jpg">
+<video data-autoplay muted playsinline controls poster="images/jessica/network-graph-poster.jpg">
   <source src="images/jessica/network-graph.mp4" type="video/mp4">
   <source src="images/jessica/network-graph.webm" type="video/webm">
 </video>
 ```
-[Railway Network Graph, 1920: geographic view, then network view. [Open it live](https://jjax07.github.io/Sask_Railway_Visualizations/network_graph.html)]{.caption}
 :::
+::: {.side}
+[8 towns]{.head}
 
-::: {.column width="36%"}
-::: {.jj-side}
-This view **removes geography** and places settlements by their rail connections.
-
-Eight towns served by several railways stood out: the cities, and small places like **Nokomis** and **Biggar**.
-
-[The patterns became questions worth investigating because they became visible.]{.gold}
-:::
-:::
-::::
-
-::: notes
-6–7. The clip switches from the map to the force-directed network view, then zooms out. In the network view, settlements sit by how connected they are, not where they are.
-
-Junctions and quote: working paper, "What the Process Made Possible." Multi-railway junctions are listed in the `Sask_Railway_Visualizations` README (Saskatoon, Regina, Moose Jaw, Prince Albert, Yorkton, Weyburn, Nokomis, Biggar).
-:::
-
-## I try ideas alone, then share them with colleagues {#jessica-team}
-
-```{=html}
-<div class="jj-map"><span>1 Starting point</span><span class="on">2 Method</span><span>3 Results</span><span>4 Checking</span></div>
-```
-
-> Good AI-assisted historical research isn't a shortcut around other people's labour. It's a way of putting that labour into conversation.
-
-::: {.cards}
-::: {.card .accent}
-[August 2026]{.kicker}
-
-#### Back to ArcGIS, for colleagues
-
-I exported my code-built map's layers so colleagues could rebuild it in ArcGIS.
-
-[10,890 appointments · 34,356 sentencing records]{.fact}
-:::
-
-::: {.card}
-[Many hands]{.kicker}
-
-#### Other people's work, joined
-
-Census enumerators, elevator inspectors, postal clerks, railway historians, and 600+ local history contributors.
-:::
-
-::: {.card}
-[2026]{.kicker}
-
-#### Written up together
-
-An Active History series with Chloë Farr and Jacob Polay; an OCR benchmark with Jim, Jacob, Mark Humphries and Lianne Leddy.
+served by several railways.
 :::
 :::
 
 ::: notes
-7–8. I try things alone, fast, and then bring them to the group to workshop. The tools also cut the other way: they let me hand work back in whatever form colleagues use.
+6–7. The clip switches from the map to a network view, which places settlements by their rail connections instead of their location. Eight multi-railway junctions stood out: the cities, and less obvious places like Nokomis and Biggar.
 
-Sources: `Summer_JP_Work/ArcGIS_Colleague_Package/README.md` (built 6 August 2026; 10,890 JP appointment rows, 34,356 sentencing rows). Quote and contributors: "Not Just Farming," Active History, 14 October 2026. Working paper series: *Working Papers in Critical Search* 004 (OCR benchmark).
+The clip holds on the map for 4 seconds, then the switch to the network view plays at half speed. The patterns became questions worth investigating because they became visible.
+
+Sources: working paper, "What the Process Made Possible." The eight junctions are listed in the `Sask_Railway_Visualizations` README (Saskatoon, Regina, Moose Jaw, Prince Albert, Yorkton, Weyburn, Nokomis, Biggar). Live: network_graph.html.
+
+If time is short, skip this slide.
 :::
 
-## Three chart types failed: they hid geography {#jessica-fails .motion}
+## Try alone, then share {#jessica-team .process .img-right label="Method"}
 
-```{=html}
-<div class="jj-map"><span>1 Starting point</span><span>2 Method</span><span class="on">3 Results</span><span>4 Checking</span></div>
-```
+::: {.route}
+::: {.stop}
+Try
 
-How were the 429 settlements spread across the four commercial tiers?
+a web map\
+of JP appointments\
+and sentences
+:::
+::: {.stop}
+Workshop
 
-```{=html}
-<div class="jj-fails">
-  <div class="jj-fail"><img src="images/jessica/failed-pie.png" alt="Pie chart of settlements by commercial tier"><div class="jj-name">Pie chart</div><div class="jj-x rise" data-at="1200">✕ no geography</div></div>
-  <div class="jj-fail"><img src="images/jessica/failed-waffle.png" alt="Waffle chart of settlements by commercial tier"><div class="jj-name">Waffle chart</div><div class="jj-x rise" data-at="2200">✕ no geography</div></div>
-  <div class="jj-fail"><img src="images/jessica/failed-treemap.png" alt="Treemap of settlements by commercial tier"><div class="jj-name">Treemap</div><div class="jj-x rise" data-at="3200">✕ no geography</div></div>
-</div>
-<p class="motion-caption rise" data-at="4300">Each did what I asked, and each reduced the data to proportions. My questions were <span class="mk" data-at="5000">where</span> settlements were, <span class="mk" data-at="5500">when</span> they were founded, and <span class="mk" data-at="6000">what was around them</span>.</p>
-<p class="motion-caption rise" data-at="7000"><span class="gold">Knowing that quickly was itself a research outcome.</span> The fourth try was a map.</p>
-```
+shared with the team for feedback
+:::
+::: {.stop}
+Hand over
+
+its layers for ArcGIS,\
+so colleagues\
+could rebuild it
+:::
+:::
+
+::: {.img-col .contain}
+![](images/jessica/jp-web-map.jpg){fig-alt="Web map of Saskatchewan: Justice of the Peace appointment locations and sentencing locations as circles, with railways and reserve boundaries"}
+:::
 
 ::: notes
-8–9. Animated, about 7 seconds. These are three real early attempts, shown in the working paper as Figures 6a–c. When the cost of trying something is low, the cost of failing is low too. Recognizing a failure takes historical judgement that the output can't supply.
+7–8. One example, followed through: the Justice of the Peace map from summer 2026. I built it alone, in code, as a web map. Then I brought it to the team for feedback. Then I handed it over in the form colleagues use. The tools also let me hand work back in whatever form colleagues use. In August 2026 I exported the layers of a map I'd built in code so colleagues could rebuild it in ArcGIS: 10,890 JP appointments, 1,631 OJP appointments and 34,356 sentencing records, with reserves, municipalities and railways.
 
-[TBD for Jessica: in the published paper, the pie and waffle image files are swapped, so Figures 6a and 6b carry each other's captions. They're labelled correctly here.]
+Other hand-overs: handover repositories on USask GitLab, shared gold standards in the `history-graphrag` group (which links to Jacob's section), and co-written work: the Active History series with Chloë Farr and Jacob Polay, and the OCR benchmark working paper with Jim, Jacob, Mark Humphries and Lianne Leddy.
+
+Sources: rough notes ("Just trying things, and then being able to bring them to the wider team," "Workshopping"); `Summer_JP_Work/ArcGIS_Colleague_Package/README.md`. Image: `Summer_JP_Work/Analysis/Combined_Map_v1.html` with the JP, sentencing, railway and reserve layers on. Its background map tiles (CARTO) now need an API key and no longer load, so they are hidden in this screenshot.
 :::
 
-## A map showed four commercial tiers of settlement {#jessica-hierarchy}
+## Small villages were not farms {#jessica-hierarchy .visual label="Results"}
 
+::: {.vis-row}
+::: {.vis}
 ```{=html}
-<div class="jj-map"><span>1 Starting point</span><span>2 Method</span><span class="on">3 Results</span><span>4 Checking</span></div>
-```
-
-:::: {.columns}
-::: {.column width="64%"}
-```{=html}
-<video class="jj-clip" data-autoplay muted playsinline controls poster="images/jessica/economic-hierarchy-poster.jpg">
+<video data-autoplay muted playsinline controls poster="images/jessica/economic-hierarchy-poster.jpg">
   <source src="images/jessica/economic-hierarchy.mp4" type="video/mp4">
   <source src="images/jessica/economic-hierarchy.webm" type="video/webm">
 </video>
 ```
-[Economic Hierarchy, Saskatchewan 1921: tiers switched on from cities down to elevator sidings. [Open it live](https://jjax07.github.io/Sask_Railway_Visualizations/economic_hierarchy.html)]{.caption}
 :::
-
-::: {.column width="36%"}
-::: {.jj-side}
-Were these "urban municipalities" really urban, or just farms with a post office? The census occupations answered it.
-
-::: {.stats}
-::: {.stat}
+::: {.side}
 [79%]{.num}
-[of working residents in **farm villages** held non-farming jobs: 17,138 of 21,708 with a classifiable occupation, 1921 census]{.lbl}
-:::
-:::
 
-Grain buyers, bank clerks, blacksmiths, station agents. The typology became a central framework of my thesis.
+of working residents in farm villages had non-farming jobs.
+
+Grain buyers, bank clerks, blacksmiths, station agents.
 :::
 :::
-::::
 
 ::: notes
-9–10. The clip turns on each tier in turn: 7 cities, 39 regional hubs, 27 service towns and 356 farm villages from the 1921 census. Then come 435 grain hamlets and 69 elevator sidings from grain elevator licensing records (1911–1930). Tiers cluster in unexpected places, which pointed to forces beyond local settler demand.
+8–9. Were these "urban municipalities" really urban, or just farms with a post office? Sorted by economic function instead of size, the census answered it. The clip turns on each tier: 7 cities, 39 regional hubs, 27 service towns and 356 farm villages from the 1921 census, then 435 grain hamlets and 69 elevator sidings from grain elevator licensing records (1911–1930). That typology is now at the centre of my thesis.
 
-79%: 17,138 of 21,708 farm-village residents with a classifiable occupation (`KnowledgeGraph/analysis/NAMED_ROLES_SYNTHESIS.md`). "Agricultural" means a farming occupation title or a farming industry ("Own Farm," "Agriculture"). If someone asks about the "nine in ten" from the CHA talk: by job title alone it's nine in ten; counting farm labourers by the industry they worked in, it's four in five. Same as the Active History post, 14 October 2026.
+79%: 17,138 of 21,708 farm-village residents with a classifiable occupation (`KnowledgeGraph/analysis/NAMED_ROLES_SYNTHESIS.md`). If someone asks about "nine in ten": by job title alone it's nine in ten; counting farm labourers by the industry they worked in, it's four in five. Same figure as the Active History post, 14 October 2026.
+
+Wording follows my template, slide 4. [TBD: six tiers here (the map and clip show all six); the old draft said four.]
 :::
 
-## One student can now analyze the whole province {#jessica-scale}
+## What one student can test {#jessica-scale .big-numbers .img-right label="Results"}
 
-```{=html}
-<div class="jj-map"><span>1 Starting point</span><span>2 Method</span><span class="on">3 Results</span><span>4 Checking</span></div>
-```
+::: {.numbers}
+[429]{.num} [incorporated settlements]{.lbl}
 
-:::: {.columns}
-::: {.column width="64%"}
-```{=html}
-<video class="jj-clip" data-autoplay muted playsinline controls poster="images/jessica/railway-timeline-poster.jpg">
-  <source src="images/jessica/railway-timeline.mp4" type="video/mp4">
-  <source src="images/jessica/railway-timeline.webm" type="video/webm">
-</video>
-```
-[Railway Network Timeline, 1882–1920, by company. [Open it live](https://jjax07.github.io/Sask_Railway_Visualizations/railway_timeline.html)]{.caption}
+[933]{.num} [settlement sites]{.lbl}
+
+[760,234]{.num} [census records, 1921]{.lbl}
+
+[128]{.num} [First Nations reserves]{.lbl}
 :::
 
-::: {.column width="36%"}
-::: {.jj-side .smaller}
-::: {.stats style="flex-wrap: wrap;"}
-::: {.stat style="flex-basis: 40%;"}
-[429]{.num}
-[settlements]{.lbl}
+::: {.img-col .contain}
+![](images/jessica/settlement-network-map.jpg){fig-alt="Map of Saskatchewan's settlement network, 1911 to 1930: cities, regional hubs, service towns, farm villages, grain hamlets and elevator sidings along the railway lines"}
 :::
-
-::: {.stat style="flex-basis: 40%;"}
-[128]{.num}
-[First Nations reserves]{.lbl}
-:::
-
-::: {.stat style="flex-basis: 100%;"}
-[760,234]{.num}
-[1921 census records for Saskatchewan; 220,260 people in the 429 settlements]{.lbl}
-:::
-:::
-
-> Individual case studies were possible; the bigger picture was not.
-
-Now one grad student can hold the whole province in view.
-:::
-:::
-::::
 
 ::: notes
-10–11. The clip animates the network year by year: CPR from 1882, then QLSRSC, CNoR and GTPR. Seeing it as a sequence of events, not a fixed fact, raised new questions. When did each company's expansion speed up? Where and when did the infill happen?
+9–10. Individual case studies were possible before; the bigger picture was not. Now one graduate student can hold the whole province in view, and find patterns that only appear at that scale.
 
-Sources: 429 settlements and 128 reserves are nodes in the Neo4j knowledge graph. 760,234 rows are in `Census_Data/1921_Saskatchewan_Subset_no_names.csv`, and 220,260 Person nodes in Neo4j belong to the 429 settlements. Quote: working paper, "The Constraints."
+Sources: 429 settlements and 128 reserves are nodes in the knowledge graph. 933 settlement nodes, including 435 grain hamlets below the census (SSHRC proposal; `Elevator_Analysis`). 760,234 rows in `Census_Data/1921_Saskatchewan_Subset_no_names.csv`: all of Saskatchewan in 1921; 220,260 of them lived in the 429 settlements. Rough notes: "a scale accessible even to grad students."
+
+Image: my settlement network map (`Elevator_Analysis/map_combined_settlement_rail.py`), re-drawn for this slide without its legend and cropped to the area between North Battleford, Prince Albert and Weyburn. Red: cities; orange: regional hubs; yellow: service towns; green: farm villages; purple: grain hamlets; blue: elevator sidings.
 :::
 
-## Two visualizations did what I asked and still failed {#jessica-judgement}
+## Three visualizations that failed {#jessica-fails .side-by-side label="Checking"}
 
-```{=html}
-<div class="jj-map"><span>1 Starting point</span><span>2 Method</span><span>3 Results</span><span class="on">4 Checking</span></div>
-```
+::: {.series}
+::: {.panel .bad}
+[]{.icon-x}Pie chart
 
-:::: {.columns}
-::: {.column width="58%"}
+::: {.vis-sm}
+![](images/jessica/failed-pie.png){fig-alt="Pie chart of settlements by commercial tier"}
+:::
+
+Hid the geography
+:::
+
+::: {.panel .bad}
+[]{.icon-x}Time-warped map
+
+::: {.vis-sm}
 ```{=html}
-<video class="jj-clip" data-autoplay muted playsinline controls poster="images/jessica/time-warped-cartogram-poster.jpg">
+<video data-autoplay muted playsinline controls poster="images/jessica/time-warped-cartogram-poster.jpg">
   <source src="images/jessica/time-warped-cartogram.mp4" type="video/mp4">
   <source src="images/jessica/time-warped-cartogram.webm" type="video/webm">
 </video>
 ```
-[A time-warped map: geography redrawn by rail travel time from Saskatoon.]{.caption}
 :::
 
-::: {.column width="42%"}
-```{=html}
-<img class="jj-img" src="images/jessica/failed-heatmap.png" alt="A 429 by 429 travel-time heatmap, too dense to read">
-```
-[Travel times between all 429 settlements.]{.caption}
+Too disorienting to read
+:::
 
-::: {.jj-side style="margin-top:0.5em;"}
-Both did exactly what I asked. One was disorienting; the other was unreadable at any size.
+::: {.panel .bad}
+[]{.icon-x}Travel-time grid
 
-[Legibility is a functional requirement for a research tool, not a design preference.]{.gold}
+::: {.vis-sm}
+![](images/jessica/failed-heatmap.png){fig-alt="A 429 by 429 travel-time heatmap, too dense to read"}
+:::
+
+Unreadable at screen size
 :::
 :::
-::::
 
 ::: notes
-11–12. The time-warped map distorted Saskatchewan so that places close by rail appeared close together. A compelling idea, but even I couldn't orient myself in it. The heatmap had readable cells only at a size that didn't fit on screen; at screen size the cells were invisible. I replaced it with a tool that looks at one connection at a time.
+10–11. Three kinds of failure. The pie chart (and the waffle and treemap I tried with it) reduced the settlements to proportions; my questions were about where they were. The time-warped map (the clip plays its morph slowed down) was a compelling idea, but even I couldn't orient myself in it. The 429 × 429 grid of travel times had readable cells only at a size that didn't fit on screen; I replaced it with a tool that looks at one connection at a time.
 
-Sources: working paper, "What the Failures Made Clear" (Figures 7 and 8). Cartogram clip recorded from `demo_cartogram.html`.
+When the cost of trying something is low, the cost of failing is low too. Recognizing a failure takes historical judgement that the output can't supply.
+
+Sources: working paper, "What the Failures Made Clear" (Figures 6–8). [TBD: in the published paper the pie and waffle image files are swapped, so Figures 6a and 6b carry each other's captions.]
 :::
 
-## A pattern in a map needs a statistical test {#jessica-question}
+## How reserve land was lost {#jessica-surrender-term .definition .img-right label="Checking"}
 
-```{=html}
-<div class="jj-map"><span>1 Starting point</span><span>2 Method</span><span>3 Results</span><span class="on">4 Checking</span></div>
-```
+::: {.define}
+Reserve surrender
 
-:::: {.columns}
-::: {.column width="46%"}
-```{=html}
-<img class="jj-img" src="images/jessica/reserve-surrender-overlay.jpg" alt="Map of settlements coloured by when they were founded relative to the nearest reserve surrender, with surrendered reserve land and railway lines">
-```
-[Settlements by timing relative to the nearest reserve surrender, with surrendered land and railway lines.]{.caption}
+A First Nation giving up part\
+of its reserve to the Crown\
+under the Indian Act, usually\
+for sale to settlers and often\
+under heavy pressure.
+
+[For example: 54 parcels on 42\
+Saskatchewan reserves were\
+surrendered, 1877–1933.]{.second}
 :::
 
-::: {.column width="54%"}
-::: {.jj-side}
-::: {.def}
-[Reserve surrender]{.def-term}
-A legal process under the Indian Act by which a First Nation gave up part of its reserve land to the Crown, usually for sale to settlers, often under heavy pressure.
+::: {.img-col}
+[TBD: image for reserve surrender]{.second}
 :::
 
-Surrendered land clustered near railway lines. That was **a question to test**, not yet a finding.
+::: notes
+11. A term this room won't know, needed for the next slide.
 
-::: {.stats}
-::: {.stat}
+[TBD: Jessica to check the definition's wording; it was drafted for this audience, not quoted from my work. And to find an image.]
+
+Example: surrender data compiled by Ashley Rabbitskin and Julian Rioux, Mapping Settler Colonialism (54 parcels, 42 reserves). The years 1877–1933 are the surrender window in the regression (`Reserves_Urban_Spaces`).
+:::
+
+## Testing a pattern from a map {#jessica-test .visual label="Checking"}
+
+::: {.vis-row}
+::: {.vis}
+![](images/jessica/reserve-surrender-overlay.jpg){fig-alt="Map of settlements coloured by when they were founded relative to the nearest reserve surrender, with surrendered reserve land and railway lines"}
+:::
+::: {.side}
 [+77%]{.num}
-[odds of surrender per extra 1,000 rural settlers within 25 km. Logistic regression, 128 reserves: OR 1.77, 95% CI 1.44–2.17, p < 0.001]{.lbl}
-:::
-:::
 
-> The skepticism and professional rigour that AI requires are not a caveat. They are the method.
+higher odds of a surrender for every 1,000 additional settlers within 25 km.
 :::
 :::
-::::
 
 ::: notes
-12–13. This is where judgement matters most. The visualization made the question visible enough to pursue. Then it had to be tested properly.
+11–12. On the map, surrendered reserve land clustered near railway lines and within reach of the commercial network. That was not a finding; it was a question worth testing rigorously. So I tested it.
 
-The test: logistic regression on all 128 reserves, surrendered ~ rural population within 25 km (per 1,000). Odds ratio 1.77, 95% CI 1.44–2.17, p < 0.001, AUC 0.835 (`Reserves_Urban_Spaces/analysis/06b_LOGISTIC_REGRESSION_SYNTHESIS.md`, model M1). Say "odds," not "probability."
+Method, to say aloud: logistic regression on all 128 reserves in the study, surrendered ~ rural population within 25 km (per 1,000). Odds ratio 1.77, 95% CI 1.44–2.17, p < 0.001, AUC 0.835 (`Reserves_Urban_Spaces/analysis/06b_LOGISTIC_REGRESSION_SYNTHESIS.md`, model M1). Say "odds," not "probability." Surrendered reserves had on average 3.5 times as many rural settlers within 25 km.
 
-[TBD for Jessica: check the wording of the "reserve surrender" definition box; it was drafted for this audience, not quoted from your work.]
+Sources: working paper ("did not constitute a finding; it constituted a question worth testing rigorously"); SSHRC proposal.
+:::
 
-Surrender data: Ashley Rabbitskin and Julian Rioux, Mapping Settler Colonialism (54 parcels, 42 reserves). Quote: working paper, Conclusion.
+## {#jessica-rigour .statement .img-right label="Checking"}
+
+The skepticism and\
+professional rigour\
+that AI requires\
+are not a caveat.\
+They are the method.
+
+::: {.img-col}
+![](images/jessica/saskatchewan-gazette-1921.jpg){fig-alt="An open bound volume of the Saskatchewan Gazette in an archive reading room"}
+:::
+
+::: notes
+12–13. Speed is only worth having if the results can be trusted. Every output gets checked against the sources, and that checking is where the history happens.
 
 Hand over to Jacob: "My knowledge graph started as a spreadsheet I didn't know was a knowledge graph. Jacob works with them at a much larger scale."
+
+Sources: my words, from the working paper's Conclusion (not shown as a quotation on the slide). Photo: my own, of a *Saskatchewan Gazette* volume during the Justice of the Peace archive work, 7 February 2025 (`Summer_JP_Work/JOP Entries - Feb 7 2025/1921/IMG_8474.JPG`).
 :::

@@ -14,24 +14,25 @@ Thread through the whole talk: **coding agents make computational work cheap and
 3. **On the precipice?** ★ A path forks into **more** (more documents, more maps, more output) and **better** (better questions, better-checked evidence, better arguments). Leave the question open: "As a journal editor, I haven't nailed this down yet."
 4. **What's coming:** Jessica on getting started and visualization as method; Jacob on knowledge graphs and search; Jim back at the end on what "better" might mean.
 
-## 2. Jessica: getting started, and visualization as method (about 13 min, 14 slides)
+## 2. Jessica: visualization as a research method (about 13 min, 15 slides)
 
-Drafted 2026-11-13 in `sections/_2-jessica.qmd`. Sources and checked figures are in `research/jessica-source-material.md`. 🎬 marks a recorded clip of one of Jessica's visualizations (`images/jessica/`, made by `scripts/record_jessica_clips.py`).
+Rebuilt from scratch on 2026-11-17 in the new look (the 2026-11-13 draft was never reviewed and is replaced). Intent from `CLS Presentation Rough Notes.docx`, structure from Jessica's PowerPoint template, facts from all of Jessica's sources (`research/jessica-source-material.md`). Plan approved by Jessica; one round of slide-by-slide feedback applied. Not yet committed. 🎬 marks a recorded clip (`images/jessica/`, made by `scripts/record_jessica_clips.py`). Labels: Starting point · Method · Results · Checking.
 
-1. **Divider** with a four-part agenda: 1 Starting point · 2 Method · 3 Results · 4 Checking. The same labels sit at the top of every slide, as in Jacob's section.
-2. **Where I started: three datasets, no coding.** The knowledge graph, railway GIS and reserve surrenders; never written code before 9 January 2026.
-3. **Ten days from first prompt to public map.** ★ Timeline from summer 2025 to the June 2026 working paper.
-4. **Skills flattening: what one person can now build.** A `.def` box; $30 CAD a month, one laptop, a mid-tier model, and what was built with them.
-5. **Before: each new version of a map took days.** GIS limited the questions; the three constraints (translation, scale, code).
-6. **Now: each new version takes minutes.** ★ Describe → generate → react → next prompt.
-7. **Seeing distance as railway time changed my question.** 🎬 One-Hour Railway Corridor, 1890–1920.
-8. **A network view showed the railway junctions.** 🎬 Network graph, geographic → network view.
-9. **I try ideas alone, then share them with colleagues.** The ArcGIS package, other people's labour joined, co-written work.
-10. **Three chart types failed: they hid geography.** ★ Pie, waffle and treemap.
-11. **A map showed four commercial tiers of settlement.** 🎬 Economic Hierarchy; 79% of farm-village workers not in farming (17,138 of 21,708).
-12. **One student can now analyze the whole province.** 🎬 Railway timeline, 1882–1920; 429 settlements, 128 reserves, 760,234 census records.
-13. **Two visualizations did what I asked and still failed.** 🎬 Time-warped cartogram, plus the unreadable heatmap.
-14. **A pattern in a map needs a statistical test.** The surrender overlay, a definition of reserve surrender, then the test: OR 1.77 per 1,000 settlers (128 reserves). Hands over to Jacob in the notes.
+1. **Visualization as a research method** (divider). Jessica Jack, PhD Student; the four-label route.
+2. **Ten days to a public map** (timeline). Summer 2025 archives → 9 Jan 2026 first prompt → 19 Jan first public map → 16 Mar 25th visualization.
+3. **No programmer required** (definition, image column). Skills flattening; image: Aberdeen fire insurance map, 1910.
+4. **Minimal tools, maximum build** (text slide, image column). With: $30 CAD a month, a mid-tier model, an ordinary laptop. I could make: a knowledge graph of 406,697 nodes, 25 visualizations, 6,061 people linked. Image: three stills from the clips.
+5. **Iteration got cheap** (comparison, image column). Before: days / Now: minutes. Image TBD.
+6. **Visualize, analyze, iterate** (cycle). Ask · Visualize · Analyze · Iterate, Repeat.
+7. **Distance measured in railway time** (visual, caption below). 🎬 One-Hour Corridor.
+8. **Junctions in the railway network** (visual). 🎬 Network graph; **8 towns** served by several railways. Optional cut if time is short.
+9. **Try alone, then share** (process, image column). The JP web map: Try · Workshop · Hand over (ArcGIS layers).
+10. **Small villages were not farms** (visual). 🎬 Economic Hierarchy; 79% of working farm-village residents had non-farming jobs.
+11. **What one student can test** (big numbers, image column). 429 · 933 · 760,234 · 128; image: settlement network map.
+12. **Three visualizations that failed** (three side by side). ✗ Pie chart · ✗ Time-warped map (🎬, plays in its panel) · ✗ Travel-time grid.
+13. **How reserve land was lost** (definition, image column). Reserve surrender; image TBD.
+14. **Testing a pattern from a map** (visual). Surrender overlay; +77% higher odds per 1,000 additional settlers within 25 km.
+15. **Closing statement** (statement, image column). "The skepticism and professional rigour that AI requires are not a caveat. They are the method." Image: Saskatchewan Gazette photo. Hands over to Jacob in the notes.
 
 ## 3. Jacob: knowledge graphs, GraphRAG, and agentic search (15 min, 15 slides)
 

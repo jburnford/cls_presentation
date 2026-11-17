@@ -10,9 +10,9 @@ import os, subprocess, sys, time
 from playwright.sync_api import sync_playwright
 
 docs, out = sys.argv[1], sys.argv[2]
-IDS = ["jessica-divider", "jessica-start", "jessica-timeline", "jessica-flattening", "jessica-old",
-       "jessica-loop", "jessica-corridor", "jessica-network", "jessica-team", "jessica-fails", "jessica-hierarchy",
-       "jessica-scale", "jessica-judgement", "jessica-question"]
+IDS = ["jessica-divider", "jessica-timeline", "jessica-flattening", "jessica-resources", "jessica-days",
+       "jessica-cycle", "jessica-corridor", "jessica-network", "jessica-team", "jessica-hierarchy", "jessica-scale",
+       "jessica-fails", "jessica-surrender-term", "jessica-test", "jessica-rigour"]
 
 OVERFLOW = """() => {
   const s = Reveal.getCurrentSlide();
@@ -45,7 +45,7 @@ try:
                 pg.evaluate("Reveal.next()")
             cur = pg.evaluate("Reveal.getCurrentSlide().id")
             assert cur == sid, (cur, sid)
-            pg.wait_for_timeout(9000 if sid in ("jessica-timeline", "jessica-loop", "jessica-fails") else 1500)
+            pg.wait_for_timeout(1500)
             vids = pg.evaluate("() => [...Reveal.getCurrentSlide().querySelectorAll('video')].map(v => ({t: +v.currentTime.toFixed(1), playing: !v.paused}))")
             if vids:
                 print(f"   video after 1.5 s: {vids}")

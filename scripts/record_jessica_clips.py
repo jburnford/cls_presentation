@@ -33,21 +33,22 @@ def click(sel):
 CLIPS = {
     "one-hour-corridor": dict(page="one_hour_map", setup=None,
         steps=[(1000, click("#playBtn"))], length=12000),
-    "network-graph": dict(page="network_graph", viewport=(1600, 900),
+    # Hold the map 4 s, switch at about one-seventh speed, then hold the settled network view; no zoom.
+    "network-graph": dict(page="network_graph", viewport=(1600, 900), dsf=2,
         setup=lambda p: p.evaluate(SET_YEAR, 1920),
-        steps=[(2000, click("#forceBtn"))] +
-              [(5200 + 70 * i, lambda p: (p.mouse.move(560, 520), p.mouse.wheel(0, 40))) for i in range(18)] +
-              [(6700, lambda p: p.mouse.move(1590, 890))],
-        length=11500),
+        steps=[(4000, click("#forceBtn")), (4000, lambda p: p.mouse.move(1590, 890))],
+        slow=[(4000, 12000, 0.15)], length=15000),
     "railway-timeline": dict(page="railway_timeline", setup=None,
         steps=[(800, click("#playBtn"))], length=14500),
-    "economic-hierarchy": dict(page="economic_hierarchy", setup=eh_setup,
+    # dsf=2: a whole-number scale, so map tiles meet without flickering seams.
+    "economic-hierarchy": dict(page="economic_hierarchy", setup=eh_setup, dsf=2,
         steps=[(800 + 1100 * i, click(f'.filter-btn[data-tier="{t}"]'))
                for i, t in enumerate(["City", "RSC", "LSC", "SSC", "GH", "ES"])], length=10500),
+    # The morph takes about 1 s of page time: play it at about one-twelfth speed; poster mid-morph.
     "time-warped-cartogram": dict(page="demo_cartogram",
         setup=lambda p: p.evaluate("""() => { const s = document.getElementById('speedSlider');
             s.value = 1; s.dispatchEvent(new Event('input', {bubbles: true})); }"""),
-        steps=[(1500, click("#animateBtn"))], length=9000),
+        steps=[(1500, click("#animateBtn"))], slow=[(1500, 9500, 0.08)], length=11500, poster_at=4500),
 }
 
 def encode(frames_dir, out_dir, name):
@@ -55,10 +56,17 @@ def encode(frames_dir, out_dir, name):
     mp4 = os.path.join(out_dir, f"{name}.mp4")
     webm = os.path.join(out_dir, f"{name}.webm")
     subprocess.run([FFMPEG, "-y", "-loglevel", "error", *src, "-c:v", "libx264", "-preset", "slow",
-                    "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", mp4], check=True)
+                    "-vf", "scale=1920:-2", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", mp4], check=True)
     subprocess.run([FFMPEG, "-y", "-loglevel", "error", *src, "-c:v", "libvpx-vp9", "-b:v", "0",
-                    "-crf", "34", "-row-mt", "1", "-pix_fmt", "yuv420p", webm], check=True)
+                    "-vf", "scale=1920:-2", "-crf", "34", "-row-mt", "1", "-pix_fmt", "yuv420p", webm], check=True)
     return mp4, webm
+
+def rate(clip, t):
+    """Page-clock ms to advance for the frame at recording time t (slow-motion windows)."""
+    for a, b, f in clip.get("slow", []):
+        if a <= t < b:
+            return round(STEP * f)
+    return STEP
 
 def record(pg, clip, out_dir, name):
     frames_dir = tempfile.mkdtemp(prefix=f"{name}-", dir=out_dir)
@@ -68,9 +76,10 @@ def record(pg, clip, out_dir, name):
         t = k * STEP
         while steps and steps[0][0] <= t:
             steps.pop(0)[1](pg)
-        pg.clock.run_for(STEP)
+        pg.clock.run_for(rate(clip, t))
         pg.screenshot(path=os.path.join(frames_dir, f"f{k:05d}.jpg"), type="jpeg", quality=92)
-    shutil.copy(os.path.join(frames_dir, f"f{n - 1:05d}.jpg"), os.path.join(out_dir, f"{name}-poster.jpg"))
+    pk = min(n - 1, clip.get("poster_at", clip["length"]) // STEP)
+    shutil.copy(os.path.join(frames_dir, f"f{pk:05d}.jpg"), os.path.join(out_dir, f"{name}-poster.jpg"))
     mp4, webm = encode(frames_dir, out_dir, name)
     shutil.rmtree(frames_dir)
     print(f"{name}: {n} frames, mp4 {os.path.getsize(mp4)//1024} KB, webm {os.path.getsize(webm)//1024} KB")
@@ -88,7 +97,7 @@ def main():
             for name in names:
                 clip = CLIPS[name]
                 vw, vh = clip.get("viewport", (W, H))
-                ctx = b.new_context(viewport={"width": vw, "height": vh}, device_scale_factor=W * DSF / vw)
+                ctx = b.new_context(viewport={"width": vw, "height": vh}, device_scale_factor=clip.get("dsf", W * DSF / vw))
                 pg = ctx.new_page()
                 pg.clock.install()
                 pg.goto(f"http://127.0.0.1:8765/{clip['page']}.html", wait_until="networkidle", timeout=60000)

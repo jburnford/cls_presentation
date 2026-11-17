@@ -222,6 +222,26 @@ $blocks: "blockquote, .raw, .lists, .define, .numbers, .steps, .vis-row, .series
 .reveal .numbers :is(.num, .lbl) { display: block; text-box: trim-both cap alphabetic; }
 .reveal .numbers .lbl { font-size: 30px; line-height: 1.4; color: var(--body); }
 
+// Text types with a related image: .img-right on the heading, then ::: {.img-col}.
+// The image fills the slide's right edge between the two tracks; the text keeps
+// its type's layout in the 752px left of it. Static images may be cropped (cover).
+.reveal .slides > section.img-right > :is(h2, #{$blocks}) { max-width: 752px; }
+.reveal .slides > section.img-right .lists { grid-template-columns: repeat(2, 352px); }
+.reveal .slides > section.img-right .numbers { grid-template-columns: 260px 1fr; }
+.reveal .slides > section.statement.img-right > :is(p, blockquote) { right: 400px; }
+.reveal .slides > section.img-right .img-col {
+  position: absolute; right: 0; top: 68px; width: 352px; height: 544px; margin: 0;
+  background: var(--panel); overflow: hidden; display: grid; place-items: center; text-box: normal;
+}
+.reveal .img-col > p:has(img) { width: 100%; height: 100%; margin: 0; text-box: normal; }
+.reveal .img-col img { display: block; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; object-fit: cover; }
+.reveal .img-col > p:not(:has(img)) { padding: 0 32px; font-size: 24px; color: var(--second); }
+.reveal .img-col.contain img { object-fit: contain; }
+// Several stills stacked in the column, each shown whole.
+.reveal .slides > section.img-right .img-col.stack { display: flex; flex-direction: column; justify-content: center; gap: 12px; background: none; }
+.reveal .img-col.stack > p:has(img) { flex: 1 1 0; min-height: 0; height: auto; }
+.reveal .img-col.stack img { object-fit: contain; }
+
 // Error and fix: Before → Checked → After.
 .reveal .steps { display: flex; align-items: flex-start; }
 .reveal .steps > div { display: flex; flex-direction: column; gap: 24px; width: 268px; }
@@ -240,14 +260,22 @@ $blocks: "blockquote, .raw, .lists, .define, .numbers, .steps, .vis-row, .series
   flex: none; width: 800px; height: 450px; background: var(--panel);
   display: grid; place-items: center; overflow: hidden;
 }
+// One full-size cell, so an image's 100% height resolves and it shows whole (contain).
+.reveal :is(.vis, .vis-full, .vis-sm, .img-col) { grid-template: 100% / 100%; }
 .reveal :is(.vis, .vis-full, .vis-sm) :is(img, video) {
   display: block; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; object-fit: contain;
 }
 .reveal :is(.vis, .vis-full, .vis-sm) > p:has(img) { width: 100%; height: 100%; margin: 0; text-box: normal; }
 .reveal :is(.vis, .vis-sm) > p:not(:has(img)) { font-size: 24px; color: var(--second); }
 .reveal .side { width: 176px; display: flex; flex-direction: column; gap: 24px; }
-.reveal .side > .gap { height: 24px; }   // between two number groups: 24 + 24 = medium
+.reveal .side > .gap { height: 24px; }
+// Visual slide with a caption below: .caption-below on the heading; a smaller
+// visual, then its caption a small gap below. No side column.
+.reveal .slides > section.caption-below > .vis { width: 736px; height: 414px; }
+.reveal .slides > section.caption-below > .vis + p { margin-top: 24px; font-size: 24px; color: var(--second); }   // between two number groups: 24 + 24 = medium
 .reveal .side p:not(:has(> .num:only-child)) { font-size: 24px; color: var(--second); }
+// A count with its noun (**8 towns**) at body size, bold blue, above its label.
+.reveal .side p:has(> .head:only-child) { font-size: 30px; font-weight: 700; color: var(--emphasis); }
 
 // Full-screen visual, three layouts.
 .reveal .slides > section.full-a { padding: 0; }
@@ -341,7 +369,10 @@ $blocks: "blockquote, .raw, .lists, .define, .numbers, .steps, .vis-row, .series
 }
 :root.dark .reveal section.cycle .route::after { background-image: cycle-return($BD); }
 .reveal section.cycle .route .stop > :nth-child(2) { margin-left: 40px; }
-.reveal section.cycle .repeat { position: absolute; left: 488px; top: 543px; font-size: 24px; color: var(--second); }
+.reveal section.cycle .repeat {
+  position: absolute; left: 488px; top: 543px;
+  font-size: 22px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--second);
+}
 
 // Fork: a line enters from the left and splits to two options.
 .reveal section.fork .fork-lines { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; }
@@ -444,6 +475,8 @@ html.workshop-reading { scroll-padding-top: 4.5rem; }
 .workshop-reading .reveal .route .stop > :first-child { margin: 0 !important; white-space: normal; }
 .workshop-reading .reveal :is(.vis, .vis-full, .vis-sm) { width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; margin: 0 !important; }
 .workshop-reading .reveal .side { width: auto; }
+.workshop-reading .reveal .img-col { position: static !important; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; }
+.workshop-reading .reveal section.img-right > * { max-width: none !important; }
 .workshop-reading .reveal .title-block { width: auto; }
 .workshop-reading .reveal img { max-width: 100%; height: auto; }
 .workshop-reading .reveal video { width: 100%; height: auto; max-height: 70vh; }

@@ -245,6 +245,28 @@ Two terms: two `.define` blocks one after the other.
 :::
 ```
 
+### A text slide with an image (image column)
+
+Any half-track text type (text slide, comparison, definition, big numbers, statement), and the process type, can take a related image at the slide's right edge, between the two tracks. Add `.img-right` to the heading and an `.img-col` block. The text keeps its type's layout in the 752px to the left, so keep titles to one line (about 25 characters).
+
+```markdown
+## Plain title {#jessica-example .definition .img-right label="Starting point"}
+
+::: {.define}
+…
+:::
+
+::: {.img-col}
+![](images/….jpg){fig-alt="What the image shows"}
+:::
+```
+
+- By default the image fills the column and may be cropped (static images only). Add `.contain` (`::: {.img-col .contain}`) to show it whole, for maps and scans.
+- Several stills stacked, each shown whole: `::: {.img-col .stack}` with one image per paragraph.
+- No image yet: put `[TBD: image of …]{.second}` in the block; it shows as a grey placeholder.
+
+Added 2026-11-17 (Jessica's design ethos: minimal but explicit text, plus something related for the eye to rest on). Not yet in `CLAUDE.md`'s *Slide types* or in `demo.html`.
+
 ### Error and fix
 
 ```markdown
@@ -322,6 +344,26 @@ the number's label
 ```
 
 The visual is 800 × 450 and is never cropped: a clip or image shows whole. The side column is optional. An image is `![](images/….png)` inside `::: {.vis}`.
+
+### Visual slide with a caption below
+
+When the side column is too narrow for its text, use `.caption-below`: the visual shrinks to 736 × 414 and a one-line caption sits a small gap below it. No side column.
+
+```markdown
+## Plain title {#jessica-clip .visual .caption-below label="Method"}
+
+::: {.vis}
+```{=html}
+<video …>…</video>
+```
+:::
+
+[One-line caption]{.second}
+```
+
+A count with its noun in the side column (instead of a lone big number): `[8 towns]{.head}` as its own paragraph, then the label. It shows at 30px, bold blue. A number whose own symbols mark it as a measurement (`+77%`, `79%`) can stay a big `.num` on its own line.
+
+Added 2026-11-17. Not yet in `CLAUDE.md` or `demo.html`.
 
 ### Two or three visuals side by side
 
@@ -433,7 +475,7 @@ Short description
 
 - `.route` alone spaces four stations; `.route .five` spaces five.
 - **Timeline:** `.timeline` on the heading, with a date as each stop's first line.
-- **Cycle:** `.cycle` on the heading, exactly four stops, then `[Repeat]{.repeat}` after the route.
+- **Cycle:** `.cycle` on the heading, exactly four stops, then `[Repeat]{.repeat}` after the route. *Repeat* is drawn in the section-label style (22px bold, uppercase, letter-spaced, grey), changed 2026-11-17 so it reads as a label on the line, not a stage description.
 
 ## Animation
 

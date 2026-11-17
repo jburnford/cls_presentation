@@ -257,6 +257,7 @@ Every slide uses one of these types. The type sets the lines, header and layout,
   - The text slide's two lists: each item a bold blue header with bullets beneath, in 452px columns a medium gap apart. Four items make a two-by-two grid, each a header with one line of secondary text.
   - A choice between two paths (the *more* or *better* fork) may instead use a fork, with visual-slide lines and header: a light-blue line enters from the left and splits, one branch to each option, each ending at a station with the option's header and bullets an extra-small gap to its right.
   - Returning to a comparison later in the talk: the same layout, with the side no longer argued for set in secondary grey (header too) and the other side given its new points. The section label changes.
+- **Image column** (added 17 November 2026, pending Jessica's final review). Any text type above, and the process type, may carry one related image (or a stack of stills) at the slide's right edge, 352px wide, between the two tracks; the text keeps its layout in the 752px to its left, so titles stay to one line. Use a real, related visual; leave a grey `[TBD: image of …]` placeholder until one is found. Markup: `style-guide/markup.md`.
 - **Error and fix.** Same lines and header as a text slide.
   - Three steps from left to right, joined by arrows (see *Arrows*):
     1. ✗ *Before*: the wrong value, struck through, in the error colour.
@@ -271,6 +272,8 @@ Every slide uses one of these types. The type sets the lines, header and layout,
   - Label and title in the fixed position.
   - The visual sits a medium gap below the title, 800 × 450 at 128px from the left. Show a recorded clip in full.
   - An optional side column sits a medium gap to the right, for a claim, a big number and its label, or short examples.
+  - When the side text doesn't fit the narrow column, use **caption below** instead (added 17 November 2026): the visual at 736 × 414 and a one-line caption in secondary text a small gap below it, with no side column.
+  - A judgement call, not a hard rule: a big number reads well alone on its line when its own symbols mark it as a measurement (*+77%*, *79%*). A bare count can look like a step or slide number, so it may need its noun with it (**8 towns**, bold blue at body size).
 - **Two or three visuals side by side.** A before and after, a series of attempts, or two or three views of one thing.
   - Visual-slide lines and header. The visuals sit a medium gap below the title, filling 1024px, about 340px tall, with 84px between them when there are arrows and a medium gap when there aren't.
   - Each visual has a label a small gap above it and a one-line caption a small gap below. A failure gets a ✗ and the error colour; a fix or success gets a ✓ and the fixed colour; a neutral view is bold blue with no icon.
@@ -295,7 +298,7 @@ Every slide uses one of these types. The type sets the lines, header and layout,
   - Visual-slide lines and header.
   - The stages are stations on a light-blue line across the slide. Each stage name (bold blue, body size) sits a small gap above its station, and a short description (secondary) a small gap below.
   - At most about five short stages; more means splitting the slide.
-  - **Cycle:** after the last station the line turns down, runs back under the stations and up into the first station, ending in an open arrowhead, with *Repeat* in secondary text on the return line. Descriptions sit to the right of each station, clear of the return line. The main line still runs full width past the last station, because a cycle sits inside a larger research process.
+  - **Cycle:** after the last station the line turns down, runs back under the stations and up into the first station, ending in an open arrowhead, with *Repeat* on the return line in the section-label style (changed from secondary text on 17 November 2026). Descriptions sit to the right of each station, clear of the return line. The main line still runs full width past the last station, because a cycle sits inside a larger research process.
   - **Timeline:** a date in place of each stage name, with the stations evenly spaced, so the spacing implies no time scale.
 
 ### Replacing the JHU deck's boxed components

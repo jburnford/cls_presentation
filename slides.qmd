@@ -1,5 +1,5 @@
 ---
-title: "Do Better Not More"
+title: "Do Better, Not More"
 subtitle: "Historians Working With LLMs"
 author:
   - Jim Clifford

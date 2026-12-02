@@ -264,6 +264,13 @@ Any half-track text type (text slide, comparison, definition, big numbers, state
 - By default the image fills the column and may be cropped (static images only). Add `.contain` (`::: {.img-col .contain}`) to show it whole, for maps and scans.
 - Several stills stacked, each shown whole: `::: {.img-col .stack}` with one image per paragraph.
 - No image yet: put `[TBD: image of …]{.second}` in the block; it shows as a grey placeholder.
+- Caption or credit (added 2026-12-02): a `::: {.img-cap}` block after the `.img-col`, one short line (what it is, or its source). It shows at 14px in secondary text, 8px to the left of the image, right-aligned, its baseline level with the image's bottom inside any border. To put it under an image that doesn't fill the column, override its position on that slide (see `#jessica-surrender-term` in `sections/_2-jessica.qmd`).
+
+```markdown
+::: {.img-cap}
+Fire insurance map, Aberdeen, 1910
+:::
+```
 
 Added 2026-11-17 (Jessica's design ethos: minimal but explicit text, plus something related for the eye to rest on). Not yet in `CLAUDE.md`'s *Slide types* or in `demo.html`.
 

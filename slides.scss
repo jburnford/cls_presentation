@@ -241,6 +241,13 @@ $blocks: "blockquote, .raw, .lists, .define, .numbers, .steps, .vis-row, .series
 .reveal .slides > section.img-right .img-col.stack { display: flex; flex-direction: column; justify-content: center; gap: 12px; background: none; }
 .reveal .img-col.stack > p:has(img) { flex: 1 1 0; min-height: 0; height: auto; }
 .reveal .img-col.stack img { object-fit: contain; }
+// Figure caption: ::: {.img-cap} after the .img-col. It sits 8px left of
+// the image, its baseline level with the bottom of the image inside its border, right-aligned to hug it.
+.reveal .slides > section.img-right .img-cap {
+  position: absolute; right: 360px; bottom: 112px; width: 320px; margin: 0;
+  font-size: 14px; line-height: 1.4; color: var(--second); text-align: right;
+}
+.reveal .slides > section.img-right .img-cap > p { margin: 0; font-size: inherit; line-height: inherit; color: inherit; text-box: trim-both cap alphabetic; }
 
 // Error and fix: Before → Checked → After.
 .reveal .steps { display: flex; align-items: flex-start; }
@@ -477,6 +484,7 @@ html.workshop-reading { scroll-padding-top: 4.5rem; }
 .workshop-reading .reveal .side { width: auto; }
 .workshop-reading .reveal .img-col { position: static !important; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; }
 .workshop-reading .reveal section.img-right > * { max-width: none !important; }
+.workshop-reading .reveal .img-cap { position: static !important; width: auto !important; text-align: left !important; }
 .workshop-reading .reveal .title-block { width: auto; }
 .workshop-reading .reveal img { max-width: 100%; height: auto; }
 .workshop-reading .reveal video { width: 100%; height: auto; max-height: 70vh; }

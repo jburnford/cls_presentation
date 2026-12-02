@@ -162,9 +162,9 @@ Rules:
 - **Atkinson Hyperlegible Mono** only for raw machine text: OCR output, data records, pipeline output.
 - Both are self-hosted in `fonts/`.
 - **No italics anywhere.** Emphasis is bold only. Titles of works go in the source line as plain text.
-- Left-aligned, ragged right; body line height 1.4. The one exception is the number column on a big-numbers slide (see *Slide types*).
+- Left-aligned, ragged right; body line height 1.4. The exceptions are the number column on a big-numbers slide and an image caption beside its image, right-aligned to hug it (see *Slide types*).
 
-One fixed set of sizes for every slide (px at 1280 × 720). Nothing the audience reads is smaller than 22px.
+One fixed set of sizes for every slide (px at 1280 × 720). Nothing the audience reads is smaller than 22px. (The one exception is an image caption or credit, 14px; see *Image column*.)
 
 | Role | Size | Weight |
 |---|---|---|
@@ -257,7 +257,7 @@ Every slide uses one of these types. The type sets the lines, header and layout,
   - The text slide's two lists: each item a bold blue header with bullets beneath, in 452px columns a medium gap apart. Four items make a two-by-two grid, each a header with one line of secondary text.
   - A choice between two paths (the *more* or *better* fork) may instead use a fork, with visual-slide lines and header: a light-blue line enters from the left and splits, one branch to each option, each ending at a station with the option's header and bullets an extra-small gap to its right.
   - Returning to a comparison later in the talk: the same layout, with the side no longer argued for set in secondary grey (header too) and the other side given its new points. The section label changes.
-- **Image column** (added 17 November 2026, pending Jessica's final review). Any text type above, and the process type, may carry one related image (or a stack of stills) at the slide's right edge, 352px wide, between the two tracks; the text keeps its layout in the 752px to its left, so titles stay to one line. Use a real, related visual; leave a grey `[TBD: image of …]` placeholder until one is found. Markup: `style-guide/markup.md`.
+- **Image column** (added 17 November 2026, pending Jessica's final review). Any text type above, and the process type, may carry one related image (or a stack of stills) at the slide's right edge, 352px wide, between the two tracks; the text keeps its layout in the 752px to its left, so titles stay to one line. Use a real, related visual; leave a grey `[TBD: image of …]` placeholder until one is found. Markup: `style-guide/markup.md`. **Caption** (added 2 December 2026): an image may carry a short caption or credit in secondary text at 14px, 8px from the image, its baseline level with the bottom of the image (to its left by default, or under it when the image doesn't fill the column). This is a deliberate exception to the 22px minimum: a caption is a reference for readers up close, not something the room needs to read.
 - **Error and fix.** Same lines and header as a text slide.
   - Three steps from left to right, joined by arrows (see *Arrows*):
     1. ✗ *Before*: the wrong value, struck through, in the error colour.

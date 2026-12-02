@@ -2,6 +2,14 @@
 
 Jessica Jack, PhD Student
 
+```{=html}
+<style>
+#jessica-divider .route { --y: 656px; }
+#jessica-divider .chart { position: absolute; top: 247px; left: 50%; transform: translateX(-50%); height: 316px; width: auto; max-width: none; max-height: none; margin: 0; outline: 1px solid var(--baseline); }
+</style>
+<img class="chart" src="images/jessica/institution-timeline.png" alt="Stacked area chart: Saskatchewan settlement institutions established each year, 1880 to 1925, by type: founding, post office, railway, incorporation, school, church, cemetery, medical facility, justice system and newspaper. Few before 1900, a sharp rise to a peak around 1905 to 1913, then a fall.">
+```
+
 ::: {.route}
 In this section:
 

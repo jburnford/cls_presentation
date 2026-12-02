@@ -339,6 +339,8 @@ If time is short, skip this slide.
 <style>
 #jessica-team .img-col { right: 48px; background: none; }
 #jessica-team .route { --step: 248px; }
+#jessica-team .img-col > p { display: flex; align-items: center; }
+#jessica-team .img-col img { height: auto; outline: 1px solid var(--baseline); outline-offset: -1px; }
 </style>
 ```
 

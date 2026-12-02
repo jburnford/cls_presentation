@@ -87,6 +87,14 @@ Sources: working paper (Jack 2026, *Working Papers in Critical Search* 003, doi:
 
 ## No programmer required {#jessica-flattening .definition .img-right label="Starting point"}
 
+```{=html}
+<style>
+#jessica-flattening .define { grid-template-columns: 226px 1fr; }
+#jessica-flattening .img-col { right: 48px; }
+#jessica-flattening .img-cap { right: 408px; }
+</style>
+```
+
 ::: {.define}
 Skills flattening
 

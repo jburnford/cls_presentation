@@ -574,7 +574,9 @@ are not a caveat.\
 They are the method.
 
 ```{=html}
-<style>.reveal .slides > section#jessica-rigour.statement > p { font-size: 54px; font-weight: 400; }</style>
+<style>.reveal .slides > section#jessica-rigour.statement > p { font-size: 54px; font-weight: 400; }
+#jessica-rigour .img-col { right: 48px; }
+#jessica-rigour .img-col img { outline: 1px solid var(--baseline); outline-offset: -1px; }</style>
 ```
 
 ::: {.img-col}

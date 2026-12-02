@@ -580,7 +580,7 @@ They are the method.
 ```
 
 ::: {.img-col}
-![](images/jessica/link-conflicts-review.png){fig-alt="My review tool for record linkage: William Frederick Dunn on the Justice of the Peace roster beside two OJP roster entries, one spelled William Friederick Dunn, with a match score and Same person or Not a match buttons for each pair"}
+![](images/jessica/link-conflicts-review.png){fig-alt="My review tool for record linkage: William Frederick Dunn on the Justice of the Peace roster beside two entries on the other judicial personnel (OJP) roster, one spelled William Friederick Dunn, with a match score and Same person or Not a match buttons for each pair"}
 :::
 
 ::: notes

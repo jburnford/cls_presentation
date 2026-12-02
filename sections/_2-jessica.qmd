@@ -419,6 +419,14 @@ Wording follows my template, slide 4. [TBD: six tiers here (the map and clip sho
 
 ## What one student can test {#jessica-scale .big-numbers .img-right label="Results"}
 
+```{=html}
+<style>
+#jessica-scale .img-col { right: 48px; background: none; }
+#jessica-scale .img-col > p { display: flex; align-items: center; }
+#jessica-scale .img-col img { height: auto; outline: 1px solid var(--baseline); outline-offset: -1px; }
+</style>
+```
+
 ::: {.numbers}
 [429]{.num} [incorporated settlements]{.lbl}
 

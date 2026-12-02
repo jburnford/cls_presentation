@@ -28,7 +28,11 @@ Checking
 :::
 
 ::: notes
-0. I'm a PhD student in History at USask, supervised by Jim. My research asks how Saskatchewan's network of settlements turned Indigenous land into private property between 1880 and 1930. This section is about how I got started with no coding experience, and how making visualizations became my research method. Read the four parts out loud; the same four words sit above every slide title in this section.
+0. Hi everyone, I’m Jessica. I'm a PhD student in History at USask, supervised by Jim.
+
+My research asks how Saskatchewan's network of settlements turned Indigenous land into private property between 1880 and 1930. This section is about how I started this work as a qualitative researcher with no coding experience, and how an LLM helped me learn that making visualizations could be an easily accessible and important tool in my research methods toolbox.
+
+I’ll go over my starting point, my methods, my results, and checking my work.
 
 Structure and wording from my template (`Do Better, Not More Template.pptx`, slide 2).
 :::
@@ -78,9 +82,9 @@ First interactive map public on GitHub
 :::
 
 ::: notes
-0–1. I spent summer 2025 in archives and local history collections, documenting when and how each settlement was established, from more than 200 local history books. I didn't realize at the time that the spreadsheet I was building was a knowledge graph. Jacob will come back to that.
+0–1. Prior to starting this degree, I spent the summer of 2025 in archives and local history collections. I was documenting when and how each of Saskatchewan’s incorporated settlements was established, building a massive spreadsheet documenting their founding dates, their railways, and many of their important institutions. I didn't realize at the time that the spreadsheet I was building was a knowledge graph. That’s something Jacob will pick up later.
 
-On 9 January 2026 I typed my first prompt: "I have my knowledge graph and the Historical Canadian Railroads GIS data, and I want to understand how they connect. Can you help me see that?" Ten days later the first interactive maps were public.
+Then, on the 9th of January of this year, I paid for a ClaudeCode subscription and nervously typed my first prompt: "I have my knowledge graph and the Historical Canadian Railroads GIS data, and I want to understand how they connect. Can you help me see that?" Ten days later, my first interactive maps were published and available to the public.
 
 Sources: working paper (Jack 2026, *Working Papers in Critical Search* 003, doi:10.5281/zenodo.20706174) for the summer and the first prompt. Dates from the git histories: `KnowledgeGraph` first commit and the `ClaudeCode` folder, 9 January 2026; `Sask_Railway_Visualizations` first commit and publication, 19 January 2026; `economic_hierarchy.html`, the 25th HTML visualization in that repository, 16 March 2026. Stations are evenly spaced; they don't imply a time scale.
 :::
@@ -116,7 +120,7 @@ Fire insurance map, Aberdeen, 1910
 :::
 
 ::: notes
-1–2. A few years ago we'd often meet tasks we knew a computer could do, but that would take weeks of broken code and searching for fixes. Nobody had those weeks, so the projects were deferred. That gap is what has narrowed. I'm not gated by other people's capacity.
+1–2. A few years ago, we historians often met tasks we knew a computer could do, but that would take weeks of broken code and searching for fixes. Few of us had those weeks, so the projects were often deferred. That gap is what has narrowed with the improvement of LLMs. I am no longer as gated by outside forces. I don’t have to rely on increasingly limited funding to help me learn technical skills like coding. I don’t have to add the task of learning new languages to my crowded, busy PhD timeline. And I don’t have to impose on knowledgeable programmers like some of you, people whose plates are already full with their own tasks. Now I can do it myself, in plain English, and ask for help only to make sure I am not making crucial errors.
 
 Sources: rough notes ("Skills flattening," "Not being gated by other peoples' capacity," "Breaking silos"); working paper, "The Constraints."
 
@@ -156,9 +160,9 @@ I could make:
 :::
 
 ::: notes
-2–3. This is skills flattening in practice. Each of these used to need a programmer, a web developer or a data team.
+2–3. What I am describing is skills flattening in practice. As the barrier to accessing these skills lowers or is erased, people like me can do more. Each of these visualizations used to need a programmer, a web developer, or even a data team. And while those are still important roles in other contexts, no one was going to give me a grant for that stuff as a PhD student.
 
-The mid-tier model mattered: Sonnet is more prone to easy but incorrect solutions, so I had to check outputs closely. Usage limits made me plan each session deliberately. That rigour became part of the method.
+With my laptop, $30 a month to Anthropic, and access to a mid-tier Claude model, I could suddenly do so much. I also started at a time when LLMs were improving but far more error-prone than they are now, defaulting to easy but incorrect solutions. I immediately got into the habit of checking outputs closely and testing calculations to ensure their accuracy. Usage limits also made me plan each session deliberately. The rigour imposed by these structural limitations became part of the method. So skills-flattening opened doors, but I walked through them with caution and care.
 
 Sources: wording follows my template, slide 3. The working paper's "Computational Resources" section: Claude Pro at $20 USD / $30 CAD a month; Claude Sonnet (claude-sonnet-4-5, then claude-sonnet-4-6 from 16 February 2026); a consumer laptop, no high-performance computing. Knowledge graph: 406,697 nodes and 1,352,713 relationships, counted from my local Neo4j on 13 November 2026. 25 HTML visualizations in `Sask_Railway_Visualizations`. 6,061 people across 12,521 Justice of the Peace appointments, linked to sentencing records (`Summer_JP_Work/README.md`, `Stable_ID_Roster_v6.csv`).
 
@@ -202,7 +206,9 @@ The same lines in my web map
 :::
 
 ::: notes
-3–4. We used to be stuck with what specific software would output: ArcGIS for mapping, for example. Iterating on a visualization wasn't realistic because of the work involved; each version took days. Now it takes minutes. Being able to test an idea within a session rather than across weeks changed which ideas were worth testing.
+3–4. Another important factor here is the freedom to change and iterate. We used to be stuck with what specific software would output: ArcGIS for mapping, for example. Iterating on a visualization wasn't realistic because of the work involved; each version took days. If you’ve ever used ArcGIS, you know it’s incredibly powerful but very complex and can take ages, and possibly years off of your life, to make even small adjustments. Now, using an LLM, it takes minutes. Being able to test an idea within a session rather than across weeks changed which ideas were worth testing.
+
+Don’t get me wrong, the underlying work to collect the data still needs to be done. But working with that data has gotten much quicker.
 
 Sources: rough notes ("Visualizations as method"); working paper, "The Process": a question became worth pursuing "when the time cost of trying it was an afternoon rather than a month."
 
@@ -243,9 +249,11 @@ is the next prompt
 [Repeat]{.repeat}
 
 ::: notes
-4–5. This cycle is the basic unit of the work, and it runs many times in one session. The speed is what makes it transformative: you can test problems and outcomes at a scale accessible even to grad students.
+4–5. The cycle pictured here is now the basic unit of my work, and it runs many times in one session. The speed is what makes it transformative: I can test problems and outcomes at a scale accessible even to us grad students.
 
-The agent did not analyze the data or produce conclusions. It translated my questions into technical specifications, converted between formats and flagged misleading approaches. Over time I learned where it fell short: its assumptions and shortcuts, and the questions it would miss. Catching those meant going deeper into the data, and that is where much of my historical thinking happened.
+The agent did not analyze the data or produce conclusions. It translated my questions into technical specifications, converted between formats, and flagged misleading approaches. Over time I learned where it fell short: its assumptions and shortcuts, and the questions it would miss. Catching those meant going deeper into the data, and that is where much of my historical thinking and analysis took shape.
+
+I am still deeply embedded in the data, as a good historian should be. Working with an LLM did not let me skim over the top of it, it just changed where I had to spend the majority of my time and frustration.
 
 Sources: my template's agenda ("visualize, analyze, iterate, repeat"); rough notes ("interactive, iterative way of doing the visualizations"); working paper, "The Process" and "What Claude Code Did." "Ask" is added as a first station because the cycle type needs four.
 :::
@@ -279,13 +287,11 @@ up from 2 in 1890.
 :::
 
 ::: notes
-5–6. The clip plays by itself: Saskatoon's one-hour reach by train, 1890 to 1920. I built it within days of my first session; it was the first thing I pushed to GitHub to share with Jim and colleagues.
+5–6. Not only was I visualizing the data to understand its spatial layout, I could also add change over time with animations. You can see that here: Saskatoon's one-hour reach by train, 1890 to 1920. One hour means 40 km at 40 km/h, a proxy for branch-line railway speeds.
 
-"I have lived in Saskatchewan my whole life and have experienced its distances, but seeing them in railway time rather than driving time shifted my thinking." The myth of the lone pioneer gave way to something structural. These places were not isolated. They were nodes in a network, and the network had a shape.
+I built this visualization within days of my first session, and it was the first thing I pushed to GitHub to share with Jim and my colleagues.
 
-One hour means 40 km at 40 km/h, a proxy for branch-line speeds.
-
-[TBD: check before the talk. In the clip's sidebar, Osler shows "132.8 km by rail" and Dalmeny "127.5 km by rail," yet both count as within one hour.]
+In 1890, you could only reach two settlements within an hour’s travel from Saskatoon. By 1910, that had expanded to 12. This was a huge shift for how people in the province lived, and not many people know just how transformative that shift was. I have lived in Saskatchewan my whole life and have experienced its distances, but seeing them in railway time rather than driving time shifted my thinking. The myth of the lone pioneer gave way to something structural. These places were not isolated. They were nodes in a network, and the network had a shape.
 
 Sources: working paper, "The Process." Live: jjax07.github.io/Sask_Railway_Visualizations/one_hour_map.html. Side figures: `Sask_Railway_Visualizations/data/one_hour_corridor.json`. One hour = 40 km at an assumed 40 km/h average train speed (the visualization's own assumption). 12 settlements lie within 40 km of Saskatoon; 2 were connected by rail in 1890 (Dundurn, Osler), 6 by 1905, all 12 by 1910. Clip recorded by `scripts/record_jessica_clips.py`.
 :::
@@ -324,9 +330,9 @@ in 7 towns:
 :::
 
 ::: notes
-6–7. The clip switches from the map to a network view, which places settlements by their rail connections instead of their location. Seven multi-railway junctions stood out: the cities, and less obvious places like Nokomis and Biggar.
+6–7. Different ways of seeing the same data can also be impactful to how we think about our research. In this clip, you can see the switch from the map to a network view, which places settlements by their rail connections instead of their location. Seen this way, seven multi-railway junctions stood out: the cities, and less obvious places like Nokomis and Biggar.
 
-The clip holds on the map for 4 seconds, then fades into the network view showing the whole network, and after a pause slowly zooms in (about 17 seconds in all). The patterns became questions worth investigating because they became visible.
+If you’re not from Saskatchewan, it’s easy to not even know that Biggar and Nokomis exist. And even if you’re from here, like I am, it is easy to let the importance of those places in the present day skew your thinking about their importance to the other settlements of Saskatchewan. But this network view, and my ability to make it, allows the patterns to become questions worth investigating because they became visible.
 
 Sources: working paper, "What the Process Made Possible." The seven junctions are the settlements with more than one railway in `Sask_Railway_Visualizations/data/settlement_connections.json`, the data the clip draws: Regina and Saskatoon (CPR, QLSRSC, CNoR, GTPR), Moose Jaw (CPR, CNoR, GTPR), Prince Albert (QLSRSC, CNoR), Yorkton (GTPR and a smaller line, M&NW), Nokomis and Biggar (CPR, GTPR). The repository README still lists Weyburn as an eighth (CNoR, 1910), but CNoR never reached Weyburn (checked by Jessica, 2 December 2026); the data was already corrected. Live: network_graph.html.
 
@@ -371,7 +377,11 @@ could rebuild it
 :::
 
 ::: notes
-7–8. One example, followed through: the Justice of the Peace map from summer 2026. I built it alone, in code, as a web map. Then I brought it to the team for feedback. Then I handed it over in the form colleagues use. The tools also let me hand work back in whatever form colleagues use. In August 2026 I exported the layers of a map I'd built in code so colleagues could rebuild it in ArcGIS: 10,890 JP appointments, 1,631 OJP appointments and 34,356 sentencing records, with reserves, municipalities and railways.
+7–8. This research process also helped me work more collaboratively with my colleagues. Here is one example, a map of the Justices of the Peace appointed in pre-1930 Saskatchewan that I made this summer.
+
+It comes from data containing 10,890 justice of the peace appointments, 1,631 other judicial personnel appointments and 34,356 criminal sentencing records, on top of map layers of reserves, municipalities and railways.
+
+I initially built it alone as a web map. Then I brought it to the team for feedback. I was able to update it multiple times in the same day based on their input. The LLM also let me return the map to my colleagues in a format that worked for them. So after our speedy iterating, I exported the layers of the map I'd built in code so colleagues could rebuild it in ArcGIS and continue to analyze it against Arc-compatible census data.
 
 Other hand-overs: handover repositories on USask GitLab, shared gold standards in the `history-graphrag` group (which links to Jacob's section), and co-written work: the Active History series with Chloë Farr and Jacob Polay, and the OCR benchmark working paper with Jim, Jacob, Mark Humphries and Lianne Leddy.
 
@@ -410,11 +420,13 @@ had non-farming jobs:
 :::
 
 ::: notes
-8–9. Were these "urban municipalities" really urban, or just farms with a post office? Sorted by economic function instead of size, the census answered it. The clip turns on each tier: 7 cities, 39 regional hubs, 27 service towns and 356 farm villages from the 1921 census, then 435 grain hamlets and 69 elevator sidings from grain elevator licensing records (1911–1930). That typology is now at the centre of my thesis.
+8–9. So, returning to the data from my spreadsheet, a new question was forming in my mind. Were these incorporated settlements, what the provincial government called "urban municipalities" really urban, or just farms with a post office? Sorted by economic function instead of size, the census answered this question. In this map, you can see the economic tiers I discovered. From the 1921 census data on Saskatchewan, there were 7 cities, 39 regional hubs, 27 service towns and 356 farm villages. I added another 435 grain hamlets and 69 elevator sidings from analyzing grain elevator licensing records. That typology of 933 settlements is now central to my research.
+
+Much of Saskatchewan’s history is seen through the lens of small settlements who were villages in name only, populated by farmers. But now I know that 79% of the employed people in those places had non-farming jobs. Many of them were grain buyers, bank clerks, blacksmiths, and station agents. In early Saskatchewan, even the smallest villages were mostly not farmers.
 
 79%: 17,138 of 21,708 farm-village residents with a classifiable occupation (`KnowledgeGraph/analysis/NAMED_ROLES_SYNTHESIS.md`). If someone asks about "nine in ten": by job title alone it's nine in ten; counting farm labourers by the industry they worked in, it's four in five. Same figure as the Active History post, 14 October 2026.
 
-Wording follows my template, slide 4. [TBD: six tiers here (the map and clip show all six); the old draft said four.]
+Wording follows my template, slide 4.
 :::
 
 ## What one student can test {#jessica-scale .big-numbers .img-right label="Results"}
@@ -442,7 +454,9 @@ Wording follows my template, slide 4. [TBD: six tiers here (the map and clip sho
 :::
 
 ::: notes
-9–10. Individual case studies were possible before; the bigger picture was not. Now one graduate student can hold the whole province in view, and find patterns that only appear at that scale.
+9–10. For graduate students, individual case studies were possible, even routine. But the bigger picture was often out of reach due to issues of capacity. Now one graduate student like me can hold the whole province in view and find patterns that only appear at that scale.
+
+These numbers may not seem that big to a room full of people used to dealing with quantitative hard sciences. Less than a million atoms of anything is no big deal, right? But this is a relatively massive scale for historians. And it is a nearly unheard-of scale for a graduate student like myself.
 
 Sources: 429 settlements and 128 reserves are nodes in the knowledge graph. 933 settlement nodes, including 435 grain hamlets below the census (SSHRC proposal; `Elevator_Analysis`). 760,234 rows in `Census_Data/1921_Saskatchewan_Subset_no_names.csv`: all of Saskatchewan in 1921; 220,260 of them lived in the 429 settlements. Rough notes: "a scale accessible even to grad students."
 
@@ -489,11 +503,13 @@ Unreadable at screen size
 :::
 
 ::: notes
-10–11. Three kinds of failure. The pie chart (and the waffle and treemap I tried with it) reduced the settlements to proportions; my questions were about where they were. The time-warped map (the clip plays its morph slowed down) was a compelling idea, but even I couldn't orient myself in it. The 429 × 429 grid of travel times had readable cells only at a size that didn't fit on screen; I replaced it with a tool that looks at one connection at a time.
+10–11. That’s not to say everything I’ve done has been successful. Failure has been an important part of this process too. But with an LLM, even the price of failure is reduced. You can see three types of my failure here.
+
+The pie chart (and the waffle and treemap I tried with it) reduced the settlements to proportions; my questions were about where they were. The time-warped map (the clip plays its morph slowed down) was a compelling idea, but even I, with my brain full of Saskatchewan’s settlements, found it confusing. And the grid of travel times had readable cells only at a size that didn't fit on screen; I replaced it with a tool that looks at one connection at a time.
 
 When the cost of trying something is low, the cost of failing is low too. Recognizing a failure takes historical judgement that the output can't supply.
 
-Sources: working paper, "What the Failures Made Clear" (Figures 6–8). [TBD: in the published paper the pie and waffle image files are swapped, so Figures 6a and 6b carry each other's captions.]
+Sources: working paper, "What the Failures Made Clear" (Figures 6–8).
 :::
 
 ## How reserve land was lost {#jessica-surrender-term .definition .img-right label="Checking"}
@@ -531,11 +547,13 @@ Camp at Carlyle. Western Development Museum
 :::
 
 ::: notes
-11. A term this room won't know, needed for the next slide.
+11. Some of the most important conclusions I’ve come to in this research are about the First Nations reserve system in Saskatchewan, called Indian reserves by the government. They centered around reserve surrenders. Broadly speaking, a reserve surrender is a First Nation giving up part of its reserve land to the Crown, the federal government, under the Indian Act. This was usually done so the Crown could sell that land to settlers, and it was often undertaken by First Nations due to heavy pressures from a number of forces.
+
+My research looked at how 42 First Nations reserves surrendered 54 parcels of land between 1877 and 1933.
 
 Definition wording drafted for this audience, not quoted from my work; checked by Jessica, 2 December 2026.
 
-Image: photograph of a camp at Carlyle, Saskatchewan, with settlers walking past; handwritten on the print, \"Indian Camp, Carlyle.\" Western Development Museum collections (`additional_images/image33.jpg`). [TBD: get the WDM item number and date before the talk.]
+Image: photograph of a camp at Carlyle, Saskatchewan, with settlers walking past; handwritten on the print, \"Indian Camp, Carlyle.\" Western Development Museum collections (`additional_images/image33.jpg`).
 
 Example: surrender data compiled by Ashley Rabbitskin and Julian Rioux, Mapping Settler Colonialism (54 parcels, 42 reserves). The years 1877–1933 are the surrender window in the regression (`Reserves_Urban_Spaces`).
 :::
@@ -558,9 +576,13 @@ within 25 km.
 :::
 
 ::: notes
-11–12. On the map, surrendered reserve land clustered near railway lines and within reach of the commercial network. That was not a finding; it was a question worth testing rigorously. So I tested it.
+11–12. On the map, surrendered reserve land clustered near railway lines and within reach of the commercial network. That was not a finding; it was a question worth testing rigorously. So I tested it. And when I visualized these reserve surrenders alongside all of my other data, I found something new.
 
-Method, to say aloud: logistic regression on all 128 reserves in the study, surrendered ~ rural population within 25 km (per 1,000). Odds ratio 1.77, 95% CI 1.44–2.17, p < 0.001, AUC 0.835 (`Reserves_Urban_Spaces/analysis/06b_LOGISTIC_REGRESSION_SYNTHESIS.md`, model M1). Say "odds," not "probability." Surrendered reserves had on average 3.5 times as many rural settlers within 25 km.
+Through logistic regression analysis across 128 reserves, I found that reserve surrenders had 77% higher odds of happening for every additional 1000 residents living within 25km of that reserve. Put simply, the more settlers there were nearby, living their lives, building their villages, and raising their families, the more likely it was that a First Nation gave up some of their land to settlers.
+
+While this phenomenon has been examined from the top down, through government mechanisms and complexities of treaty promises, this bottom-up view is new and highlights an additional dimension of how Indigenous land in Saskatchewan came to be owned by settlers.
+
+Method: logistic regression on all 128 reserves in the study, surrendered ~ rural population within 25 km (per 1,000). Odds ratio 1.77, 95% CI 1.44–2.17, p < 0.001, AUC 0.835 (`Reserves_Urban_Spaces/analysis/06b_LOGISTIC_REGRESSION_SYNTHESIS.md`, model M1). Say "odds," not "probability." Surrendered reserves had on average 3.5 times as many rural settlers within 25 km.
 
 Sources: working paper ("did not constitute a finding; it constituted a question worth testing rigorously"); SSHRC proposal.
 :::
@@ -584,9 +606,9 @@ They are the method.
 :::
 
 ::: notes
-12–13. Speed is only worth having if the results can be trusted. Every output gets checked against the sources, and that checking is where the history happens.
+12–13. All of this work has only been useful because it has been part of careful, thorough research. The help I’ve found from an LLM is not about just making more stuff. Speed is only worth having if the results can be trusted. Every output gets checked against the sources, and that checking is where the history happens. Sometimes the LLMs help me do that checking, like the tool you see here – I built it to quickly determine whether a person mentioned in one record was the same as a person mentioned elsewhere.
 
-Hand over to Jacob: "My knowledge graph started as a spreadsheet I didn't know was a knowledge graph. Jacob works with them at a much larger scale."
+Ultimately, there are many ways to use LLMs to do that kind of careful work. My knowledge graph started as a spreadsheet I didn't know was a knowledge graph. Jacob works with tools like these at a much larger scale.
 
-Sources: my words, from the working paper's Conclusion (not shown as a quotation on the slide). Photo: my own, of a *Saskatchewan Gazette* volume during the Justice of the Peace archive work, 7 February 2025 (`Summer_JP_Work/JOP Entries - Feb 7 2025/1921/IMG_8474.JPG`).
+Sources: my words, from the working paper's Conclusion (not shown as a quotation on the slide). Image: my review tool for linking people across the Justice of the Peace and other judicial personnel rosters (`Summer_JP_Work/Manual_Check/Cross_Dataset_Link_Conflicts_Review.html`).
 :::

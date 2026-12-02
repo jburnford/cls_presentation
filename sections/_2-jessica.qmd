@@ -501,9 +501,9 @@ Sources: working paper, "What the Failures Made Clear" (Figures 6–8). [TBD: in
 ```{=html}
 <style>
 #jessica-surrender-term .define { grid-template-columns: 150px 424px; }
-#jessica-surrender-term .img-col { width: 482px; top: 214px; height: 318px; background: none; }
-#jessica-surrender-term .img-col img { object-fit: contain; }
-#jessica-surrender-term .img-cap { top: 540px; bottom: auto; right: 0; width: 482px; text-align: left; }
+#jessica-surrender-term .img-col { right: 48px; width: 434px; top: 214px; height: 286px; background: none; }
+#jessica-surrender-term .img-col img { object-fit: contain; outline: 1px solid var(--baseline); outline-offset: -1px; }
+#jessica-surrender-term .img-cap { top: 508px; bottom: auto; right: 48px; width: 434px; text-align: left; }
 </style>
 ```
 

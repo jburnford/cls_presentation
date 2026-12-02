@@ -335,6 +335,13 @@ If time is short, skip this slide.
 
 ## Try alone, then share {#jessica-team .process .img-right label="Method"}
 
+```{=html}
+<style>
+#jessica-team .img-col { right: 48px; background: none; }
+#jessica-team .route { --step: 248px; }
+</style>
+```
+
 ::: {.route}
 ::: {.stop}
 Try

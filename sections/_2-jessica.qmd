@@ -27,6 +27,21 @@ Structure and wording from my template (`Do Better, Not More Template.pptx`, sli
 
 ## Ten days to a public map {#jessica-timeline .timeline label="Starting point"}
 
+```{=html}
+<style>
+#jessica-timeline .route { --y: 522px; }
+#jessica-timeline .pair { position: absolute; left: 202px; top: 215px; display: flex; align-items: center; }
+#jessica-timeline .pair img { height: 203px; width: auto; max-width: none; max-height: none; margin: 0; outline: 1px solid var(--baseline, #B7B3AA); }
+.workshop-reading #jessica-timeline .pair { position: static; flex-direction: column; gap: 24px; }
+.workshop-reading #jessica-timeline .pair img { width: 100%; height: auto; }
+</style>
+<div class="pair">
+  <img src="images/jessica/settlement-spreadsheet.png" alt="My settlement spreadsheet in Excel: one row per settlement, with columns of founding, incorporation, railway and post office dates and notes on each">
+  <span class="arrow"></span>
+  <img src="images/jessica/railway-timeline-poster.jpg" alt="Saskatchewan Railway Network Timeline, an interactive web map of settlements coloured by railway company">
+</div>
+```
+
 ::: {.route}
 ::: {.stop}
 Summer 2025

@@ -21,16 +21,16 @@ Rebuilt from scratch on 2026-11-17 in the new look (the 2026-11-13 draft was nev
 1. **Visualization as a research method** (divider). Jessica Jack, PhD Student; the four-label route.
 2. **Ten days to a public map** (timeline). Summer 2025 archives → 9 Jan 2026 first prompt → 19 Jan first public map → 16 Mar 25th visualization.
 3. **No programmer required** (definition, image column). Skills flattening; image: Aberdeen fire insurance map, 1910.
-4. **Minimal tools, maximum build** (text slide, image column). With: $30 CAD a month, a mid-tier model, an ordinary laptop. I could make: a knowledge graph of 406,697 nodes, 25 visualizations, 6,061 people linked. Image: three stills from the clips.
-5. **Iteration got cheap** (comparison, image column). Before: days / Now: minutes. Image TBD.
+4. **Small tools, big build** (text slide, image column). With: $30 CAD a month, a mid-tier model, an ordinary laptop. I could make: a knowledge graph of 406,697 nodes, 25 visualizations, 6,061 people linked. Image: three stills from the clips.
+5. **Iteration got cheap** (two visuals side by side, with arrow). Before: days, telegraph lines in ArcGIS / Now: minutes, the same lines in my web map; caption and two bullets under each.
 6. **Visualize, analyze, iterate** (cycle). Ask · Visualize · Analyze · Iterate, Repeat.
-7. **Distance measured in railway time** (visual, caption below). 🎬 One-Hour Corridor.
-8. **Junctions in the railway network** (visual). 🎬 Network graph; **8 towns** served by several railways. Optional cut if time is short.
+7. **Distance measured in railway time** (visual). 🎬 One-Hour Corridor; **One hour** by train from Saskatoon, 1890–1920.
+8. **Junctions in the railway network** (visual). 🎬 Network graph; **4 railways** connect in 7 towns, listed. Optional cut if time is short.
 9. **Try alone, then share** (process, image column). The JP web map: Try · Workshop · Hand over (ArcGIS layers).
 10. **Small villages were not farms** (visual). 🎬 Economic Hierarchy; 79% of working farm-village residents had non-farming jobs.
 11. **What one student can test** (big numbers, image column). 429 · 933 · 760,234 · 128; image: settlement network map.
 12. **Three visualizations that failed** (three side by side). ✗ Pie chart · ✗ Time-warped map (🎬, plays in its panel) · ✗ Travel-time grid.
-13. **How reserve land was lost** (definition, image column). Reserve surrender; image TBD.
+13. **How reserve land was lost** (definition, wide photo at right). Reserve surrender; photo of a camp at Carlyle (Western Development Museum), credited under it.
 14. **Testing a pattern from a map** (visual). Surrender overlay; +77% higher odds per 1,000 additional settlers within 25 km.
 15. **Closing statement** (statement, image column). "The skepticism and professional rigour that AI requires are not a caveat. They are the method." Image: Saskatchewan Gazette photo. Hands over to Jacob in the notes.
 

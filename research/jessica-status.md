@@ -1,34 +1,32 @@
 # Jessica's section: status and how to pick it up again
 
-Last updated 2026-11-17, at the end of the fourth working session.
+Last updated 2026-12-02, at the end of the fifth working session.
 
 ## Where things stand
 
-- **Section 2 was rebuilt from scratch on 2026-11-17** in the new look: `sections/_2-jessica.qmd`, 15 slides, about 13 minutes. The 2026-11-13 draft (written without Jessica's input, never reviewed) is gone; don't treat it as a baseline.
-- **How it was built:** the rough notes (`CLS Presentation Rough Notes.docx`) set the intent; Jessica's PowerPoint template (`Do Better, Not More Template.pptx`, uncommitted) set the structure and some wording; every fact comes from Jessica's own sources (list in `research/jessica-source-material.md`, plus the SSHRC proposal, statement of intent, bios, `Census_Data`, `Elevator_Analysis`, `Telegraph_Visualizations` and the fire insurance map analysis). Every slide is one of the guide's slide types. The slide-by-slide plan is in `outline.md`, section 2.
-- **Jessica approved the plan, then gave one full round of slide-by-slide feedback, all applied** (titles, line breaks, clips, layouts). A rule-check against `CLAUDE.md` was run after it.
-- **Committed locally on 2026-11-17, not pushed:** the shared theme changes (`c6fe5cc`) and the section (the commit after it). Push only when Jessica asks, with a heads-up to Jim and Jacob about the theme commit.
+- **2 December 2026 (fifth session):** Jessica reviewed every slide and every open decision from 17 November is closed. Both missing images are in. **Committed and pushed to `main`** at Jessica's request, so Jim and Jacob can see the section.
+- Section 2 is `sections/_2-jessica.qmd`, 15 slides, about 13 minutes, built from Jessica's own sources (`research/jessica-source-material.md`). The slide plan is in `outline.md`, section 2.
 
 ## Next session: start here
 
-1. `git pull --rebase` (Jim's and Jacob's agents push here too).
-2. Render and show Jessica the section (see *How to preview*). Their last notes were applied at the very end of the session, but Jessica hasn't yet seen these three results:
-   - the skills-flattening example now wraps naturally (no hand breaks);
-   - the Aberdeen fire insurance map now shows whole (`.img-col .contain`);
-   - the network clip re-recorded at a whole-number scale (the geographic-view flicker is gone).
-3. Work through the open decisions below, **one at a time**.
-4. When Jessica approves: commit (see below), then send Jim and Jacob the heads-up about the shared theme changes (Jessica sends it themself).
+1. `git pull --rebase`.
+2. Nothing is waiting on a decision. Remaining to-dos are under *Other open items*.
+3. Jessica sends Jim and Jacob the heads-up about the shared theme changes (`c6fe5cc` and the 2 December caption commit) themself.
 
-## Open decisions for Jessica (one at a time)
+## Decided on 2 December 2026 (don't re-litigate)
 
-1. **Network clip switch is still abrupt.** Frame-by-frame check showed the visualization itself switches from the geographic to the network view in a single frame (no animation), so slowing the recording can't soften it. Proposal: add a slow crossfade (about 1.5 s) between the two views in the recorded clip only. Needs Jessica's OK.
-2. **"Minimal tools, maximum build"** (Jessica's title) wraps beside the image column, leaving "build" alone on the second line. Options: a shorter title, or different handling of this slide.
-3. **79% and +77% side text.** The 176px side column can't break these phrases cleanly at 24px ("had non-farming jobs.", "settlers within / 25 km."). Jessica settled to keep the side column with shorter text, but it still fails the line-break rule. Options: the caption-below layout (as on the corridor slide) or a wider column.
-4. **Closing statement** is five lines beside the photo; the guide says about three. It now breaks at natural pauses. Options: drop the photo on that slide, or accept five lines.
-5. **Reserve surrender definition:** reworded by Claude to fit and break cleanly ("A First Nation giving up part of its reserve to the Crown under the Indian Act, usually for sale to settlers and often under heavy pressure."). It was always marked for Jessica to check; still is.
-6. **Images still to find** (Jessica will source them later): slide 5 *Iteration got cheap* (mapping before, e.g. an ArcGIS screenshot) and slide 13 *How reserve land was lost*. Both show a grey `[TBD: image …]` placeholder.
+- **Slide 3:** the Aberdeen map fills the column, cropped from the left so the "Aberdeen, Sask." title stays; a 3px `#34302D` left border matches the scan's own border; caption "Fire insurance map, Aberdeen, 1910" at 14px, 8px left of the map, baseline level with the map's bottom inside its border.
+- **Captions:** 14px (Jessica: 22–24px is far too big for a caption). Only where Jessica asks for one; currently slides 3 and 13. Documented in `CLAUDE.md` and `style-guide/markup.md` as the exception to the 22px floor.
+- **Slide 4 title:** *Small tools, big build*.
+- **Slide 5:** became two visuals side by side with an arrow: Before: days, the ArcGIS screenshot of the telegraph project; Now: minutes, the same lines in Jessica's telegraph web map. Under each: a caption, then the original two bullets (24px, body colour). Images shown whole; panels fit the images (no grey).
+- **Corridor slide:** same layout as the network slide (full clip + side column), side text "One hour / by train / from Saskatoon, / at 40 km/h." and "12 places / in reach by 1910 / up from 2 in 1890." (2, not 1: Dundurn and Osler, from `one_hour_corridor.json`).
+- **Network slide:** **7 towns**, not 8. CNoR never reached Weyburn (Jessica checked); the README is wrong, the data already right. Side: "4 railways / connect / in 7 towns:" and the towns as a 20px list. Clip: crossfade over the instant view switch, whole network after the fade, then a slow zoom from about 8 s; about 17 s in all.
+- **79% and +77%:** side columns widened on those slides only (240 and 200px); jobs as a 20px list; lines break at phrases. The +77% map keeps its size and centred position, with no grey behind it. Never zoom or crop a map.
+- **Slide 13:** the Carlyle camp photo (Western Development Museum), shown whole in a wide right column below the title; credit under it at 14px; definition re-broken to five lines at phrases. Jessica approved the definition wording.
+- **Closing statement:** 54px regular, not 64px bold ("it looks like yelling").
+- **How Jessica wants changes made:** apply feedback only to the slide under discussion; rearrange a slide rather than crop an image; slide-specific overrides are fine, since Jim's layout differs from this one.
 
-## Decisions made this session (don't re-litigate)
+## Decided on 17 November 2026 (don't re-litigate)
 
 - **Section title and route:** *Visualization as a research method*; labels Starting point · Method · Results · Checking (from Jessica's template).
 - **Design ethos:** minimal but explicit text, plus something related for the eye to rest on. Text-only slides get a real, related image in an **image column** (Jessica chose this over the visual-slide side column or a bottom strip).
@@ -88,6 +86,9 @@ The title's comma ("Do Better, Not More") is decided and in `CLAUDE.md`, but `sl
 Jessica finds "Working" in *Historians Working With LLMs* bland and wants a word for a more engaged process. Ruled out: "Grappling" (implies animosity) and "Experimenting" ("we're researching, not testing"). Candidates: **Researching With** (recommended), **Reading With**, Doing History With, Thinking With, Inquiring With. No decision yet. Jessica's template uses "Historians Researching With LLMs".
 
 ## Other open items
+
+0. **Slide 13 photo:** get the Western Development Museum item number and date; `[TBD]` in the notes.
+0. **Not yet in `style-guide/index.html` or `demo.html`:** the image column, caption-below visuals and the 14px caption.
 
 1. **One-Hour Corridor map:** its sidebar shows Osler at "132.8 km by rail" and Dalmeny at "127.5 km by rail," yet both count as within one hour (40 km). Check the visualization's logic before the talk. `[TBD]` in the slide notes.
 2. **Working paper figures:** in the published paper, `failed_pie.png` shows the waffle chart and `failed_waffle.png` the pie, so Figures 6a and 6b have swapped captions.

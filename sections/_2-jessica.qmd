@@ -76,8 +76,12 @@ do it has narrowed.
 I worked in plain English with a coding agent, so I no longer waited on someone else's time or skills.]{.second}
 :::
 
-::: {.img-col .contain}
-![](images/jessica/aberdeen-fire-insurance-1910.jpg){fig-alt="Fire insurance map of Aberdeen, Saskatchewan, 1910: a hand-drawn plan of the town's lots and buildings"}
+::: {.img-col}
+![](images/jessica/aberdeen-fire-insurance-1910.jpg){style="object-position: right center; border-left: 3px solid #34302D; box-sizing: border-box" fig-alt="Fire insurance map of Aberdeen, Saskatchewan, 1910: a hand-drawn plan of the town's lots and buildings"}
+:::
+
+::: {.img-cap}
+Fire insurance map, Aberdeen, 1910
 :::
 
 ::: notes
@@ -88,7 +92,7 @@ Sources: rough notes ("Skills flattening," "Not being gated by other peoples' ca
 Image: fire insurance map of Aberdeen, 1910 (Library and Archives Canada; `KnowledgeGraph/Fire_Insurance_Map_Analysis/Maps/Aberdeen_FIM_1910.jpg`). I read and transcribed fire insurance maps for 26 Saskatchewan settlements myself; the coding agent helped me parse those transcriptions and add them to the typology analysis (`parse_fima_docs.py`, `FIMA_Typology_Synthesis.md`, April 2026). Reading the maps took a historian's eye; getting them into the analysis no longer needed a programmer.
 :::
 
-## Minimal tools, maximum build {#jessica-resources .text .img-right label="Starting point"}
+## Small tools, big build {#jessica-resources .text .img-right label="Starting point"}
 
 ::: {.lists}
 ::: {}
@@ -126,28 +130,40 @@ Sources: wording follows my template, slide 3. The working paper's "Computationa
 Images: final frames of three of the clips in this section (One-Hour Corridor, Network Graph, Economic Hierarchy), all from jjax07.github.io/Sask_Railway_Visualizations.
 :::
 
-## Iteration got cheap {#jessica-days .comparison .img-right label="Method"}
+## Iteration got cheap {#jessica-days .side-by-side label="Method"}
 
-::: {.lists}
-::: {}
+```{=html}
+<style>#jessica-days .vis-sm { height: auto; background: none; } #jessica-days .vis-sm img { height: auto; } #jessica-days .panel ul { gap: 12px; } #jessica-days .panel li { font-size: 24px; color: var(--body); }</style>
+```
+
+::: {.series .seq}
+::: {.panel}
 Before: days
 
-- The software\
-  sets the output,\
-  as in ArcGIS
-- Each change\
-  is made by hand
+::: {.vis-sm}
+![](images/jessica/arcgis-telegraph-lines.jpg){fig-alt="ArcGIS Pro window: a scanned 1886 map of Mounted Police stations and patrols with digitized telegraph lines, layer list and geoprocessing tools"}
 :::
-::: {}
+
+Telegraph lines in ArcGIS
+
+- The software sets the output, as in ArcGIS
+- Each change is made by hand
+:::
+
+[]{.arrow}
+
+::: {.panel}
 Now: minutes
+
+::: {.vis-sm}
+![](images/jessica/telegraph-web-map.jpg){fig-alt="Web map of Saskatchewan telegraph networks, 1883 to 1915, with lines coloured by operator"}
+:::
+
+The same lines in my web map
 
 - I describe the change in plain English
 - I see the new version the same afternoon
 :::
-:::
-
-::: {.img-col}
-[TBD: image of mapping before, for example an ArcGIS screenshot]{.second}
 :::
 
 ::: notes
@@ -155,7 +171,9 @@ Now: minutes
 
 Sources: rough notes ("Visualizations as method"); working paper, "The Process": a question became worth pursuing "when the time cost of trying it was an afternoon rather than a month."
 
-[TBD: Jessica to find an image of the "before" way of mapping.]
+On the slide before, these were bullets: Before, days: the software sets the output, as in ArcGIS; each change is made by hand. Now, minutes: I describe the change in plain English; I see the new version the same afternoon.
+
+Images: my ArcGIS Pro project `Telegraph_Lines`, with the 1886 map of Mounted Police stations and patrols and the digitized layer `Telegraph_Lines_Feb12_Final` (screenshot, `additional_images/ArcGIS screenshot.png`). Then the same lines in my web map, `Telegraph_Visualizations/index.html` (first commit 12 February 2026). Its CARTO background tiles now need an API key, so the screenshot uses the Esri dark grey basemap instead, zoomed to the lines.
 :::
 
 ## Visualize, analyze, iterate {#jessica-cycle .cycle label="Method"}
@@ -197,8 +215,9 @@ The agent did not analyze the data or produce conclusions. It translated my ques
 Sources: my template's agenda ("visualize, analyze, iterate, repeat"); rough notes ("interactive, iterative way of doing the visualizations"); working paper, "The Process" and "What Claude Code Did." "Ask" is added as a first station because the cycle type needs four.
 :::
 
-## Distance measured in railway time {#jessica-corridor .visual .caption-below label="Method"}
+## Distance measured in railway time {#jessica-corridor .visual label="Method"}
 
+::: {.vis-row}
 ::: {.vis}
 ```{=html}
 <video data-autoplay muted playsinline controls poster="images/jessica/one-hour-corridor-poster.jpg">
@@ -207,8 +226,22 @@ Sources: my template's agenda ("visualize, analyze, iterate, repeat"); rough not
 </video>
 ```
 :::
+::: {.side style="width: 200px; flex: none"}
+[One hour]{.head}
 
-[Places within one hour of Saskatoon by train, 1890–1920]{.second}
+by train\
+from Saskatoon,\
+at 40 km/h.
+
+::: {.gap}
+:::
+
+[12 places]{.head}
+
+in reach by 1910\
+up from 2 in 1890.
+:::
+:::
 
 ::: notes
 5–6. The clip plays by itself: Saskatoon's one-hour reach by train, 1890 to 1920. I built it within days of my first session; it was the first thing I pushed to GitHub to share with Jim and colleagues.
@@ -219,7 +252,7 @@ One hour means 40 km at 40 km/h, a proxy for branch-line speeds.
 
 [TBD: check before the talk. In the clip's sidebar, Osler shows "132.8 km by rail" and Dalmeny "127.5 km by rail," yet both count as within one hour.]
 
-Sources: working paper, "The Process." Live: jjax07.github.io/Sask_Railway_Visualizations/one_hour_map.html. Clip recorded by `scripts/record_jessica_clips.py`.
+Sources: working paper, "The Process." Live: jjax07.github.io/Sask_Railway_Visualizations/one_hour_map.html. Side figures: `Sask_Railway_Visualizations/data/one_hour_corridor.json`. One hour = 40 km at an assumed 40 km/h average train speed (the visualization's own assumption). 12 settlements lie within 40 km of Saskatoon; 2 were connected by rail in 1890 (Dundurn, Osler), 6 by 1905, all 12 by 1910. Clip recorded by `scripts/record_jessica_clips.py`.
 :::
 
 ## Junctions in the railway network {#jessica-network .visual label="Method"}
@@ -233,19 +266,34 @@ Sources: working paper, "The Process." Live: jjax07.github.io/Sask_Railway_Visua
 </video>
 ```
 :::
-::: {.side}
-[8 towns]{.head}
+::: {.side style="width: 200px; flex: none"}
+[4 railways]{.head}
 
-served by several railways.
+connect\
+in 7 towns:
+
+```{=html}
+<style>#jessica-network .town-list ul { gap: 14px; } #jessica-network .town-list li { font-size: 20px; color: var(--second); }</style>
+```
+
+::: {.town-list}
+- Regina
+- Saskatoon
+- Moose Jaw
+- Prince Albert
+- Yorkton
+- Nokomis
+- Biggar
+:::
 :::
 :::
 
 ::: notes
-6–7. The clip switches from the map to a network view, which places settlements by their rail connections instead of their location. Eight multi-railway junctions stood out: the cities, and less obvious places like Nokomis and Biggar.
+6–7. The clip switches from the map to a network view, which places settlements by their rail connections instead of their location. Seven multi-railway junctions stood out: the cities, and less obvious places like Nokomis and Biggar.
 
-The clip holds on the map for 4 seconds, then the switch to the network view plays at half speed. The patterns became questions worth investigating because they became visible.
+The clip holds on the map for 4 seconds, then fades into the network view showing the whole network, and after a pause slowly zooms in (about 17 seconds in all). The patterns became questions worth investigating because they became visible.
 
-Sources: working paper, "What the Process Made Possible." The eight junctions are listed in the `Sask_Railway_Visualizations` README (Saskatoon, Regina, Moose Jaw, Prince Albert, Yorkton, Weyburn, Nokomis, Biggar). Live: network_graph.html.
+Sources: working paper, "What the Process Made Possible." The seven junctions are the settlements with more than one railway in `Sask_Railway_Visualizations/data/settlement_connections.json`, the data the clip draws: Regina and Saskatoon (CPR, QLSRSC, CNoR, GTPR), Moose Jaw (CPR, CNoR, GTPR), Prince Albert (QLSRSC, CNoR), Yorkton (GTPR and a smaller line, M&NW), Nokomis and Biggar (CPR, GTPR). The repository README still lists Weyburn as an eighth (CNoR, 1910), but CNoR never reached Weyburn (checked by Jessica, 2 December 2026); the data was already corrected. Live: network_graph.html.
 
 If time is short, skip this slide.
 :::
@@ -297,12 +345,23 @@ Sources: rough notes ("Just trying things, and then being able to bring them to 
 </video>
 ```
 :::
-::: {.side}
+::: {.side style="width: 240px; flex: none"}
 [79%]{.num}
 
-of working residents in farm villages had non-farming jobs.
+of working residents\
+in farm villages\
+had non-farming jobs:
 
-Grain buyers, bank clerks, blacksmiths, station agents.
+```{=html}
+<style>#jessica-hierarchy .job-list ul { gap: 14px; } #jessica-hierarchy .job-list li { font-size: 20px; color: var(--second); }</style>
+```
+
+::: {.job-list}
+- Grain buyers
+- Bank clerks
+- Blacksmiths
+- Station agents
+:::
 :::
 :::
 
@@ -387,28 +446,44 @@ Sources: working paper, "What the Failures Made Clear" (Figures 6–8). [TBD: in
 
 ## How reserve land was lost {#jessica-surrender-term .definition .img-right label="Checking"}
 
+```{=html}
+<style>
+#jessica-surrender-term .define { grid-template-columns: 150px 424px; }
+#jessica-surrender-term .img-col { width: 482px; top: 214px; height: 318px; background: none; }
+#jessica-surrender-term .img-col img { object-fit: contain; }
+#jessica-surrender-term .img-cap { top: 540px; bottom: auto; right: 0; width: 482px; text-align: left; }
+</style>
+```
+
 ::: {.define}
-Reserve surrender
+Reserve\
+surrender
 
-A First Nation giving up part\
-of its reserve to the Crown\
-under the Indian Act, usually\
-for sale to settlers and often\
-under heavy pressure.
+A First Nation giving up\
+part of its reserve to the Crown\
+under the Indian Act,\
+usually for sale to settlers\
+and often under heavy pressure.
 
-[For example: 54 parcels on 42\
-Saskatchewan reserves were\
-surrendered, 1877–1933.]{.second}
+[For example: 54 parcels\
+on 42 Saskatchewan reserves\
+were surrendered, 1877–1933.]{.second}
 :::
 
 ::: {.img-col}
-[TBD: image for reserve surrender]{.second}
+![](images/jessica/carlyle-camp-wdm.jpg){fig-alt="Historical photograph: a camp of tipis at Carlyle, Saskatchewan, with a group of settlers in town clothes walking past; handwritten on the print, Indian Camp, Carlyle"}
+:::
+
+::: {.img-cap}
+Camp at Carlyle. Western Development Museum
 :::
 
 ::: notes
 11. A term this room won't know, needed for the next slide.
 
-[TBD: Jessica to check the definition's wording; it was drafted for this audience, not quoted from my work. And to find an image.]
+Definition wording drafted for this audience, not quoted from my work; checked by Jessica, 2 December 2026.
+
+Image: photograph of a camp at Carlyle, Saskatchewan, with settlers walking past; handwritten on the print, \"Indian Camp, Carlyle.\" Western Development Museum collections (`additional_images/image33.jpg`). [TBD: get the WDM item number and date before the talk.]
 
 Example: surrender data compiled by Ashley Rabbitskin and Julian Rioux, Mapping Settler Colonialism (54 parcels, 42 reserves). The years 1877–1933 are the surrender window in the regression (`Reserves_Urban_Spaces`).
 :::
@@ -416,13 +491,17 @@ Example: surrender data compiled by Ashley Rabbitskin and Julian Rioux, Mapping 
 ## Testing a pattern from a map {#jessica-test .visual label="Checking"}
 
 ::: {.vis-row}
-::: {.vis}
+::: {.vis style="background: none"}
 ![](images/jessica/reserve-surrender-overlay.jpg){fig-alt="Map of settlements coloured by when they were founded relative to the nearest reserve surrender, with surrendered reserve land and railway lines"}
 :::
-::: {.side}
+::: {.side style="width: 200px; flex: none"}
 [+77%]{.num}
 
-higher odds of a surrender for every 1,000 additional settlers within 25 km.
+higher odds\
+of a surrender\
+for every 1,000\
+additional settlers\
+within 25 km.
 :::
 :::
 
@@ -441,6 +520,10 @@ professional rigour\
 that AI requires\
 are not a caveat.\
 They are the method.
+
+```{=html}
+<style>.reveal .slides > section#jessica-rigour.statement > p { font-size: 54px; font-weight: 400; }</style>
+```
 
 ::: {.img-col}
 ![](images/jessica/saskatchewan-gazette-1921.jpg){fig-alt="An open bound volume of the Saskatchewan Gazette in an archive reading room"}

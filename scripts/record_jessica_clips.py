@@ -6,11 +6,15 @@ advanced exactly one frame at a time, with a screenshot after each step, so the
 clips play smoothly at 25 fps however long each screenshot takes. Output: an
 H.264 MP4, a VP9 WebM and a final-frame JPEG poster per clip.
 
-Needs playwright and imageio-ffmpeg (pip install playwright imageio-ffmpeg).
+A clip can crossfade over a page change that happens in one frame: fade=(start ms, length ms)
+blends the last frame before start into the live frames.
+
+Needs playwright, imageio-ffmpeg and pillow (pip install playwright imageio-ffmpeg pillow).
 usage: python3 scripts/record_jessica_clips.py <Sask_Railway_Visualizations dir> images/jessica [clip ...]
 """
 import os, shutil, subprocess, sys, tempfile, time
 import imageio_ffmpeg
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
@@ -29,15 +33,40 @@ def eh_setup(pg):
 def click(sel):
     return lambda p: p.click(sel)
 
+# Network graph: u = 0 frames the whole network (its settled layout), u = 1 the page's
+# own framing; in between, eased, the centre moves linearly and the scale geometrically.
+# Set on every frame from recording time, because the page's own timers drift on the
+# frozen clock.
+NET_VIEW = """u => {
+  const g = svg.select('g'), W = graphWidth, H = graphHeight, pad = 30;
+  const n = svg.selectAll('.node, .node-diamond').data();
+  const xs = n.map(d => d.forceX), ys = n.map(d => d.forceY);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const fit = {k: Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0)), cx: (x0 + x1) / 2, cy: (y0 + y1) / 2};
+  const home = {k: 1, cx: W / 2, cy: H / 2};
+  const tf = v => `translate(${W / 2 - v.k * v.cx},${H / 2 - v.k * v.cy}) scale(${v.k})`;
+  const t = d3.easeCubicInOut(Math.max(0, Math.min(1, u)));
+  g.attr('transform', tf({k: fit.k * Math.pow(home.k / fit.k, t),
+    cx: fit.cx + (home.cx - fit.cx) * t, cy: fit.cy + (home.cy - fit.cy) * t}));
+}"""
+
+def net_fit_then_switch(p):
+    p.evaluate(NET_VIEW, 0)
+    p.click("#forceBtn")
+
 # Each clip: page, setup before recording, (ms, action) steps, total length in ms.
 CLIPS = {
     "one-hour-corridor": dict(page="one_hour_map", setup=None,
         steps=[(1000, click("#playBtn"))], length=12000),
-    # Hold the map 4 s, switch at about one-seventh speed, then hold the settled network view; no zoom.
+    # Hold the map 4 s; switch at about one-seventh speed, crossfading over 1.5 s (the page
+    # swaps views in one frame), with the whole network in frame; hold it, then zoom in
+    # slowly over 6 s to the page's own framing and hold.
     "network-graph": dict(page="network_graph", viewport=(1600, 900), dsf=2,
         setup=lambda p: p.evaluate(SET_YEAR, 1920),
-        steps=[(4000, click("#forceBtn")), (4000, lambda p: p.mouse.move(1590, 890))],
-        slow=[(4000, 12000, 0.15)], length=15000),
+        steps=[(4000, net_fit_then_switch), (4000, lambda p: p.mouse.move(1590, 890))],
+        each=lambda p, t: t >= 4000 and p.evaluate(NET_VIEW, (t - 8250) / 6000),
+
+        slow=[(4000, 10000, 0.15)], fade=(4000, 1500), length=16750),
     "railway-timeline": dict(page="railway_timeline", setup=None,
         steps=[(800, click("#playBtn"))], length=14500),
     # dsf=2: a whole-number scale, so map tiles meet without flickering seams.
@@ -72,12 +101,23 @@ def record(pg, clip, out_dir, name):
     frames_dir = tempfile.mkdtemp(prefix=f"{name}-", dir=out_dir)
     steps = sorted(clip["steps"], key=lambda s: s[0])
     n = clip["length"] // STEP
+    before = None
     for k in range(n):
         t = k * STEP
         while steps and steps[0][0] <= t:
             steps.pop(0)[1](pg)
         pg.clock.run_for(rate(clip, t))
-        pg.screenshot(path=os.path.join(frames_dir, f"f{k:05d}.jpg"), type="jpeg", quality=92)
+        if clip.get("each"):
+            clip["each"](pg, t)
+        f = os.path.join(frames_dir, f"f{k:05d}.jpg")
+        pg.screenshot(path=f, type="jpeg", quality=92)
+        fade = clip.get("fade")
+        if fade and fade[0] <= t < fade[0] + fade[1] and k > 0:
+            if before is None:
+                before = Image.open(os.path.join(frames_dir, f"f{k-1:05d}.jpg")).convert("RGB")
+            a = (t - fade[0] + STEP) / fade[1]
+            a = a * a * (3 - 2 * a)  # ease in and out
+            Image.blend(before, Image.open(f).convert("RGB"), a).save(f, quality=92)
     pk = min(n - 1, clip.get("poster_at", clip["length"]) // STEP)
     shutil.copy(os.path.join(frames_dir, f"f{pk:05d}.jpg"), os.path.join(out_dir, f"{name}-poster.jpg"))
     mp4, webm = encode(frames_dir, out_dir, name)

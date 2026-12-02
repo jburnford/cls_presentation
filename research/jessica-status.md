@@ -10,7 +10,7 @@ Last updated 2026-12-02, at the end of the fifth working session.
 ## Next session: start here
 
 1. `git pull --rebase`.
-2. Nothing is waiting on a decision. Remaining to-dos are under *Other open items*.
+2. Nothing is waiting on a decision. The factual loose ends are closed for the talk (see *Other open items*).
 3. Jessica sends Jim and Jacob the heads-up about the shared theme changes (`c6fe5cc` and the 2 December caption commit) themself.
 
 ## Decided on 2 December 2026 (don't re-litigate)
@@ -79,21 +79,25 @@ Small fix, no decision needed: the time-warped map's poster (the still shown in 
 - Then the section commit(s). Push only when Jessica asks.
 - `Do Better, Not More Template.pptx` stays uncommitted.
 
-## Talk subtitle: under discussion
+## Talk subtitle: decided
 
-The title's comma ("Do Better, Not More") is decided and in `CLAUDE.md`, but `slides.qmd` still says "Do Better Not More". Changing it is a shared-file change: ask Jessica, then its own commit and a heads-up.
-
-Jessica finds "Working" in *Historians Working With LLMs* bland and wants a word for a more engaged process. Ruled out: "Grappling" (implies animosity) and "Experimenting" ("we're researching, not testing"). Candidates: **Researching With** (recommended), **Reading With**, Doing History With, Thinking With, Inquiring With. No decision yet. Jessica's template uses "Historians Researching With LLMs".
+**2 December 2026:** the subtitle stays *Historians Working With LLMs* (Jessica). The "Researching With" alternatives are dropped. The title's comma ("Do Better, Not More") was added to `slides.qmd`, `index.qmd` and `outline.md` the same day, in its own commit.
 
 ## Other open items
 
-0. **Slide 13 photo:** get the Western Development Museum item number and date; `[TBD]` in the notes.
-0. **Not yet in `style-guide/index.html` or `demo.html`:** the image column, caption-below visuals and the 14px caption.
+**Closed for the talk (Jessica, 2 December 2026):** none of the factual loose ends needs fixing for the presentation. "The specifics not being 100% correct is a problem for the dissertation, not this broad-strokes presentation." Don't chase them for the deck:
 
-1. **One-Hour Corridor map:** its sidebar shows Osler at "132.8 km by rail" and Dalmeny at "127.5 km by rail," yet both count as within one hour (40 km). Check the visualization's logic before the talk. `[TBD]` in the slide notes.
-2. **Working paper figures:** in the published paper, `failed_pie.png` shows the waffle chart and `failed_waffle.png` the pie, so Figures 6a and 6b have swapped captions.
-3. **Statement of intent and research statement** say "probability" of surrender where the model gives odds; the statement of intent's "fewer than twenty-five people, yet nine out of ten" combines two separate facts.
-4. **Safari** playback untested; **PowerPoint export** script doesn't exist yet; **Jim reviews** the whole deck before publishing.
+- Slide 13 photo: Western Development Museum item number and date.
+- One-Hour Corridor map: Osler (132.8 km) and Dalmeny (127.5 km by rail) counted as within one hour.
+- Working paper: Figures 6a and 6b have swapped captions (pie and waffle files swapped).
+- Statement of intent and research statement say "probability" where the model gives odds; "fewer than twenty-five people, yet nine out of ten" combines two facts.
+
+These belong to the dissertation, not the deck.
+
+Still open, not Jessica's content:
+
+- `style-guide/index.html` and `demo.html` don't show the image column, caption-below visuals or the 14px caption yet.
+- Safari playback untested; the PowerPoint export script doesn't exist yet; Jim reviews the whole deck before publishing.
 
 ## How to preview
 

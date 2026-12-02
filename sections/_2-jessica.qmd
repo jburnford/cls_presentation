@@ -578,7 +578,7 @@ within 25 km.
 ::: notes
 11–12. On the map, surrendered reserve land clustered near railway lines and within reach of the commercial network. That was not a finding; it was a question worth testing rigorously. So I tested it. And when I visualized these reserve surrenders alongside all of my other data, I found something new.
 
-Through logistic regression analysis across 128 reserves, I found that reserve surrenders had 77% higher odds of happening for every additional 1000 residents living within 25km of that reserve. Put simply, the more settlers there were nearby, living their lives, building their villages, and raising their families, the more likely it was that a First Nation gave up some of their land to settlers.
+I compared all 128 reserves in my study, the 42 that surrendered land and the 86 that didn't. Reserves had 77% higher odds of a surrender for every additional 1,000 settlers living within 25 km. Put simply, the more settlers there were nearby, living their lives, building their villages, and raising their families, the more likely it was that a First Nation gave up some of their land to settlers.
 
 While this phenomenon has been examined from the top down, through government mechanisms and complexities of treaty promises, this bottom-up view is new and highlights an additional dimension of how Indigenous land in Saskatchewan came to be owned by settlers.
 

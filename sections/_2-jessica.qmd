@@ -125,6 +125,10 @@ Image: fire insurance map of Aberdeen, 1910 (Library and Archives Canada; `Knowl
 
 ## Small tools, big build {#jessica-resources .text .img-right label="Starting point"}
 
+```{=html}
+<style>#jessica-resources .img-col { right: 48px; }</style>
+```
+
 ::: {.lists}
 ::: {}
 With:

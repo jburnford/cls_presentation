@@ -560,10 +560,23 @@ Image: photograph of a camp at Carlyle, Saskatchewan, with settlers walking past
 Example: surrender data compiled by Ashley Rabbitskin and Julian Rioux, Mapping Settler Colonialism (54 parcels, 42 reserves). The years 1877–1933 are the surrender window in the regression (`Reserves_Urban_Spaces`).
 :::
 
-## Testing a pattern from a map {#jessica-test .visual label="Checking"}
+## Testing<br>a pattern<br>from a map {#jessica-test .visual label="Checking"}
+
+```{=html}
+<style>
+/* Full-height map at the right edge (inset 48px, like the section's other right-edge
+   images), from just under the top line to just above the slide number. The title keeps
+   the fixed header position on three hand-set lines; the claim is right-aligned a medium
+   gap from the map, its last baseline level with the map's bottom (Jessica, 4 Dec 2026). */
+#jessica-test .vis { position: absolute; top: 60px; right: 48px; width: 666px; height: 600px; background: none; }
+#jessica-test .vis img { outline: 1px solid var(--baseline); outline-offset: -1px; }
+#jessica-test .side { position: absolute; left: 128px; bottom: 60px; width: 390px !important;
+  text-align: right; align-items: flex-end; }
+</style>
+```
 
 ::: {.vis-row}
-::: {.vis style="background: none"}
+::: {.vis}
 ![](images/jessica/reserve-surrender-overlay.jpg){fig-alt="Map of settlements coloured by when they were founded relative to the nearest reserve surrender, with surrendered reserve land and railway lines"}
 :::
 ::: {.side style="width: 200px; flex: none"}

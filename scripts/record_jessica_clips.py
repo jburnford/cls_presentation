@@ -27,6 +27,9 @@ SET_YEAR = """y => { const s = document.getElementById('yearSlider');
   s.dispatchEvent(new Event('change', {bubbles: true})); }"""
 
 def eh_setup(pg):
+    # The page centres on 52 N, which leaves empty north and cuts off the settlements
+    # along the US border; centre on the settled south instead, at the page's own zoom.
+    pg.evaluate("map.setView([51.3, -105.8], 6.5, {animate: false})")
     for b in pg.query_selector_all(".filter-btn"):
         b.click()
 

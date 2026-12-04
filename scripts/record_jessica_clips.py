@@ -27,9 +27,11 @@ SET_YEAR = """y => { const s = document.getElementById('yearSlider');
   s.dispatchEvent(new Event('change', {bubbles: true})); }"""
 
 def eh_setup(pg):
-    # The page centres on 52 N, which leaves empty north and cuts off the settlements
-    # along the US border; centre on the settled south instead, at the page's own zoom.
-    pg.evaluate("map.setView([51.3, -105.8], 6.5, {animate: false})")
+    # Frame the settled south with a little room around it. The page's own view (52 N,
+    # zoom 6.5) leaves empty north and cuts off the settlements along the US border.
+    # The settlements run 49.0-53.6 N and 110.0-101.4 W; the one site far north, at
+    # La Loche (56.3 N), is left out of frame, as it was in the page's own view.
+    pg.evaluate("() => { map.options.zoomSnap = 0; map.setView([51.3, -105.75], 6.8, {animate: false}); }")
     for b in pg.query_selector_all(".filter-btn"):
         b.click()
 

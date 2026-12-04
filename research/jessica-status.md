@@ -12,6 +12,7 @@ Last updated 2026-12-02, at the end of the fifth working session.
 1. `git pull --rebase`.
 2. Nothing is waiting on a decision. The factual loose ends are closed for the talk (see *Other open items*).
 3. Jessica sends Jim and Jacob the heads-up about the shared theme changes (`c6fe5cc` and the 2 December caption commit) themself.
+4. **Done 4 December 2026:** the four clips in section 2 (corridor, network, economic hierarchy, time-warped map) now have `loop`; section 2 has no `.motion` slides, so nothing else needed changing. **Request (Jessica, 3 December 2026):** make every animation loop automatically instead of playing once. Their words: "I want to change it so that any animations automatically loop, instead of only playing once. That change does not need to be made now, but I want the note recorded." Make it when Jessica says to. Before building it: the shared `CLAUDE.md` (*Audience*, "Calm motion") currently says "nothing flashing, fast or looping", and `slides-motion.html` is a shared file. **Scope decided (Jessica, 3 December 2026): section 2 only.** Their words: "Only my section - the others can make their own changes if they want to." So the shared rule and the other sections stay as they are. Build it as a section-2-only override (e.g. a class on section 2's slides), not as a change to the shared script's default.
 
 ## Decided on 2 December 2026 (don't re-litigate)
 

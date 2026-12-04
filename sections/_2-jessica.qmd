@@ -265,7 +265,7 @@ Sources: my template's agenda ("visualize, analyze, iterate, repeat"); rough not
 ::: {.vis-row}
 ::: {.vis}
 ```{=html}
-<video data-autoplay muted playsinline controls poster="images/jessica/one-hour-corridor-poster.jpg">
+<video data-autoplay loop muted playsinline controls poster="images/jessica/one-hour-corridor-poster.jpg">
   <source src="images/jessica/one-hour-corridor.mp4" type="video/mp4">
   <source src="images/jessica/one-hour-corridor.webm" type="video/webm">
 </video>
@@ -303,7 +303,7 @@ Sources: working paper, "The Process." Live: jjax07.github.io/Sask_Railway_Visua
 ::: {.vis-row}
 ::: {.vis}
 ```{=html}
-<video data-autoplay muted playsinline controls poster="images/jessica/network-graph-poster.jpg">
+<video data-autoplay loop muted playsinline controls poster="images/jessica/network-graph-poster.jpg">
   <source src="images/jessica/network-graph.mp4" type="video/mp4">
   <source src="images/jessica/network-graph.webm" type="video/webm">
 </video>
@@ -395,7 +395,7 @@ Sources: rough notes ("Just trying things, and then being able to bring them to 
 ::: {.vis-row}
 ::: {.vis}
 ```{=html}
-<video data-autoplay muted playsinline controls poster="images/jessica/economic-hierarchy-poster.jpg">
+<video data-autoplay loop muted playsinline controls poster="images/jessica/economic-hierarchy-poster.jpg">
   <source src="images/jessica/economic-hierarchy.mp4" type="video/mp4">
   <source src="images/jessica/economic-hierarchy.webm" type="video/webm">
 </video>
@@ -483,7 +483,7 @@ Hid the geography
 
 ::: {.vis-sm}
 ```{=html}
-<video data-autoplay muted playsinline controls poster="images/jessica/time-warped-cartogram-poster.jpg">
+<video data-autoplay loop muted playsinline controls poster="images/jessica/time-warped-cartogram-poster.jpg">
   <source src="images/jessica/time-warped-cartogram.mp4" type="video/mp4">
   <source src="images/jessica/time-warped-cartogram.webm" type="video/webm">
 </video>

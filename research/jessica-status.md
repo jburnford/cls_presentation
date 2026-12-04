@@ -5,6 +5,7 @@ Last updated 2026-12-04, at the end of the sixth working session.
 ## Where things stand
 
 - **4 December 2026 (sixth session):** the speaker notes now match Jessica's revised script (`Section 2 Script.docx`, revised 3 December) word for word, and the four clips loop. Pushed to `main`. Script edits from the coming test run go in both places: the `::: notes` blocks and the Word script.
+- **Later on 4 December:** the economic hierarchy clip was re-recorded with the map centred on the settlements (51.3 N, zoom 6.8; `eh_setup` in `scripts/record_jessica_clips.py`), so the southern settlements are no longer cut off. Slide 14 (*Testing a pattern from a map*) now has the map at full height on the right (666 × 600, inset 48px), the title on three hand-set lines, and the +77% claim right-aligned beside it with its last line level with the map's bottom; the right alignment is an exception Jessica approved. Both pushed.
 - **2 December 2026 (fifth session):** Jessica reviewed every slide and every open decision from 17 November is closed. Both missing images are in. **Committed and pushed to `main`** at Jessica's request, so Jim and Jacob can see the section.
 - Section 2 is `sections/_2-jessica.qmd`, 15 slides, about 13 minutes, built from Jessica's own sources (`research/jessica-source-material.md`). The slide plan is in `outline.md`, section 2.
 

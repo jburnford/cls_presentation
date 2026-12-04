@@ -160,9 +160,11 @@ I could make:
 :::
 
 ::: notes
-2–3. What I am describing is skills flattening in practice. As the barrier to accessing these skills lowers or is erased, people like me can do more. Each of these visualizations used to need a programmer, a web developer, or even a data team. And while those are still important roles in other contexts, no one was going to give me a grant for that stuff as a PhD student.
+2–3. This is a pretty big reduction in the barrier to entry with this kind of work. As that barrier lowers or is erased, people like me can do more. Each of these visualizations used to need a programmer, a web developer, or even a data team. And while those are still important roles in other contexts, no one was going to give me a grant for that stuff as a PhD student.
 
-With my laptop, $30 a month to Anthropic, and access to a mid-tier Claude model, I could suddenly do so much. I also started at a time when LLMs were improving but far more error-prone than they are now, defaulting to easy but incorrect solutions. I immediately got into the habit of checking outputs closely and testing calculations to ensure their accuracy. Usage limits also made me plan each session deliberately. The rigour imposed by these structural limitations became part of the method. So skills-flattening opened doors, but I walked through them with caution and care.
+With my laptop, $30 a month to Anthropic, and access to a mid-tier Claude model, I could suddenly do so much. I also started at a time when LLMs were improving but quite obviously error-prone, defaulting to easy but incorrect solutions. I immediately got into the habit of checking outputs closely and testing calculations to ensure their accuracy. Usage limits also made me plan each session deliberately. The rigour imposed by these structural limitations became part of my method. So skills-flattening opened doors, but I walked through them with caution and care.
+
+Using these techniques, I’ve created a massive knowledge graph, made more than 25 interactive visualizations, and helped to link more than 6000 people across multiple types of governmental records.
 
 Sources: wording follows my template, slide 3. The working paper's "Computational Resources" section: Claude Pro at $20 USD / $30 CAD a month; Claude Sonnet (claude-sonnet-4-5, then claude-sonnet-4-6 from 16 February 2026); a consumer laptop, no high-performance computing. Knowledge graph: 406,697 nodes and 1,352,713 relationships, counted from my local Neo4j on 13 November 2026. 25 HTML visualizations in `Sask_Railway_Visualizations`. 6,061 people across 12,521 Justice of the Peace appointments, linked to sentencing records (`Summer_JP_Work/README.md`, `Stable_ID_Roster_v6.csv`).
 
@@ -287,11 +289,11 @@ up from 2 in 1890.
 :::
 
 ::: notes
-5–6. Not only was I visualizing the data to understand its spatial layout, I could also add change over time with animations. You can see that here: Saskatoon's one-hour reach by train, 1890 to 1920. One hour means 40 km at 40 km/h, a proxy for branch-line railway speeds.
+5–6. Not only was I visualizing the data to understand its spatial layout, I could also add change over time with animations. You can see that here: Saskatoon's one-hour reach by train, 1890 to 1920. The measure here is 40 km/h, a proxy for branch-line railway speeds.
 
 I built this visualization within days of my first session, and it was the first thing I pushed to GitHub to share with Jim and my colleagues.
 
-In 1890, you could only reach two settlements within an hour’s travel from Saskatoon. By 1910, that had expanded to 12. This was a huge shift for how people in the province lived, and not many people know just how transformative that shift was. I have lived in Saskatchewan my whole life and have experienced its distances, but seeing them in railway time rather than driving time shifted my thinking. The myth of the lone pioneer gave way to something structural. These places were not isolated. They were nodes in a network, and the network had a shape.
+In 1890, you could only reach two settlements within an hour’s travel from Saskatoon. By 1910, that had expanded to 12 settlements. This was a huge shift for how people in the province lived, and not many people know just how transformative that shift was. I have lived in Saskatchewan my whole life and have experienced its distances, but seeing them in railway time rather than driving time shifted my thinking. The myth of the lone pioneer gave way to something structural. These places were not isolated. They were nodes in a network, and the network had a shape.
 
 Sources: working paper, "The Process." Live: jjax07.github.io/Sask_Railway_Visualizations/one_hour_map.html. Side figures: `Sask_Railway_Visualizations/data/one_hour_corridor.json`. One hour = 40 km at an assumed 40 km/h average train speed (the visualization's own assumption). 12 settlements lie within 40 km of Saskatoon; 2 were connected by rail in 1890 (Dundurn, Osler), 6 by 1905, all 12 by 1910. Clip recorded by `scripts/record_jessica_clips.py`.
 :::
@@ -420,7 +422,7 @@ had non-farming jobs:
 :::
 
 ::: notes
-8–9. So, returning to the data from my spreadsheet, a new question was forming in my mind. Were these incorporated settlements, what the provincial government called "urban municipalities" really urban, or just farms with a post office? Sorted by economic function instead of size, the census answered this question. In this map, you can see the economic tiers I discovered. From the 1921 census data on Saskatchewan, there were 7 cities, 39 regional hubs, 27 service towns and 356 farm villages. I added another 435 grain hamlets and 69 elevator sidings from analyzing grain elevator licensing records. That typology of 933 settlements is now central to my research.
+8–9. Returning to the data from my spreadsheet, a new question was forming in my mind. Were these incorporated settlements, what the provincial government called "urban municipalities" really urban, or just farms with a post office? Sorted by economic function instead of size, the census answered this question. In this map, you can see the economic tiers I discovered. From the 1921 census data on Saskatchewan, there were 7 cities, 39 regional hubs, 27 service towns and 356 farm villages. I added another 435 grain hamlets and 69 elevator sidings from analyzing grain elevator licensing records. That typology of 933 settlements is now central to my research.
 
 Much of Saskatchewan’s history is seen through the lens of small settlements who were villages in name only, populated by farmers. But now I know that 79% of the employed people in those places had non-farming jobs. Many of them were grain buyers, bank clerks, blacksmiths, and station agents. In early Saskatchewan, even the smallest villages were mostly not farmers.
 
@@ -454,9 +456,9 @@ Wording follows my template, slide 4.
 :::
 
 ::: notes
-9–10. For graduate students, individual case studies were possible, even routine. But the bigger picture was often out of reach due to issues of capacity. Now one graduate student like me can hold the whole province in view and find patterns that only appear at that scale.
+9–10. These numbers may not seem that large in the grand scheme of things. For people working with a synchrotron, a few hundred thousand photons is barely a blink, though the data they represent could still be important. But for some historians, these numbers could represent a career-spanning amount of data. And it is an enormous scale for grad students.
 
-These numbers may not seem that big to a room full of people used to dealing with quantitative hard sciences. Less than a million atoms of anything is no big deal, right? But this is a relatively massive scale for historians. And it is a nearly unheard-of scale for a graduate student like myself.
+For students, smaller-scale case studies are the norm. Bigger pictures like the ones I’ve described are often out of reach due to issues of capacity. Now one person like me can hold half of the province in view and find patterns that only appear at that scale.
 
 Sources: 429 settlements and 128 reserves are nodes in the knowledge graph. 933 settlement nodes, including 435 grain hamlets below the census (SSHRC proposal; `Elevator_Analysis`). 760,234 rows in `Census_Data/1921_Saskatchewan_Subset_no_names.csv`: all of Saskatchewan in 1921; 220,260 of them lived in the 429 settlements. Rough notes: "a scale accessible even to grad students."
 
@@ -505,7 +507,7 @@ Unreadable at screen size
 ::: notes
 10–11. That’s not to say everything I’ve done has been successful. Failure has been an important part of this process too. But with an LLM, even the price of failure is reduced. You can see three types of my failure here.
 
-The pie chart (and the waffle and treemap I tried with it) reduced the settlements to proportions; my questions were about where they were. The time-warped map (the clip plays its morph slowed down) was a compelling idea, but even I, with my brain full of Saskatchewan’s settlements, found it confusing. And the grid of travel times had readable cells only at a size that didn't fit on screen; I replaced it with a tool that looks at one connection at a time.
+The pie chart reduced the settlements to proportions when my questions were about where they were. The time-warped map in the middle was a compelling idea, but even I, with my brain full of Saskatchewan’s settlements, found it confusing. And a grid of travel times had readable cells only at a size that didn't fit on screen; I replaced it with a tool that looks at one connection at a time.
 
 When the cost of trying something is low, the cost of failing is low too. Recognizing a failure takes historical judgement that the output can't supply.
 
@@ -606,7 +608,7 @@ They are the method.
 :::
 
 ::: notes
-12–13. All of this work has only been useful because it has been part of careful, thorough research. The help I’ve found from an LLM is not about just making more stuff. Speed is only worth having if the results can be trusted. Every output gets checked against the sources, and that checking is where the history happens. Sometimes the LLMs help me do that checking, like the tool you see here – I built it to quickly determine whether a person mentioned in one record was the same as a person mentioned elsewhere.
+12–13. All of this work has only been useful because it has been part of careful, thorough research. The help I’ve found from an LLM is not about just making more stuff. Speed is only worth having if the results can be trusted. Every output gets checked against the sources, and that checking is where the history happens. Sometimes the LLMs help me do that checking, like the tool you see here – I built it so that I could determine whether a person mentioned in one record was the same as a person mentioned elsewhere.
 
 Ultimately, there are many ways to use LLMs to do that kind of careful work. My knowledge graph started as a spreadsheet I didn't know was a knowledge graph. Jacob works with tools like these at a much larger scale.
 

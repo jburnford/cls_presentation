@@ -458,6 +458,95 @@ attributed to paper mills</span></p>
           display:block!important;
       }</style></aside>
 </section>
+<section id="jim-sql" class="slide level2 visual motion" data-label="Knowledge graphs">
+<h2>The quinine chain as SQL tables</h2>
+<style>#jim-sql .vis { background: none; overflow: visible; } #jim-sql .side { gap: 48px; width: 240px; flex: none; } #jim-sql .side > div { display: flex; flex-direction: column; gap: 24px; }</style>
+<div class="vis-row">
+<div class="vis">
+<svg class="sql-tables" viewbox="0 0 800 450" width="800" height="450" role="img" aria-label="The quinine chain as four SQL tables. uk_imports: origin Ceylon, goods Cinchona bark. london_sales: goods Cinchona bark, buyer Howards and Sons; the two Cinchona bark values join. firms, a new table: makes Quinine, name Howards and Sons; joins to the buyer. canada_imports: 18,661 ounces of Quinine, sulphate of, in powder. Quinine and Quinine, sulphate of, in powder do not match, so the last join fails.">
+<rect data-at="1900" x="106.2" y="107" width="190.8" height="31" rx="3" style="fill:var(--hl-main)"></rect>
+<rect data-at="1900" x="391.8" y="107" width="190.8" height="31" rx="3" style="fill:var(--hl-main)"></rect>
+<rect data-at="4000" x="600.3" y="107" width="204.7" height="31" rx="3" style="fill:var(--hl-main)"></rect>
+<rect data-at="4000" x="600.3" y="327" width="204.7" height="31" rx="3" style="fill:var(--hl-main)"></rect>
+<g data-at="300">
+<text x="0" y="40" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;font-weight:700;fill:var(--title)">uk_imports</text>
+<text x="0" y="86" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">origin</text>
+<text x="111.2" y="86" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">goods</text>
+<path d="M0 100 H292.0" style="stroke:var(--baseline);stroke-width:2"></path>
+<text x="0" y="130" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--body)">Ceylon</text>
+<text x="111.2" y="130" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--body)">Cinchona bark</text>
+</g>
+<g data-at="1100">
+<text x="396.8" y="40" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;font-weight:700;fill:var(--title)">london_sales</text>
+<text x="396.8" y="86" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">goods</text>
+<text x="605.3" y="86" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">buyer</text>
+<path d="M396.8 100 H800.0" style="stroke:var(--baseline);stroke-width:2"></path>
+<text x="396.8" y="130" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--body)">Cinchona bark</text>
+<text x="605.3" y="130" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--body)">Howards &amp; Sons</text>
+</g>
+<path class="draw" pathlength="1" data-at="2200" d="M304.0 122 H384.8" style="fill:none;stroke:var(--line-b);stroke-width:3"></path>
+<g data-at="3200">
+<text x="480.2" y="260" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;font-weight:700;fill:var(--title)">firms</text>
+<text x="563.7" y="260" style="font-size:22px;fill:var(--second)">new table</text>
+<text x="480.2" y="306" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">makes</text>
+<text x="605.3" y="306" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">name</text>
+<path d="M480.2 320 H800.0" style="stroke:var(--baseline);stroke-width:2"></path>
+<text x="480.2" y="350" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--body)">Quinine</text>
+<text x="605.3" y="350" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--body)">Howards &amp; Sons</text>
+</g>
+<path class="draw" pathlength="1" data-at="4300" d="M702.7 144 V280" style="fill:none;stroke:var(--line-b);stroke-width:3"></path>
+<g data-at="5400">
+<text x="0" y="260" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;font-weight:700;fill:var(--title)">canada_imports</text>
+<text x="0" y="306" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">oz</text>
+<text x="111.2" y="306" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">goods</text>
+<path d="M0 320 H403.2" style="stroke:var(--baseline);stroke-width:2"></path>
+<text x="0" y="350" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--body)">18,661</text>
+<text x="111.2" y="350" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--body)">Quinine, sulphate of,</text>
+<text x="111.2" y="380" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--body)">in powder</text>
+</g>
+<g data-at="6400">
+<rect x="474.2" y="325" width="109.3" height="35" rx="4" style="fill:none;stroke:var(--error);stroke-width:3"></rect>
+<rect x="105.2" y="325" width="304.0" height="65" rx="4" style="fill:none;stroke:var(--error);stroke-width:3"></rect>
+<path d="M432.7 333 L450.7 351 M450.7 333 L432.7 351" style="stroke:var(--error);stroke-width:3.5;stroke-linecap:round"></path>
+<text x="441.7" y="416" text-anchor="middle" style="font-size:22px;font-weight:700;fill:var(--error)">no match</text>
+</g>
+</svg>
+</div>
+<div class="side">
+<div class="rise" data-at="3200">
+<p><span class="head">Schema first</span></p>
+<p>a firm needs<br>
+a new table</p>
+</div>
+<div class="rise" data-at="6400">
+<p><span class="head">Exact names</span></p>
+<p>spellings<br>
+must match</p>
+</div>
+<div class="rise" data-at="7600">
+<p><span class="head">Fixed joins</span></p>
+<p>one per hop,<br>
+written first</p>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>6–7. Animated, about 8 seconds. Most of you would put this in a relational database, so start there: the quinine chain as four tables, with real 1886 rows. uk_imports is the UK Annual Statement of trade (114,932 cwt of cinchona bark from Ceylon that year). london_sales is The Tropical Agriculturist on the London bark sales, where Howards &amp; Sons were the principal buyer. canada_imports is the Canadian Tables of Trade and Navigation: 18,661 oz of “Quinine, sulphate of, in powder” from Great Britain in the year to 30 June 1886.</p>
+<p>Three costs, in the order they appear. Schema first: Howards &amp; Sons is a firm, and none of the trade tables has a place for one, so before you can store what you just read you design a new table and a column to join it on. Exact names: joins match text, and the Canadian clerks wrote “Quinine, sulphate of, in powder”, so it never meets “Quinine”; “Great Britain” never meets “London” either, and “London” in the Canadian tables can mean London, Ontario. Fixed joins: the question “where did Canada’s quinine come from?” is three joins written before the query runs, and every new source adds a table and a join.</p>
+<p>To be fair to SQL: a careful designer adds lookup tables with shared identifiers and writes a recursive query. That works, and it is most of the way to building a graph inside the database. Next: the same facts as a graph.</p>
+<p>Sources: sri_lanka_history/spine/trade_articles/uk_reread/uk_series.tsv (cinchona bark, 1886); uk_trade_db/exports/canada_imports_article_country_year.csv (1886, “Quinine, sulphate of, in powder”, Great Britain).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="jim-kg" class="slide level2 visual motion" data-label="Knowledge graphs">
 <h2>How a knowledge graph grows</h2>
 <style>#jim-kg .vis { background: none; overflow: visible; } #jim-kg .side { gap: 48px; width: 210px; } #jim-kg .side > div { display: flex; flex-direction: column; gap: 24px; }</style>
@@ -507,9 +596,9 @@ to any depth</p>
 </div>
 </div>
 <aside class="notes">
-<p>6–7. Animated, about 14 seconds. Let it build while you talk. Most of you use relational databases; a knowledge graph stores the same facts as things (nodes) and named links between them. This one is the quinine chain from the end of my talk, built the way we actually built it: one source at a time. The Ceylon Blue Books say Ceylon exported cinchona bark; the UK trade tables say the bark landed in London; The Tropical Agriculturist says Howards &amp; Sons were the principal buyer at the London sales and made quinine; the Canadian trade tables record quinine imported into Canada.</p>
-<p>Three things a SQL database makes hard, in the order they appear on the slide. New kinds: Howards &amp; Sons is a firm, a kind of thing the trade tables never had; in a graph you add it as you read, with no tables to redesign. Shared IDs: Ceylon, London and Canada carry Wikidata identifiers (British Ceylon Q918153, London Q84, Canada Q16), so four sources that were never designed to fit together join on them, and London, England (Q84) is never confused with London, Ontario (Q92561), which the Canadian trade tables also name. Hop by hop: the question “where did Canada’s quinine come from?” is a path of five links; in a graph you follow it, to any depth, instead of writing five joins in advance.</p>
-<p>To be fair to SQL: it can do all of this (foreign keys, recursive queries). The gain is in what is easy to model and to ask, not in what is possible. For this room: your publications already work this way, with DOIs and ORCIDs as shared identifiers.</p>
+<p>7–8. Animated, about 14 seconds. Let it build while you talk. A knowledge graph stores the same facts as things (nodes) and named links between them. This one is the quinine chain from the end of my talk, built the way we actually built it: one source at a time. The Ceylon Blue Books say Ceylon exported cinchona bark; the UK trade tables say the bark landed in London; The Tropical Agriculturist says Howards &amp; Sons were the principal buyer at the London sales and made quinine; the Canadian trade tables record quinine imported into Canada.</p>
+<p>The answers to the three costs on the last slide, in the order they appear. New kinds: Howards &amp; Sons is a firm, a kind of thing the trade tables never had; in a graph you add it as you read, with no tables to redesign. Shared IDs: Ceylon, London and Canada carry Wikidata identifiers (British Ceylon Q918153, London Q84, Canada Q16), so four sources that were never designed to fit together join on them, and London, England (Q84) is never confused with London, Ontario (Q92561), which the Canadian trade tables also name. Hop by hop: the question “where did Canada’s quinine come from?” is a path of five links; in a graph you follow it, to any depth, instead of writing five joins in advance.</p>
+<p>The gain is in what is easy to model and to ask, not in what is possible. For this room: your publications already work this way, with DOIs and ORCIDs as shared identifiers.</p>
 <p>Then: Jessica built a 406,697-node graph from a spreadsheet she didn’t know was a knowledge graph; Jacob built one of 218,000 nodes from two million printed pages, and he will show what a graph adds to AI search (GraphRAG). Hand over to Jessica.</p>
 <p>Sources: the quinine chain (SSHA 2026 deck, slides 16–18); Wikidata identifiers as linked in the project data (spark-drive-archive layer2_llm/cust4/cust4_origins.tsv for Ceylon and Canada; ports/port_gazetteer.tsv for London and London, Ontario).</p>
 <style type="text/css">
@@ -1801,30 +1890,7 @@ facing pages</p>
 <p><span class="num">211,581</span> <span class="lbl">events linked to a place in Wikidata</span></p>
 </div>
 <aside class="notes">
-<p>5–6. Counts are from the 4 September 2026 build. OCR (optical character recognition) turned the page images into text; an open model read each biography into dated career events. Person counts are resolved within each List, so their sum includes people who served in both. The SSHA talk in November gave the rounded October figures (about 47,000 people, 305,000 events). [Jim: say how long this project waited, and what made it possible now.]</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="jim-cost" class="slide level2 big-numbers" data-label="Projects">
-<h2>What it cost to run</h2>
-<div class="numbers">
-<p><span class="num">8.24 h</span> <span class="lbl">overnight, one desktop GPU,<br>
-for 30,496 India Office biographies</span></p>
-<p><span class="num">$22–45</span> <span class="lbl">the same job on a hosted service</span></p>
-</div>
-<aside class="notes">
-<ol start="6" type="1">
-<li>Measured, not estimated. Claude Code helped write the pipeline; an open model (Qwen3.6, served by vLLM on an NVIDIA DGX Spark) read the entries. The hosted figure is worked from the measured tokens: about $22 at OpenRouter’s 8 October promotional price for Qwen3.8-27B, and about $45 at the regular price. The cost of producing the data is no longer the limit. The checking is.</li>
-</ol>
+<p>5–6. Counts are from the 4 September 2026 build. OCR (optical character recognition) turned the page images into text; an open model read each biography into dated career events. Person counts are resolved within each List, so their sum includes people who served in both. The SSHA talk in November gave the rounded October figures (about 47,000 people, 305,000 events). [Jim: say how long this project waited, and what made it possible now.] If asked about cost: the India Office biographies (30,496) ran overnight in 8.24 hours on one desktop GPU (Qwen3.6 served by vLLM on an NVIDIA DGX Spark); the same job on a hosted service would be about $22–45, worked from the measured tokens. Producing the data is no longer the limit; the checking is.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

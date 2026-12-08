@@ -61,9 +61,9 @@ Built in `sections/_3-jacob.qmd` for the confirmed audience (STEM scientists, ma
 14. **Demo: an agent searching CLS's own papers** through an OpenAlex MCP connector. *Needs:* the question, a run, and a saved fallback recording.
 15. **Which approach fits which collection size**, then handoff to Jim.
 
-## 4. Jim: closing (about 15 min, 20 slides)
+## 4. Jim: closing (about 17 min, 22 slides)
 
-Rebuilt in the new look on 8 December 2026, drawing on the SSHA 2026 deck (jimclifford.ca/ssha-2026). Labels: Judgement · Checking · Projects · Standards. Concrete Ceylon examples and the Open Empire scaling slides added the same day; the section now runs long (cut candidates: 8, 15, 17).
+Rebuilt in the new look on 8 December 2026, drawing on the SSHA 2026 deck (jimclifford.ca/ssha-2026). Labels: Judgement · Checking · Projects · Standards. Concrete Ceylon examples and the Open Empire scaling slides added the same day; the section now runs long (cut candidates: 8, 15, 19). Map of wheat origins and ports, and the century-of-ledgers slide before it, added 8 December 2026.
 
 1. **Better, not more** (divider, Section 4 of 4).
 2. **"The analytical work migrated from programming to history."** (statement, quotation from Jessica's working paper).
@@ -75,16 +75,18 @@ Rebuilt in the new look on 8 December 2026, drawing on the SSHA 2026 deck (jimcl
 8. **What it cost to run** (big numbers). 8.24 h overnight on one desktop GPU; $22–45 hosted. *Optional cut.*
 9. **Atlas video** (full-screen A). Local copy: images/jim/combined-mobility.mp4.
 10. **Tracing quinine needs four sources** (process). Ceylon's estates · London sales · Stratford works · Canada, each with the source that records it (SSHA slide 16).
-11. **Cinchona bark from Ceylon** (visual, column chart). 10,179 cwt in 1880, 114,932 in 1886; "11 times" (SSHA slide 17; quinine_chain_data.tsv).
-12. **The price of quinine in Canada** (visual, caption below, line chart). Price per unit, 1880 = 100; by 1890 an eighth. Canadian figures unchecked extractions (SSHA slide 18).
+11. **Cinchona bark from Ceylon** (visual, column chart, animated: columns appear year by year). 10,179 cwt in 1880, 114,932 in 1886; "11 times" (SSHA slide 17; quinine_chain_data.tsv).
+12. **The price of quinine in Canada** (visual, caption below, line chart, animated: bark line draws, then quinine). Price per unit, 1880 = 100; by 1890 an eighth. Canadian figures unchecked extractions (SSHA slide 18).
 13. **Ceylon's trade, 1913–1928** (full-screen A video, 49 s). images/jim/ceylon-trade.mp4 (SSHA slide 19).
-14. **Two botanists in The Tropical Agriculturist** (full-screen A image). Trimen and Morris network (SSHA slide 22).
+14. **Two botanists in The Tropical Agriculturist** (full-screen A video, 24 s). The original SSHA animation, recorded: the network builds year by year, 1881–1944. images/jim/ta-two-botanists.mp4 and .webm (SSHA slide 22).
 15. **Two days of text mining, drawn as a graph** (full-screen A image). Ceylon institutions by place (SSHA slide 25).
 16. **The same methods, for world trade** (big numbers). 2,599 commodity concepts; 286,634 CUST 4 ledger lines; 3,682 ports; about 430,000 Lloyd's Register ship entries (Open Empire site, v7.1).
-17. **Machine and hand reading compared** (chart). Same 4,104 CUST 4 figures: Gemini misread 0.41%, research assistants 0.58% (CUST4_TWO_READINGS_REPORT.md).
-18. **More history, or better history?** (fork returned; "More" dimmed, four standards on "Better").
-19. **How should a journal reward the checking, when the writing is free?** (statement).
-20. **Questions** (closing). Links per speaker, QR code. *Needs:* Jacob's link.
+17. **A century of customs ledgers** (visual, animated). One mark per year: by hand, British North America only, 43 years (1809–1852); by machine, every origin, 30 complete years (1809–1899), the other 60 surviving years dashed as planned by the end of December; linked to ports: 1899. Marks have no height, so nothing reads as trade rising or falling (spark-drive-archive layer1 KEW_CUST 4; layer2_llm/cust4/CUST4_INGEST_REPORT.md; curated_cust4_ledger_files.tsv).
+18. **Wheat in 1899: countries and ports** (visual, animated map). The 1899 CUST 4 ledger's nine largest wheat origins (97% of £22.3 million) joined to the United Kingdom, each fanning out to the ports Urquhart (1910) lists for wheat or other grain: 78 drawn. Capacity, not shipment (spark-drive-archive layer2_llm/urquhart_1910; scripts/build_trade_ports_map.py).
+19. **Machine and hand reading compared** (chart). Same 4,104 CUST 4 figures: Gemini misread 0.41%, research assistants 0.58% (CUST4_TWO_READINGS_REPORT.md).
+20. **More history, or better history?** (fork returned; "More" dimmed, four standards on "Better").
+21. **How should a journal reward the checking, when the writing is free?** (statement).
+22. **Questions** (closing). Links per speaker, QR code. *Needs:* Jacob's link.
 
 ---
 

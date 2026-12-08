@@ -132,20 +132,7 @@ facing pages
 :::
 
 ::: notes
-5–6. Counts are from the 4 September 2026 build. OCR (optical character recognition) turned the page images into text; an open model read each biography into dated career events. Person counts are resolved within each List, so their sum includes people who served in both. The SSHA talk in November gave the rounded October figures (about 47,000 people, 305,000 events). [Jim: say how long this project waited, and what made it possible now.]
-:::
-
-## What it cost to run {#jim-cost .big-numbers label="Projects"}
-
-::: {.numbers}
-[8.24 h]{.num} [overnight, one desktop GPU,\
-for 30,496 India Office biographies]{.lbl}
-
-[$22–45]{.num} [the same job on a hosted service]{.lbl}
-:::
-
-::: notes
-6. Measured, not estimated. Claude Code helped write the pipeline; an open model (Qwen3.6, served by vLLM on an NVIDIA DGX Spark) read the entries. The hosted figure is worked from the measured tokens: about $22 at OpenRouter's 8 October promotional price for Qwen3.8-27B, and about $45 at the regular price. The cost of producing the data is no longer the limit. The checking is.
+5–6. Counts are from the 4 September 2026 build. OCR (optical character recognition) turned the page images into text; an open model read each biography into dated career events. Person counts are resolved within each List, so their sum includes people who served in both. The SSHA talk in November gave the rounded October figures (about 47,000 people, 305,000 events). [Jim: say how long this project waited, and what made it possible now.] If asked about cost: the India Office biographies (30,496) ran overnight in 8.24 hours on one desktop GPU (Qwen3.6 served by vLLM on an NVIDIA DGX Spark); the same job on a hosted service would be about $22–45, worked from the measured tokens. Producing the data is no longer the limit; the checking is.
 :::
 
 ## {#jim-atlas-video .full-a}

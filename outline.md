@@ -41,25 +41,24 @@ Rebuilt from scratch on 2026-11-17 in the new look (the 2026-11-13 draft was nev
 14. **Testing a pattern from a map** (visual). Surrender overlay; +77% higher odds per 1,000 additional settlers within 25 km.
 15. **Closing statement** (statement, image column). "The skepticism and professional rigour that AI requires are not a caveat. They are the method." Image: Saskatchewan Gazette photo. Hands over to Jacob in the notes.
 
-## 3. Jacob: knowledge graphs, GraphRAG, and agentic search (15 min, 15 slides)
+## 3. Jacob: searching an archive too big to read (15 min, 14 slides)
 
-Built in `sections/_3-jacob.qmd` for the confirmed audience (STEM scientists, many neurodivergent). Every number comes from Jacob's MA thesis (*Loud Yet Invisible*, chapters 1–3) or the OpenAlex API (checked 13 Nov 2026); sources are in the speaker notes. A four-part progress strip (Problem · Graphs · Agents · Scale) sits on every slide.
+Rebuilt 7 December 2026 in Jessica's style, from a plan Jacob agreed. Story: a research question the archives couldn't answer → building the pipeline (with Claude, as a non-programmer) → what worked and what didn't → two big ideas. Core message: different tools fit different scales, and even the best system's answers are leads to check, not truth; faster search buys time for what we do with the results. Mostly Jacob's MA thesis (*Loud Yet Invisible*, chapters 1–3); sources are in the speaker notes. Route labels: Starting point · Method · Results · Big ideas.
 
-1. **Divider** with a four-part agenda.
-2. **Nobody can read everything in a large collection.** 20,646 documents, ~2M pages, 1.22B words; Barbados in four spellings; the sugar test question (1 of 8 systems answered it).
-3. **Nearest in meaning is not the same as relevant.** ★ Schematic of nearest neighbours; plain RAG scored 13.0/25 and could not answer quantitative questions.
-4. **My pipeline.** ★ olmOCR-2 (WER 0.075) → EarlyModernNER (451,404 mentions) → graph (218k nodes, 692k edges) → 8 retrieval systems → historian.
-5. **Existing entity taggers failed, so I trained one.** ★ Bar chart, strict F1: spaCy 0.198 … Gemini 3 Pro 0.665, EarlyModernNER 0.775; SER 0.331 vs 0.672; 6.5 GB GPU.
-6. **A knowledge graph stores entities and typed relationships.** Real fragments: spelling variants merged to Barbados; muscovado/molasses IS_VARIANT_OF sugar; 43,000 customs rows.
-7. **GraphRAG: the graph decides which documents to read.** ★ The thesis's graph-directed pipeline.
-8. **Results: 8 systems, 30 questions.** ★ Bar chart; KG+RAG worse than RAG (red); Improved Scratchpad 17.90. Method limits stated on the slide.
-9. **Why graph-directed retrieval plateaued near 15.7.** Four failure cards.
-10. **What worked: an agent that takes notes on each source.** ★ Improved Scratchpad flow; 63 of 70 head-to-head wins; cost 593 s per question.
-11. **The larger model asked the graph a narrower question.** ★ Before/fix: Claude Opus 4.7 (red, partial record) vs local Qwen (green, full record).
-12. **For thousands of documents, well-organised text is enough.** Semi-structured text; a facility's manuals and logbooks.
-13. **MCP and Linked Open Data.** Two `.def` boxes; CLS's real ROR and OpenAlex identifiers.
-14. **Demo: an agent searching CLS's own papers** through an OpenAlex MCP connector. *Needs:* the question, a run, and a saved fallback recording.
-15. **Which approach fits which collection size**, then handoff to Jim.
+1. **Divider:** Searching an archive too big to read, with a printed export table, 1787–1803 (thesis figure).
+2. **Statement:** How was ginger grown on Caribbean plantations? *Needs:* a photo from the 2025 archive trip.
+3. **Too many pages to read** (big numbers): 20,646 documents, ~2M pages, 1.22B words, beside the Sugar Plums scan.
+4. **A historian, not a programmer** (text): what I brought / what I built with Claude.
+5. **Reading pages by machine** (process): scans → transcribe → tag names → graph → search.
+6. **Off-the-shelf taggers fell short** (chart): EarlyModernNER 0.775 strict F1, best of 15.
+7. **Graphs and GraphRAG** (definition).
+8. **Eight ways to search** (chart): Improved Scratchpad 17.90/25; KG + RAG worse than RAG alone. *Check:* thesis text and figure disagree on two scores (15.68/15.65, 14.4/14.35).
+9. **Reading like a historian** (process): split → gather → note → compare → verify.
+10. **Asking about ginger** (query → answer, animated): ginger question 3; the system flags that its sources disagree. The demo.
+11. **A bigger model, a worse answer** (error and fix, animated): Claude Opus 4.7 vs a local Qwen model on ginger question 1.
+12. **Different tools for different scales** (comparison, 2×2).
+13. **Statement:** People who already code could build these systems far better than I did.
+14. **Statement:** Faster search gives us more time for what we do with the results. Hand to Jim.
 
 ## 4. Jim: closing (about 17 min, 22 slides)
 

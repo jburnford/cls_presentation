@@ -1088,38 +1088,61 @@ They are the method.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="jacob-divider" class="slide level2">
+<section id="jacob-divider" class="slide level2 divider" data-label="Section 3 of 4">
+<h2>Searching an archive too big to read</h2>
+<p>Jacob Polay, PhD Student</p>
+<style>
+#jacob-divider .route { --y: 656px; }
+#jacob-divider .scan { position: absolute; top: 247px; left: 50%; transform: translateX(-50%); height: 316px; width: auto; max-width: none; max-height: none; margin: 0; box-sizing: border-box; border: 3px solid var(--line-b); }
+</style>
+<img class="scan" src="images/jacob/customs-table.jpg" alt="A printed table of British Caribbean exports, 1787 to 1803, with columns for rum in gallons, sugar and coffee in hundredweight, and cotton in pounds">
+<div class="route">
+<p>In this section:</p>
+<div class="stop">
+<p>Starting point</p>
+</div>
+<div class="stop">
+<p>Method</p>
+</div>
+<div class="stop">
+<p>Results</p>
+</div>
+<div class="stop">
+<p>Big ideas</p>
+</div>
+</div>
+<aside class="notes">
+<p>0–1. Introduce yourself in a sentence: historian of the early modern Atlantic, PhD student with Jim. Read the four stops out loud; the same labels sit above every slide in this section.</p>
+<p>The image is a printed export table, 1787 to 1803 (thesis chapter 1, Figure 2.3): the kind of page the whole pipeline has to read.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="jacob-question" class="slide level2 statement img-right" data-label="Starting point">
 <h2></h2>
 <style>
-/* Jacob's section only: a four-part progress map, so the room always knows where we are. */
-.reveal .jacob-map { position: absolute; top: -1.15em; left: 0; display: flex; gap: 0.35em; font: 600 13px/1 system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
-.reveal .jacob-map span { color: #6f6a60; border: 1px solid #3a3b40; border-radius: 3px; padding: 0.3em 0.55em; }
-.reveal .jacob-map span.on { color: #15161a; background: #c9a227; border-color: #c9a227; }
-.reveal .jacob-agenda { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5em; margin-top: 1.2em; font-size: 0.6em; }
-.reveal .jacob-agenda div { background: #1d1e23; border: 1px solid #3a3b40; border-top: 3px solid #c9a227; border-radius: 4px; padding: 0.5em 0.7em; }
-.reveal .jacob-agenda b { display: block; color: #c9a227; font-family: Georgia, serif; font-size: 1.4em; font-weight: 400; }
-.reveal .jacob-agenda span { color: #d9d3c4; }
-.reveal .jacob-method { font-size: 0.56em; color: #9a958a; margin-top: 0.3em; }
-.reveal .jacob-list { font-size: 0.62em; line-height: 1.45; }
-.reveal .jacob-list li { margin-bottom: 0.35em; }
-.reveal #jacob-cypher .motion-card { font-size: 0.72em; padding: 0.5em 0.8em; margin: 0.5em 0; }
-.reveal .motion-card.bad { border-left-color: #c0674f; }
-.reveal .motion-card.good { border-left-color: #79a868; }
-.reveal .motion-card .verdict-bad { color: #e08a74; font-weight: 600; }
-.reveal .motion-card .verdict-good { color: #9fcf8c; font-weight: 600; }
+/* Agreed exception to the 352px image column (Jessica, 8 Dec 2026): the ledger photo is landscape and needs the width. */
+#jacob-question .img-col { width: 490px; }
+#jacob-question .img-col img { object-position: 60% 50%; }
+.reveal .slides > section#jacob-question.statement.img-right > p { right: 538px; }
 </style>
-<p><span class="divider-name">Jacob Polay<span class="gold">Searching large document collections: knowledge graphs, GraphRAG and agentic search</span></span></p>
-<div class="jacob-agenda">
-  <div><b>1</b><span>The problem: too much text to read</span></div>
-  <div><b>2</b><span>Knowledge graphs and GraphRAG: what I built and measured</span></div>
-  <div><b>3</b><span>Agents: what worked, and why</span></div>
-  <div><b>4</b><span>Which approach fits which collection size</span></div>
+<p>How was ginger<br>
+grown on Caribbean<br>
+plantations?</p>
+<div class="img-col">
+<p><img data-src="images/jacob/archive-ledger-2025.jpg" alt="An open eighteenth-century ledger on a foam book support in an archive reading room: signatures on the left page, columns of handwritten accounts on the right"></p>
 </div>
 <aside class="notes">
-<ol start="0" type="1">
-<li>One sentence on who I am: a historian of the early modern Atlantic who built search tools because the archive was too big to read. Read the four parts out loud. The same four labels sit at the top of every slide in this section.</li>
-</ol>
-<p>Everything in this section is from my MA thesis, <em>Loud Yet Invisible</em> (chapters 1 to 3), unless the notes say otherwise.</p>
+<p>1–2. The question that started this. In 2025 I spent the summer in English archives (Bristol, the National Archives, the Wellcome, and others). The customs records show large ginger imports to England, but I could not find plantation-side evidence of how it was grown.</p>
+<p>The photo is from that trip. [TBD: Jacob to tell this in his own words, and say which archive the ledger is from if asked.]</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1132,29 +1155,29 @@ They are the method.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="jacob-problem" class="slide level2">
-<h2>Nobody can read everything in a large collection</h2>
-<div class="jacob-map"><span class="on">1 Problem</span><span>2 Graphs</span><span>3 Agents</span><span>4 Scale</span></div>
-<div class="stats">
-<div class="stat">
-<p><span class="num">20,646</span> <span class="lbl">documents in my corpus, 1614 to 1810</span></p>
+<section id="jacob-corpus" class="slide level2 big-numbers img-right" data-label="Starting point">
+<h2>Too many pages to read</h2>
+<style>
+/* Show the scan whole, framed by a line in the rail blue, with no panel colour above or below. */
+#jacob-corpus .img-col { background: none; }
+#jacob-corpus .img-col > p:has(img) { height: auto; }
+#jacob-corpus .img-col img { height: auto; box-sizing: border-box; border: 3px solid var(--line-b); }
+#jacob-corpus .img-cap { top: 563px; bottom: auto; right: 0; width: 352px; text-align: left; }
+</style>
+<div class="numbers">
+<p><span class="num">20,646</span> <span class="lbl">printed documents, 1614 to 1810</span></p>
+<p><span class="num">~2M</span> <span class="lbl">pages</span></p>
+<p><span class="num">1.22B</span> <span class="lbl">words after transcription</span></p>
 </div>
-<div class="stat">
-<p><span class="num">~2 million</span> <span class="lbl">pages</span></p>
+<div class="img-col">
+<p><img data-src="images/jacob/sugar-plums-scan.jpg" alt="A scanned early modern advertisement, Directions for the Sugar Plums, with dense small type, a woodcut and a stamp"></p>
 </div>
-<div class="stat">
-<p><span class="num">1.22 billion</span> <span class="lbl">words after OCR</span></p>
+<div class="img-cap">
+<p>Directions for the Sugar Plums</p>
 </div>
-</div>
-<ul>
-<li>One place, four spellings: <em>Barbados, Barbadoes, Barbedos, Barbadoss</em>. Keyword search finds only the one you type.</li>
-<li>A test question: <strong>when did Jamaica’s sugar exports first overtake Barbados’s in the customs records?</strong> Of 8 retrieval systems I built, 1 answered it correctly.</li>
-</ul>
-<p><span class="jacob-method">For scale: 3,169 works affiliated with the Canadian Light Source in OpenAlex; ~315 million works in OpenAlex overall.</span></p>
 <aside class="notes">
-<p>0–1. Corpus figures: thesis chapter 3 (20,646 documents after deduplication; 1.22 billion words from OCR). Spelling variants: chapter 3, “The Corpus and the Task”. The sugar question and the 1-of-8 result open chapter 3; the answer comes later in this section (slide 10), so don’t give it away yet.</p>
-<p>OpenAlex figures checked on 13 November 2026 through the OpenAlex API: CLS is institution I83308685 with 3,169 works; the catalogue reported 314,998,968 works.</p>
-<p>Your collections have the same problem: papers, plus manuals, procedures and logbooks that nobody has read end to end. Question for the room: how do you find things in your own facility’s documentation today?</p>
+<p>2–3. The evidence exists, but it is spread across more pages than one person can read. Figures from thesis chapter 3 (corpus after deduplication; word count from the OCR output).</p>
+<p>The scan is from thesis chapter 1: a typical page, with a woodcut, a stamp, small type and bleed-through. Old OCR tools fail on pages like this; Tesseract got only 30% of the words right on one such page.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1167,80 +1190,29 @@ They are the method.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="jacob-vectors" class="slide level2 motion">
-<h2>Nearest in meaning is not the same as relevant</h2>
-<div class="jacob-map"><span class="on">1 Problem</span><span>2 Graphs</span><span>3 Agents</span><span>4 Scale</span></div>
-<div class="columns">
-<div class="column" style="width:46%;">
-<div class="jacob-list">
-<p>Standard retrieval (RAG): chunk the documents, embed them, return the top <em>k</em> chunks by cosine similarity.</p>
-<p>In my test (1.46 million chunks):</p>
+<section id="jacob-historian" class="slide level2 text" data-label="Method">
+<h2>A historian, not a programmer</h2>
+<div class="lists">
+<div>
+<p>I brought:</p>
 <ul>
-<li>Averaged <strong>13.0 / 25</strong>, second-lowest of 8 systems</li>
-<li>Customs records rarely ranked highest by similarity, so it <strong>could not answer any quantitative question</strong></li>
-<li>Long narrative books can outrank the short letters and tables that hold the facts</li>
+<li>The research question</li>
+<li>Knowledge of the sources</li>
+<li>What a good answer looks like</li>
 </ul>
 </div>
-</div><div class="column" style="width:54%;">
-<svg class="motion-map" viewbox="0 0 420 290" role="img" aria-label="Schematic: passages as points in three clusters; a question lands in one cluster and its three nearest neighbours are highlighted">
-<text x="40" y="22">passages on topic A</text><text x="285" y="22">topic B</text><text x="165" y="195">topic C</text>
-<circle class="pt" cx="70" cy="60" r="7" data-at="300"></circle><circle class="pt" cx="110" cy="85" r="7" data-at="360"></circle><circle class="pt" cx="85" cy="120" r="7" data-at="420"></circle><circle class="pt" cx="140" cy="55" r="7" data-at="480"></circle><circle class="pt" cx="60" cy="150" r="7" data-at="540"></circle><circle class="pt" cx="300" cy="70" r="7" data-at="600"></circle><circle class="pt" cx="340" cy="100" r="7" data-at="660"></circle><circle class="pt" cx="320" cy="140" r="7" data-at="720"></circle><circle class="pt" cx="360" cy="60" r="7" data-at="780"></circle><circle class="pt" cx="200" cy="220" r="7" data-at="840"></circle><circle class="pt" cx="240" cy="250" r="7" data-at="900"></circle><circle class="pt" cx="170" cy="260" r="7" data-at="960"></circle><circle class="pt" cx="280" cy="230" r="7" data-at="1020"></circle>
-<g data-at="1900" class="rise"><rect x="311" y="96" width="18" height="18" transform="rotate(45 320 105)" fill="#f3ead3"></rect><text x="336" y="133" class="yr">your question</text></g>
-<path class="draw" pathlength="1" data-at="2600" d="M320,105 L340,100" stroke="#c9a227" stroke-width="2.5" fill="none"></path><path class="draw" pathlength="1" data-at="2850" d="M320,105 L320,140" stroke="#c9a227" stroke-width="2.5" fill="none"></path><path class="draw" pathlength="1" data-at="3100" d="M320,105 L300,70" stroke="#c9a227" stroke-width="2.5" fill="none"></path>
-<circle class="pt gold" cx="340" cy="100" r="8" data-at="3500"></circle><circle class="pt gold" cx="320" cy="140" r="8" data-at="3700"></circle><circle class="pt gold" cx="300" cy="70" r="8" data-at="3900"></circle>
-</svg>
-<p class="caption">Schematic, not real data.</p>
-<p class="motion-caption rise" data-at="4400" style="font-size:0.6em;color:#f3ead3">Close in meaning. Not necessarily the answer.</p>
-</div></div>
-<aside class="notes">
-<p>1–2. This audience knows embeddings and cosine similarity, so don’t define them. Say it in one breath and move to the evidence.</p>
-<p>Numbers from chapter 3: 1.46 million chunks embedded with Qwen3-Embedding-0.6B in ChromaDB; RAG-only averaged 13/25 across 30 questions. The thesis explains the failure: structured import records, embedded as text alongside narrative documents, rarely scored highest on cosine similarity, and a long treatise on Jamaica’s plants can score closer to a sugar-export question than a planter’s letter.</p>
-<p>The schematic is not data; say so. It shows the retrieval step: the question lands and lines go to its three nearest neighbours.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="jacob-pipeline" class="slide level2 motion">
-<h2>My pipeline: 2 million pages to a searchable graph</h2>
-<div class="jacob-map"><span>1 Problem</span><span class="on">2 Graphs</span><span>3 Agents</span><span>4 Scale</span></div>
-<div class="flow">
-  <div class="node rise" data-at="400"><b>Page images</b><span>20,646 documents, ~2M pages</span></div>
-  <div class="arrow rise" data-at="725">→</div>
-  <div class="node blue rise" data-at="1050"><b>olmOCR-2</b><span>open model; word error rate 0.075 on my test set</span></div>
-  <div class="arrow rise" data-at="1375">→</div>
-  <div class="node rise" data-at="1700"><b>EarlyModernNER</b><span>tags people, places, goods, organisations: 451,404 mentions</span></div>
-  <div class="arrow rise" data-at="2025">→</div>
-  <div class="node blue rise" data-at="2350"><b>Knowledge graph</b><span>218,000 nodes, 692,000 edges</span></div>
-  <div class="arrow rise" data-at="2675">→</div>
-  <div class="node rise" data-at="3000"><b>Retrieval</b><span>8 systems, 30 test questions</span></div>
-  <div class="arrow rise" data-at="3325">→</div>
-  <div class="node after rise" data-at="3650"><b>Historian</b><span>reads and checks the sources</span></div>
-</div>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div class="def">
-<p><span class="def-term">What is NER?</span> <em>Named entity recognition</em>: a model that tags names of people, places, goods and organisations in text, so they can become nodes in a graph.</p>
-</div>
-</div><div class="column" style="width:50%;">
-<div class="jacob-list">
+<div>
+<p>With Claude, I built:</p>
 <ul>
-<li>Everything runs on open models</li>
-<li>OCR: one NVIDIA 5070 Ti (~24 s per page), or 50,000 documents in under 48 hours on the Digital Research Alliance’s Nibi cluster</li>
+<li>A transcription pipeline</li>
+<li>A custom name tagger</li>
+<li>A knowledge graph and eight search systems</li>
 </ul>
 </div>
-</div></div>
+</div>
 <aside class="notes">
-<p>2–3. The stages appear in order. Each number is measured; say where it ran.</p>
-<p>Sources: OCR results and throughput, chapter 1 (olmOCR-2 mean WER 0.075 ± 0.107 on the hand-transcribed gold standard; ~24 s per page on a 5070 Ti; under 48 hours for 50,000 documents on Nibi, including queue time). Entity count, chapter 3. Graph size, chapter 3 (Neo4j; first build).</p>
-<p>The last box is green because it is the check: a person reads the sources the system ranks.</p>
+<p>3–4. I had very little coding experience. Everything on the right I built by describing what I needed to Claude and checking what came back. Jessica showed what that looks like for visualization; this section is what it looks like for search.</p>
+<p>Keep this short: the point comes back at the end (slide 13), aimed at this room.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1253,37 +1225,42 @@ They are the method.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="jacob-ner" class="slide level2 motion">
-<h2>Existing entity taggers failed on early modern text, so I trained one</h2>
-<div class="jacob-map"><span>1 Problem</span><span class="on">2 Graphs</span><span>3 Agents</span><span>4 Scale</span></div>
-<div class="columns">
-<div class="column" style="width:60%;">
-<svg class="motion-map" viewbox="0 0 560 270" role="img" aria-label="Bar chart of strict F1 scores: hmBERT 0.156, spaCy 0.198, GLiNER 0.405, Qwen3-4B base 0.490, Gemini 3 Pro 0.665, EarlyModernNER 0.775">
-<text x="0" y="14" style="fill:#9a958a">strict F1 (higher is better)</text>
-<g class="rise" data-at="400"><text x="0" y="48">hmBERT</text><rect x="170" y="35" width="56" height="20" fill="#7fa7d6"></rect><text x="232" y="50">0.156</text></g>
-<g class="rise" data-at="800"><text x="0" y="86">spaCy</text><rect x="170" y="73" width="71" height="20" fill="#7fa7d6"></rect><text x="247" y="88">0.198</text></g>
-<g class="rise" data-at="1200"><text x="0" y="124">GLiNER</text><rect x="170" y="111" width="146" height="20" fill="#7fa7d6"></rect><text x="322" y="126">0.405</text></g>
-<g class="rise" data-at="1600"><text x="0" y="162">Qwen3-4B (base)</text><rect x="170" y="149" width="176" height="20" fill="#7fa7d6"></rect><text x="352" y="164">0.490</text></g>
-<g class="rise" data-at="2000"><text x="0" y="200">Gemini 3 Pro</text><rect x="170" y="187" width="239" height="20" fill="#7fa7d6"></rect><text x="415" y="202">0.665</text></g>
-<g class="rise" data-at="2900"><text x="0" y="238" style="fill:#c9a227">EarlyModernNER</text><rect x="170" y="225" width="279" height="20" fill="#c9a227"></rect><text x="455" y="240" class="yr">0.775</text></g>
-</svg>
-<p><span class="jacob-method">Strict F1 on a hand-annotated 100-page gold standard; 15 models tested, 6 shown.</span></p>
-</div><div class="column" style="width:40%;">
-<div class="jacob-list">
-<p>EarlyModernNER vs Gemini 3 Pro:</p>
+<section id="jacob-pipeline" class="slide level2 process" data-label="Method">
+<h2>Reading pages by machine</h2>
+<div class="route five">
+<div class="stop">
+<p>Scans</p>
+<p>20,646 documents</p>
+</div>
+<div class="stop">
+<p>Transcribe</p>
+<p>olmOCR-2, 7.5% of<br>
+words wrong</p>
+</div>
+<div class="stop">
+<p>Tag names</p>
+<p>people, places,<br>
+goods, organisations</p>
+</div>
+<div class="stop">
+<p>Graph</p>
+<p>218,000 nodes<br>
+linked together</p>
+</div>
+<div class="stop">
+<p>Search</p>
+<p>eight systems<br>
+tested</p>
+</div>
+</div>
+<aside class="notes">
+<p>4–5. The pipeline, one stage at a time. Sources:</p>
 <ul>
-<li>Slot error rate <strong>0.331</strong> vs 0.672</li>
-<li><strong>0</strong> entities given the wrong type</li>
-<li><strong>26.7 s</strong> per document vs 34.4 s</li>
-<li><strong>6.5 GB</strong> peak GPU memory: runs locally, no API fee (Gemini: $8.88 per 100 documents)</li>
+<li>Transcription: olmOCR-2, mean word error rate 0.075 on the hand-transcribed test pages (thesis chapter 1). Ran on one NVIDIA 5070 Ti at about 24 seconds a page, or 50,000 documents in under 48 hours on the Alliance’s Nibi cluster.</li>
+<li>Tagging: EarlyModernNER, 451,404 entity mentions across the corpus (chapter 3).</li>
+<li>Graph: Neo4j, 218,000 nodes and 692,000 edges in the first build (chapter 3).</li>
 </ul>
-</div>
-</div></div>
-<aside class="notes">
-<p>3–4. Source: thesis chapter 2. Gold standard: 100 pages of olmOCR-2 output, hand-annotated for four types (toponym, person, commodity, organisation). Strict F1 counts boundary errors as misses.</p>
-<p>How it was built: Qwen3-4B fine-tuned with LoRA, one specialist model per entity type run as a cascade, about 27,000 training entities reviewed by hand from a 25-million-token corpus, plus synthetic positive and negative examples. I tuned for precision over recall (strict precision 0.833), because a false entity creates a false historical pattern; a missed one only loses data.</p>
-<p>Honest limit: recall is still lower than Gemini’s (0.767 vs 0.816 partial recall).</p>
-<p>Question for the room: would you choose precision or recall for your own extraction task?</p>
+<p>Everything runs on open models.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1296,39 +1273,26 @@ They are the method.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="jacob-kg" class="slide level2">
-<h2>A knowledge graph stores entities and typed relationships</h2>
-<div class="jacob-map"><span>1 Problem</span><span class="on">2 Graphs</span><span>3 Agents</span><span>4 Scale</span></div>
-<div class="def">
-<p><span class="def-term">What is a knowledge graph?</span> Entities are nodes; relationships are typed edges between them. Unlike a vector index, it can count, filter and join.</p>
+<section id="jacob-ner" class="slide level2 chart" data-label="Method">
+<h2>Off-the-shelf taggers fell short</h2>
+<div class="vis-row">
+<div class="bars">
+<p><span class="name key">EarlyModernNER</span> <span class="bar key" style="--v:1">0.775</span></p>
+<p><span class="name">Gemini 3 Pro</span> <span class="bar" style="--v:.858">0.665</span></p>
+<p><span class="name">Qwen3-4B, untrained</span> <span class="bar" style="--v:.632">0.490</span></p>
+<p><span class="name">GLiNER</span> <span class="bar" style="--v:.523">0.405</span></p>
+<p><span class="name">spaCy</span> <span class="bar" style="--v:.255">0.198</span></p>
+<p><span class="name">hmBERT</span> <span class="bar" style="--v:.201">0.156</span></p>
 </div>
-<div class="flow">
-  <div class="node"><b>Barbadoes · Barbedos · Barbadoss</b><span>spelling variants found by NER</span></div>
-  <div class="arrow">→</div>
-  <div class="node blue"><b>Barbados</b><span>one node, after disambiguation</span></div>
-</div>
-<div class="flow">
-  <div class="node"><b>muscovado · brown sugar · molasses</b><span>variant products</span></div>
-  <div class="arrow">→</div>
-  <div class="node blue"><b>sugar</b><span>linked by IS_VARIANT_OF</span></div>
-  <div class="arrow">→</div>
-  <div class="node"><b>Customs records</b><span>43,000 rows of imports, 1696 to 1755</span></div>
-</div>
-<div class="stats">
-<div class="stat">
-<p><span class="num">218,000</span> <span class="lbl">nodes</span></p>
-</div>
-<div class="stat">
-<p><span class="num">692,000</span> <span class="lbl">edges</span></p>
-</div>
-<div class="stat">
-<p><span class="num">1.74 million</span> <span class="lbl">text chunks linked to the entities they mention (rebuilt graph)</span></p>
+<div class="side">
+<p><span class="num">0.775</span></p>
+<p>strict F1 for the tagger I trained, best of 15 models tested</p>
 </div>
 </div>
 <aside class="notes">
-<p>4–5. Source: thesis chapter 3. Entities were merged (“disambiguated”) and linked with Qwen3.5-35B-A3B; the import-records spreadsheet was loaded into the same Neo4j graph so the graph can answer quantitative trade questions. The commodity hierarchy uses IS_VARIANT_OF and DERIVED_FROM edges.</p>
-<p>The rebuilt graph (used by the best system later) links each entity to the exact chunk that mentions it, and chunks to sections and documents: 20,646 documents, 521,000 sections, 1.74 million chunks.</p>
-<p>For a facility the same structure fits: sample, measured at, beamline; beamline, uses, technique; technique, reported in, paper.</p>
+<p>5–6. Source: thesis chapter 2. Strict F1 on a hand-annotated gold standard of 100 pages of olmOCR-2 output, four entity types (place, person, commodity, organisation). Strict means a boundary error counts as a miss. Six of the 15 models shown.</p>
+<p>EarlyModernNER is Qwen3-4B fine-tuned with LoRA: one specialist per entity type, about 27,000 hand-reviewed training entities. It runs on 6.5 GB of GPU memory, faster than Gemini (26.7 vs 34.4 seconds a document) and with no API fee.</p>
+<p>I tuned for precision over recall: a false name creates a false pattern; a missed one only loses data. Honest limit: its recall is still below Gemini’s.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1341,28 +1305,22 @@ They are the method.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="jacob-graphrag" class="slide level2 motion">
-<h2>GraphRAG: the graph decides which documents to read</h2>
-<div class="jacob-map"><span>1 Problem</span><span class="on">2 Graphs</span><span>3 Agents</span><span>4 Scale</span></div>
-<div class="def">
-<p><span class="def-term">What is GraphRAG?</span> <em>Retrieval-augmented generation</em> (RAG) fetches text and gives it to a language model before it answers. <strong>GraphRAG</strong> uses a knowledge graph to choose which documents to fetch, then searches within them.</p>
+<section id="jacob-terms" class="slide level2 definition" data-label="Method">
+<h2>Graphs and GraphRAG</h2>
+<div class="define">
+<p>Knowledge graph</p>
+<p>People, places and goods stored as points, linked by their relationships.</p>
+<p><span class="second">For example: Barbadoes, Barbedos and Barbadoss merged into one point, Barbados.</span></p>
 </div>
-<div class="flow">
-  <div class="node rise" data-at="400"><b>Question</b></div>
-  <div class="arrow rise" data-at="725">→</div>
-  <div class="node blue rise" data-at="1050"><b>Seed entities</b><span>matched against 250,000 entity snippets</span></div>
-  <div class="arrow rise" data-at="1375">→</div>
-  <div class="node rise" data-at="1700"><b>Graph traversal</b><span>every document that mentions them</span></div>
-  <div class="arrow rise" data-at="2025">→</div>
-  <div class="node blue rise" data-at="2350"><b>Vector search</b><span>top 2 chunks per document</span></div>
-  <div class="arrow rise" data-at="2675">→</div>
-  <div class="node rise" data-at="3000"><b>Language model</b><span>answers from the top 20 chunks</span></div>
+<div class="define">
+<p>GraphRAG</p>
+<p>Search where the graph first picks which documents to read.</p>
+<p><span class="second">For example: only documents linked to Jamaica, Barbados and sugar.</span></p>
 </div>
-<p class="motion-caption rise" data-at="3800" style="font-size:0.65em;color:#f3ead3">Better documents than plain RAG. But the model still only sees fragments.</p>
 <aside class="notes">
-<p>5–6. This is the “True GraphRAG” system from chapter 3. Seed entities come from a separate index of 250,000 short entity-relationship snippets embedded with Qwen3-Embedding-8B. The graph finds every document mentioning those entities; vector search then picks the two most similar chunks per document; the top 20 go to the model.</p>
-<p>Microsoft Research’s 2024 GraphRAG is a different variant (it summarises graph communities); I tested graph-directed retrieval because it keeps answers tied to documents.</p>
-<p>The caption sets up the next two slides.</p>
+<p>6–7. Two terms. Scientists know databases and vector search; these are the parts that may be new.</p>
+<p>Spelling variants: thesis chapter 3. The GraphRAG example is the one the thesis uses: plain search compares the question to all 20,000 documents, GraphRAG first narrows to documents that link to Jamaica, Barbados and sugar.</p>
+<p>If someone asks what the graph looks like: thesis chapter 3 has a diagram of one book, Richard Ligon’s True and Exact History of Barbadoes (1657), as the graph stores it (images/jacob/chunk-graph.png).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1375,186 +1333,34 @@ They are the method.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="jacob-results" class="slide level2 motion">
-<h2>Results: 8 retrieval systems, 30 questions</h2>
-<div class="jacob-map"><span>1 Problem</span><span class="on">2 Graphs</span><span>3 Agents</span><span>4 Scale</span></div>
-<svg class="motion-map" style="width:auto;height:430px" viewbox="0 0 640 300" role="img" aria-label="Bar chart of mean scores out of 25: KG plus RAG 11.94, RAG only 13.0, True GraphRAG 14.4, GraphRAG plus KG 15.53, GraphRAG plus KG plus vector 15.68, Self-RAG on GraphRAG 15.71, Self-RAG on RAG 16.06, Improved Scratchpad 17.90">
-<text x="0" y="12" style="fill:#9a958a">mean score out of 25 (higher is better)</text>
-<g class="rise" data-at="400"><text x="0" y="42" class="lbl-bad">KG + RAG</text><rect x="210" y="30" width="191" height="20" fill="#c0674f"></rect><text x="407" y="45" class="lbl-bad">11.94 (worse than RAG alone)</text></g>
-<g class="rise" data-at="850"><text x="0" y="74">RAG only</text><rect x="210" y="62" width="208" height="20" fill="#7fa7d6"></rect><text x="424" y="77">13.0</text></g>
-<g class="rise" data-at="1300"><text x="0" y="106">GraphRAG</text><rect x="210" y="94" width="230" height="20" fill="#7fa7d6"></rect><text x="446" y="109">14.4</text></g>
-<g class="rise" data-at="1750"><text x="0" y="138">GraphRAG + KG</text><rect x="210" y="126" width="248" height="20" fill="#7fa7d6"></rect><text x="464" y="141">15.53</text></g>
-<g class="rise" data-at="2200"><text x="0" y="170">GraphRAG + KG + vector</text><rect x="210" y="158" width="251" height="20" fill="#7fa7d6"></rect><text x="467" y="173">15.68</text></g>
-<g class="rise" data-at="2650"><text x="0" y="202">Self-RAG on GraphRAG</text><rect x="210" y="190" width="251" height="20" fill="#7fa7d6"></rect><text x="467" y="205">15.71</text></g>
-<g class="rise" data-at="3100"><text x="0" y="234">Self-RAG on RAG</text><rect x="210" y="222" width="257" height="20" fill="#7fa7d6"></rect><text x="473" y="237">16.06</text></g>
-<g class="rise" data-at="3900"><text x="0" y="266" style="fill:#c9a227">Improved Scratchpad</text><rect x="210" y="254" width="286" height="20" fill="#c9a227"></rect><text x="502" y="269" class="yr">17.90</text></g>
-</svg>
-<p><span class="jacob-method">Method: 30 questions in 5 difficulty tiers; I graded each answer on 5 criteria, up to 5 points each. Questions 1–17 were not strictly blind (a labelling bug kept each system on the same letter); Improved Scratchpad was scored on 23 questions. One grader, one corpus: read as a pilot, not a benchmark.</span></p>
-<aside class="notes">
-<p>6–7. Source: thesis chapter 3, Evaluation. Criteria: groundedness, completeness, accuracy, synthesis, usefulness. Local model throughout: Qwen3.5-27B with an 8,192-token context.</p>
-<p>Two results to say out loud. First, in red: adding knowledge-graph facts to plain RAG made it worse, because vector search still chose the documents and the graph facts compounded its mistakes. Second: every graph-directed variant plateaued near 15.7.</p>
-<p>Be upfront about the method limits on the slide; this audience will ask. The grading bug and the 23-question subset are both in the thesis.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="jacob-plateau" class="slide level2">
-<h2>Why graph-directed retrieval plateaued near 15.7</h2>
-<div class="jacob-map"><span>1 Problem</span><span class="on">2 Graphs</span><span>3 Agents</span><span>4 Scale</span></div>
-<div class="cards">
-<div class="card warn">
-<p><span class="kicker">Extraction errors</span></p>
-<h4 id="noisy-graph">Noisy graph</h4>
-<p>Incomplete merging of entities by the language model left duplicates and false links.</p>
+<section id="jacob-systems" class="slide level2 chart" data-label="Results">
+<h2>Eight ways to search</h2>
+<div class="vis-row">
+<div class="bars">
+<p><span class="name key">Improved Scratchpad</span> <span class="bar key" style="--v:1">17.90</span></p>
+<p><span class="name">Self-RAG on RAG</span> <span class="bar" style="--v:.897">16.06</span></p>
+<p><span class="name">Self-RAG on GraphRAG</span> <span class="bar" style="--v:.878">15.71</span></p>
+<p><span class="name">GraphRAG + KG + vector</span> <span class="bar" style="--v:.876">15.68</span></p>
+<p><span class="name">GraphRAG + KG</span> <span class="bar" style="--v:.868">15.53</span></p>
+<p><span class="name">GraphRAG</span> <span class="bar" style="--v:.804">14.4</span></p>
+<p><span class="name">RAG only</span> <span class="bar" style="--v:.726">13.0</span></p>
+<p><span class="name worse">KG + RAG</span> <span class="bar worse" style="--v:.667"><span class="icon-x"></span>11.94 worse</span></p>
 </div>
-<div class="card warn">
-<p><span class="kicker">Coarse edges</span></p>
-<h4 id="document-not-passage">Document, not passage</h4>
-<p>The graph knew which document mentioned an entity, not where in it.</p>
-</div>
-<div class="card warn">
-<p><span class="kicker">Fragments</span></p>
-<h4 id="never-a-whole-document">Never a whole document</h4>
-<p>The model read 20 chunks, without the text around them.</p>
-</div>
-<div class="card warn">
-<p><span class="kicker">Synthesis</span></p>
-<h4 id="misread-evidence">Misread evidence</h4>
-<p>Answers blended contradictory sources and hallucinated material.</p>
-</div>
-</div>
-<blockquote>
-<p>Better retrieval did not fix <strong>how the model read the evidence</strong>.</p>
-</blockquote>
-<aside class="notes">
-<p>7–8. Source: thesis chapter 3, “Graph Directed Retrieval” and “Self-Correction”. Self-RAG (grading passages and rewriting queries) helped plain RAG most (+3 points) but added only 0.06 over the best graph variant: it could not supply evidence retrieval had missed.</p>
-<p>Also worth one sentence: graph construction is expensive in general. Microsoft Research reports its original GraphRAG indexing at roughly 1,000 times the cost of a vector index (LazyGraphRAG blog post, 2024).</p>
-<p>This sets up part 3: the fix was to change how the system reads.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="jacob-scratchpad" class="slide level2 motion">
-<h2>What worked: an agent that takes notes on each source</h2>
-<div class="jacob-map"><span>1 Problem</span><span>2 Graphs</span><span class="on">3 Agents</span><span>4 Scale</span></div>
-<div class="def">
-<p><span class="def-term">What is an agent?</span> A language model that calls tools (search, a file reader, a database) and decides its next step from what it finds.</p>
-</div>
-<div class="flow">
-  <div class="node rise" data-at="400"><b>Split the question</b><span>into sub-questions</span></div>
-  <div class="arrow rise" data-at="700">→</div>
-  <div class="node blue rise" data-at="1000"><b>Retrieve 35 diverse chunks</b><span>penalise near-duplicates</span></div>
-  <div class="arrow rise" data-at="1300">→</div>
-  <div class="node rise" data-at="1600"><b>Read the neighbours</b><span>"turn the page"</span></div>
-  <div class="arrow rise" data-at="1900">→</div>
-  <div class="node blue rise" data-at="2200"><b>One note per source</b><span>facts, quotes, relevance</span></div>
-</div>
-<div class="flow">
-  <div class="node rise" data-at="2600"><b>Query the graph</b><span>agent writes a database query when numbers are needed</span></div>
-  <div class="arrow rise" data-at="2900">→</div>
-  <div class="node blue rise" data-at="3200"><b>Flag conflicts</b><span>between sources</span></div>
-  <div class="arrow rise" data-at="3500">→</div>
-  <div class="node rise" data-at="3800"><b>Answer</b><span>from the notes, in date order</span></div>
-  <div class="arrow rise" data-at="4100">→</div>
-  <div class="node after rise" data-at="4400"><b>Verify</b><span>flags claims with no note behind them</span></div>
-</div>
-<div class="stats">
-<div class="stat">
-<p><span class="num">17.90 / 25</span> <span class="lbl">mean score; next best 16.06</span></p>
-</div>
-<div class="stat">
-<p><span class="num">63 of 70</span> <span class="lbl">head-to-head wins</span></p>
-</div>
-<div class="stat">
-<p><span class="num">~10 vs 4.2</span> <span class="lbl">unique documents per question vs other systems</span></p>
-</div>
-<div class="stat">
-<p><span class="num">593 s</span> <span class="lbl">per question, 22.9 model calls: the cost</span></p>
+<div class="side">
+<p><span class="num">17.90</span></p>
+<p>mean score out of 25 for the system built to read like a historian</p>
 </div>
 </div>
 <aside class="notes">
-<p>8–9. Source: thesis chapter 3, “Historical Processing” and “Evaluation”. This is the Improved Scratchpad. The diversity step is a determinantal point process, which penalises redundant chunks. “Turn the page” expands each chunk to its neighbours. The agent decides whether the graph is needed and writes a Neo4j Cypher query itself.</p>
-<p>The design came from asking how a historian reads: take notes on each source separately, compare them, look for disagreements, then write. Standard iterative refinement failed here: after 35 rewrites the draft drifted and every answer hallucinated.</p>
-<p>The cost is real: about 7 times slower than the next system. For a research tool, a 10-minute answer that surfaces 10 sources is still faster than reading one.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="jacob-cypher" class="slide level2 motion">
-<h2>The larger model asked the graph a narrower question</h2>
-<div class="jacob-map"><span>1 Problem</span><span>2 Graphs</span><span class="on">3 Agents</span><span>4 Scale</span></div>
-<blockquote>
-<p>How much ginger did the British Caribbean colonies export between 1696 and 1755, and how did volumes change over time?</p>
-</blockquote>
-<div class="motion-card bad rise" data-at="900"><b>Claude Opus 4.7</b> (frontier model, via API)<br>Wrote a more restrictive database query. Got back 1697 to 1714 only, and reported that the record stops there. <span class="verdict-bad">Incorrect: the graph holds 1696 to 1755.</span></div>
-<div class="motion-card good rise" data-at="2600"><b>Qwen3.6-35B-A3B</b> (open model, run locally)<br>Retrieved the full record: a peak of 1,639 tons in 1735, then a fall of over 90% to 79.9 tons in 1744. <span class="verdict-good">Correct, and checked against the graph.</span></div>
-<p class="motion-caption rise" data-at="4000" style="font-size:0.65em;color:#f3ead3">Retrieval and synthesis are separate steps, so we could see exactly which step failed.</p>
-<aside class="notes">
-<p>9–10. Source: thesis chapter 3, case study (question 1), and the model-swap test at the end of it. Same pipeline, only the language model changed.</p>
-<p>This is the slide for scientists: a controlled comparison with one variable. The larger, more expensive model was not better here; it wrote a narrower WHERE clause and so had less evidence. Both models were careful about the evidence they had. The architecture made the failure diagnosable instead of “the AI got it wrong”.</p>
-<p>The same graph-query step is what answered the sugar question from slide 1: Jamaica first overtook Barbados in 1719, 5,087 tons to 4,369. Improved Scratchpad was the one system of eight that got it.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="jacob-semistructured" class="slide level2">
-<h2>For thousands of documents, well-organised text is enough</h2>
-<div class="jacob-map"><span>1 Problem</span><span>2 Graphs</span><span class="on">3 Agents</span><span>4 Scale</span></div>
-<div class="columns">
-<div class="column" style="width:52%;">
-<p>What an agent needs:</p>
+<p>7–8. Source: thesis chapter 3. 30 questions in five tiers (fact, time, relation, analysis, interpretation). I graded every answer on five criteria, up to 5 points each: groundedness, completeness, accuracy, synthesis, usefulness. Local model throughout: Qwen3.5-27B.</p>
+<p>Say the limits out loud; this audience will ask:</p>
 <ul>
-<li>Folders with meaningful names</li>
-<li>Plain text or Markdown with consistent headings</li>
-<li>A few lines of metadata at the top of each file: date, author, instrument</li>
-<li>Filenames a person could guess</li>
+<li>One grader (me), one corpus: a pilot, not a benchmark.</li>
+<li>Questions 1 to 17 were not strictly blind (a labelling bug).</li>
+<li>Improved Scratchpad was added late and scored on the remaining 23 questions.</li>
 </ul>
-</div><div class="column" style="width:48%;">
-<div class="def">
-<p><span class="def-term">What is semi-structured text?</span> Ordinary documents with a predictable shape: headings, labelled fields, consistent names. Not a database.</p>
-</div>
-<p>Examples: a facility’s manuals, procedures and logbooks.</p>
-</div></div>
-<blockquote>
-<p>No index, no graph: the agent searches, opens files and reads around what it finds. <strong>Good documentation practice is now good practice for AI search.</strong></p>
-</blockquote>
-<aside class="notes">
-<p>10–11. The lesson from my best system generalises: what helped was reading around a hit and taking notes, not a more elaborate index. Current agents do exactly that with plain text tools.</p>
-<p>Evidence from software: Boris Cherny, who leads Claude Code at Anthropic, has said early versions used a local vector database, and that agentic search with plain text tools worked better and was simpler.</p>
-<p>For collections in the thousands, organised text plus an agent is often enough. It rewards habits that already help people: clear names, consistent structure, dates.</p>
-<p>Question for the room: what format is your beamline documentation in now?</p>
+<p>Two results to point at. Adding graph facts to plain RAG made it worse (red): vector search still chose the documents, and graph facts compounded its mistakes. And every graph-directed variant stalled near 15.7.</p>
+<p>Check before the talk: the thesis text gives 15.68 and 14.4 for two systems, but the thesis figure (Figure “Preliminary Blind Grading”) shows 15.65 and 14.35. The slide uses the text values.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1567,30 +1373,42 @@ They are the method.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="jacob-mcp" class="slide level2">
-<h2>MCP and Linked Open Data connect an agent to data that already exists</h2>
-<div class="jacob-map"><span>1 Problem</span><span>2 Graphs</span><span class="on">3 Agents</span><span>4 Scale</span></div>
-<div class="defs">
-<div class="def">
-<p><span class="def-term">What is MCP?</span> The <em>Model Context Protocol</em>: an open standard for connecting a language model to tools and data. A connector written once works with any assistant that supports it. Released by Anthropic in late 2024; governed by the Linux Foundation since December 2025.</p>
+<section id="jacob-scratchpad" class="slide level2 process" data-label="Results">
+<h2>Reading like a historian</h2>
+<div class="route five">
+<div class="stop">
+<p>Split</p>
+<p>the question<br>
+into parts</p>
 </div>
-<div class="def">
-<p><span class="def-term">What is Linked Open Data?</span> Open data in which every person, place, institution or paper has a <strong>persistent identifier</strong>. Datasets that share identifiers can be joined, even if they were built separately (Wikidata, OpenAlex, ORCID, ROR, DOIs).</p>
+<div class="stop">
+<p>Gather</p>
+<p>varied passages,<br>
+and graph queries</p>
+</div>
+<div class="stop">
+<p>Note</p>
+<p>one note<br>
+per source</p>
+</div>
+<div class="stop">
+<p>Compare</p>
+<p>flag where<br>
+sources disagree</p>
+</div>
+<div class="stop">
+<p>Verify</p>
+<p>flag claims<br>
+with no note</p>
 </div>
 </div>
-<div class="flow">
-  <div class="node"><b>Your files</b></div>
-  <div class="node"><b>A document archive</b></div>
-  <div class="node blue"><b>OpenAlex</b><span>research papers</span></div>
-  <div class="node blue"><b>Wikidata</b><span>people, places, things</span></div>
-  <div class="node blue"><b>A knowledge graph</b><span>one tool among several</span></div>
-</div>
-<div class="loopback">↕ one agent reaches all of these through MCP</div>
-<p><span class="jacob-method">The Canadian Light Source is ROR <strong>001bvc968</strong> and OpenAlex <strong>I83308685</strong>: any dataset using those identifiers joins to its 3,169 works.</span></p>
 <aside class="notes">
-<p>11–12. Identifiers checked through the OpenAlex API on 13 November 2026.</p>
-<p>Before MCP, every link between a model and a data source was custom code. Now there are standard connectors, including ready-made ones for OpenAlex and Wikidata. The knowledge graph becomes one tool the agent calls when a question is about relationships.</p>
-<p>Link back to slide 6: in my corpus a language model had to decide that “Barbadoes” and “Barbados” are the same place. Shared identifiers turn that guess into a lookup.</p>
+<p>8–9. The Improved Scratchpad, designed around how a historian reads: take notes on each source separately, compare them, look for disagreements, then write. Source: thesis chapter 3.</p>
+<ul>
+<li>Gather: 35 passages chosen to be different from each other, each expanded to the passages around it (“turn the page”). When a question needs numbers, the agent writes its own query to the graph.</li>
+<li>Results: 63 of 70 head-to-head wins; about 10 unique documents per question against 4.2 for the other systems.</li>
+<li>Cost: 593 seconds and 22.9 model calls per question, about seven times slower. For a research tool, ten minutes for ten sources is still faster than reading one.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1603,23 +1421,25 @@ They are the method.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="jacob-demo" class="slide level2">
-<h2>Demo: an agent searching CLS’s own papers</h2>
-<div class="jacob-map"><span>1 Problem</span><span>2 Graphs</span><span>3 Agents</span><span class="on">4 Scale</span></div>
-<div class="flow">
-  <div class="node"><b>Question</b><span>[TBD: one question about CLS research]</span></div>
-  <div class="arrow">→</div>
-  <div class="node blue"><b>Agent</b><span>searches through an OpenAlex MCP connector</span></div>
-  <div class="arrow">→</div>
-  <div class="node"><b>OpenAlex</b><span>3,169 CLS-affiliated works</span></div>
-  <div class="arrow">→</div>
-  <div class="node after"><b>Answer</b><span>with DOIs the room can check</span></div>
+<section id="jacob-ginger" class="slide level2 source-record motion" data-label="Results">
+<h2>Asking about ginger</h2>
+<div class="source-pair">
+<div class="raw">
+<p>How was ginger cultivated and processed in the Caribbean, and how did its labour requirements compare to sugar production?</p>
+<p><span class="second">Ginger question 3 of 5</span></p>
 </div>
-<p><span class="tbd small">[TBD: run the demo once, save the transcript and a screen recording as the fallback, and link both here.]</span></p>
+<p><span class="arrow"></span></p>
+<div class="raw">
+<p>An history of Jamaica and The history, civil and commercial … <span class="mk" data-at="1200">agree that white ginger is cured by insolation</span> …</p>
+<p>Conversely, Hints for a general view … <span class="mk diff" data-at="2600">presents the opposite view</span></p>
+<p><span class="second">Improved Scratchpad answer, excerpt</span></p>
+</div>
+</div>
 <aside class="notes">
-<p>12–14. The one live demo allowed in the deck. Show the agent’s searches as they happen, not just the answer, so the loop is visible. Every claim comes with a DOI; open one to show it checks out.</p>
-<p>If the network fails, play the saved recording.</p>
-<p>[TBD: choose the question. It must be answerable from OpenAlex metadata (titles, abstracts, authors, topics, citations).]</p>
+<p>9–11. The demo. Read the question, then let the highlights play: two sources agree, a third disagrees, and the system says so instead of blending them into one confident answer. Source: thesis chapter 3, case study, question 3 (local Qwen model).</p>
+<p>What it retrieved: Bryan Edwards’ History, civil and commercial; Edward Long’s History of Jamaica (1807); and Hints for a general view of the agricultural state of the Parish of Saint James. Edwards and Long say white ginger is sun-cured and black ginger boiled; Hints says both are boiled, with white also scraped.</p>
+<p>The model then guessed that Hints was the error. That is only a suggestion: deciding which source is right is the historian’s job.</p>
+<p>It also surfaced things I had suspected but could not source: ginger was an intercrop on sugar and cocoa estates, which is why it is high-volume in customs records but nearly invisible in plantation accounts.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1632,35 +1452,104 @@ They are the method.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="jacob-scale" class="slide level2">
-<h2>Which approach fits which collection size</h2>
-<div class="jacob-map"><span>1 Problem</span><span>2 Graphs</span><span>3 Agents</span><span class="on">4 Scale</span></div>
-<div class="cards">
-<div class="card">
-<p><span class="kicker">Hundreds to thousands of documents</span></p>
-<h4 id="agentic-search">Agentic search</h4>
-<p>Over well-organised text. No index.</p>
-<p><span class="fact">A facility’s manuals and logbooks</span></p>
+<section id="jacob-models" class="slide level2 error-fix motion" data-label="Results">
+<h2>A bigger model, a worse answer</h2>
+<div class="steps">
+<div class="before rise" data-at="500">
+<p><span class="icon-x"></span>Before</p>
+<p>1697–1714</p>
+<p>Claude Opus 4.7: only these years are in the record</p>
 </div>
-<div class="card accent">
-<p><span class="kicker">Hundreds of thousands to millions</span></p>
-<h4 id="an-index-the-agent-calls">An index the agent calls</h4>
-<p>Graph and vector indexes, reached as tools. Worth the build cost here.</p>
-<p><span class="fact">My 1.74 million chunks</span></p>
+<p><span class="arrow rise" data-at="1700"></span></p>
+<div class="checked rise" data-at="2300">
+<p>Checked</p>
+<p>The graph holds 1696 to 1755</p>
+<p>The customs records in the knowledge graph</p>
 </div>
-<div class="card">
-<p><span class="kicker">Hundreds of millions</span></p>
-<h4 id="linked-open-data">Linked Open Data</h4>
-<p>Connect to what exists through MCP. Do not rebuild it.</p>
-<p><span class="fact">The literature: ~315 million works</span></p>
+<p><span class="arrow rise" data-at="3500"></span></p>
+<div class="after rise" data-at="4100">
+<p><span class="icon-ok"></span>After</p>
+<p>Peak: 1,639 tons in 1735</p>
+<p>A local Qwen model, same pipeline</p>
 </div>
 </div>
-<blockquote>
-<p>The software finds and ranks. <strong>People read and judge.</strong></p>
-</blockquote>
 <aside class="notes">
-<p>14–15. Summary. For thousands of documents, agentic search over organised text is often enough. At millions, an agent cannot read everything per query, so you need an index; that is where graphs and vectors are worth their cost, as tools the agent calls. At the scale of the literature, connect to open infrastructure.</p>
-<p>Across all of it, the job is discovery: finding and ranking what a person should read. My best system was the one designed around how a historian reads, and it still ends with a person checking the sources.</p>
+<p>11–12. Ginger question 1: how much ginger did the British Caribbean export, 1696 to 1755, and how did volumes change? Same pipeline, only the language model swapped. Source: thesis chapter 3, end of the case study.</p>
+<p>Opus wrote a more restrictive filter in its graph query, got back only 1697 to 1714, and reported that the record stops there. The smaller local model (Qwen3.6-35B-A3B) got the full record: a peak of 1,639 tons in 1735, then a fall of over 90% to 79.9 tons in 1744.</p>
+<p>Two points for this room. A bigger model is not automatically a better answer. And because retrieval and writing are separate steps, we could see exactly which step went wrong. Even the best system’s answer is a lead to check, not a finding.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="jacob-scales" class="slide level2 comparison" data-label="Big ideas">
+<h2>Different tools for different scales</h2>
+<div class="lists four">
+<div>
+<p>Thousands of documents</p>
+<p>An agent searching well-organised text</p>
+</div>
+<div>
+<p>Millions of documents</p>
+<p>A knowledge graph the agent can query</p>
+</div>
+<div>
+<p>The whole literature</p>
+<p>Shared open databases, such as OpenAlex</p>
+</div>
+<div>
+<p>At every scale</p>
+<p>A person reads the sources</p>
+</div>
+</div>
+<aside class="notes">
+<p>12–13. The first big idea. For thousands of documents (a facility’s manuals and logbooks, say), current agents searching plain, consistently organised text are often enough. At millions, an agent cannot read everything for every question, so you need an index it can call: a knowledge graph or a search index. At the scale of the published literature, don’t build anything: connect to open databases such as OpenAlex (about 315 million works; CLS has 3,169 of them).</p>
+<p>The fourth box is the second big idea, coming next.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="jacob-invitation" class="slide level2 statement" data-label="Big ideas">
+<h2></h2>
+<p>People who already code<br>
+could build these systems<br>
+far better than I did.</p>
+<aside class="notes">
+<p>13–14. I built all of this as a historian with little coding background, working with Claude. Most people in this room already write code. The same tools would let you build something much better, for your own documents.</p>
+<p>Question for the room: what collection at CLS would you want to search this way?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="jacob-closing" class="slide level2 statement" data-label="Big ideas">
+<h2></h2>
+<p>Faster search gives us more time<br>
+for what we do with the results.</p>
+<aside class="notes">
+<p>14–15. The second big idea, and the link to the talk’s title. None of these systems produce truth; they find and rank sources faster than I could. The time saved goes to reading, checking and arguing: doing better history, not just more of it.</p>
 <p>Hand back to Jim.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {

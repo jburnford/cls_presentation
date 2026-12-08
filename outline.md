@@ -6,13 +6,18 @@ Thread through the whole talk: **coding agents make computational work cheap and
 
 ---
 
-## 1. Jim: opening (5 min, 3–4 slides)
+## 1. Jim: opening (5 min, 8 slides)
 
-1. **Title**: *Do Better, Not More: Historians Working With LLMs*, with three names and a QR code to the deck.
-2. **Computational history's long minority.** It had a trajectory similar to computational physics but never took off the same way. Why? The skills barrier, the time cost, and the software we were stuck with.
-   *Needs:* Jim's framing, and one or two concrete examples or citations. Use no numbers unless they are sourced.
-3. **On the precipice?** ★ A path forks into **more** (more documents, more maps, more output) and **better** (better questions, better-checked evidence, better arguments). Leave the question open: "As a journal editor, I haven't nailed this down yet."
-4. **What's coming:** Jessica on getting started and visualization as method; Jacob on knowledge graphs and search; Jim back at the end on what "better" might mean.
+Rebuilt in the new look on 8 December 2026. Labels: Background · The journal · The choice.
+
+1. **Title** (opening). Canadian Light Source · 11 December 2026; three names; QR code to jimclifford.ca/cls_presentation (needs GitHub Pages on).
+2. **The talk in four sections** (overview). Computational history · Visualization as method · Knowledge graphs · Better, not more.
+3. **Computational history** (divider, Section 1 of 4).
+4. **Physics made computing part of its method by 1950. History never did.** (statement). Monte Carlo on ENIAC, 1948, in the notes.
+5. **Five moments in computational history** (timeline). 1968 Le Roy Ladurie · 1974 Time on the Cross · 1979 Stone · 2016 Blevins · 2026 coding agents?
+6. **What Historical Methods receives now** (definition). Slop; semi-slop. *Needs:* one anonymised desk example, or cut the two "For example" lines.
+7. **Science saw fake papers at scale first** (big numbers). 10,000+ retractions in 2023; 8,000+ from Hindawi (Van Noorden, Nature 2023). *Check* the Hindawi figure.
+8. **More history, or better history?** (fork, animated). Hands over to Jessica.
 
 ## 2. Jessica: visualization as a research method (about 13 min, 15 slides)
 
@@ -54,16 +59,23 @@ Built in `sections/_3-jacob.qmd` for the confirmed audience (STEM scientists, ma
 14. **Demo: an agent searching CLS's own papers** through an OpenAlex MCP connector. *Needs:* the question, a run, and a saved fallback recording.
 15. **Which approach fits which collection size**, then handoff to Jim.
 
-## 4. Jim: closing (10 min, 6–8 slides)
+## 4. Jim: closing (10 min, 13 slides)
 
-1. **Two things combined.** Skills flattening (Jessica) plus knowledge organization (Jacob): researchers can now build and query their own structured sources.
-2. **Breaking silos.** A few years ago, a task we *knew* a computer could do meant weeks of broken code and Stack Overflow. Projects got deferred.
-3. **"A research assistant who has read everything but can't remember where it read it."** Give the line its own slide. It is useful, and it is why sources and checking still matter.
-4. **Deferred projects, now done.** ★ One before/after: what was shelved, and what it became.
-   *Needs:* an example from Jim's own projects; the Imperial Careers atlas is a candidate.
-5. **More vs better, revisited.** ★ Return to the opening fork. What makes work *better*: checked against the source, honest about coverage, and decisions recorded with their evidence.
-6. **The editor's view.** What a journal should ask of AI-assisted computational history. Leave it as an open question rather than an answer.
-7. **Questions.** Three names, the QR code, and links to each speaker's project.
+Rebuilt in the new look on 8 December 2026, drawing on the SSHA 2026 deck (jimclifford.ca/ssha-2026). Labels: Judgement · Checking · One project · Standards.
+
+1. **Better, not more** (divider, Section 4 of 4).
+2. **"The analytical work migrated from programming to history."** (statement, quotation from Jessica's working paper).
+3. **A research assistant who has read everything, but can't remember where it read it.** (statement).
+4. **Asking a model for database identifiers** (big numbers). 0 of 16 from memory; 16 of 16 with web search; 7 of 16 near misses (JHU repo, outputs/ground-test/).
+5. **Checking one identifier** (error and fix). Q7326830 (Thoth) → Wikidata search, read the item → Q4120852, Richard James Wilkinson.
+6. **The source: the 1913 Colonial Office List** (visual). About 40 careers on two facing pages.
+7. **Imperial Careers: the Lists read in full** (big numbers). 85 volumes; 46,926 person records; 305,164 events; 211,581 linked to a place (4 September 2026 build).
+8. **What it cost to run** (big numbers). 8.24 h overnight on one desktop GPU; $22–45 hosted. *Optional cut.*
+9. **Atlas video** (full-screen A). Local copy: images/jim/combined-mobility.mp4.
+10. **Tracing quinine needs four sources** (process). Ceylon's estates · London sales · Stratford works · Canada, each with the source that records it (SSHA slides 16–18).
+11. **More history, or better history?** (fork returned; "More" dimmed, four standards on "Better").
+12. **How should a journal reward the checking, when the writing is free?** (statement).
+13. **Questions** (closing). Links per speaker, QR code. *Needs:* Jacob's link.
 
 ---
 

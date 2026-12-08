@@ -1,120 +1,216 @@
-## Physics took up computing; history lagged {#jim-minority .motion}
+## {#jim-title .opening}
 
-```{=html}
-<svg class="tl" viewBox="0 0 1180 250" role="img" aria-label="Two timelines from 1945 to 2026. Physics: Monte Carlo runs on ENIAC in 1948, then a thick line: computation becomes ordinary practice. History: a thin line with points in 1968, 1974, 1979 and 2016, ending in a question mark at 2026.">
-  <text class="track" x="0" y="79" data-at="300">Physics</text>
-  <circle class="pt" cx="168" cy="70" r="7" data-at="700"/>
-  <text x="168" y="44" data-at="700"><tspan class="yr">1948</tspan> Monte Carlo runs on ENIAC</text>
-  <path class="draw" pathLength="1" data-at="1300" d="M168,70 L1150,70" fill="none" stroke="#7fa7d6" stroke-width="9"/>
-  <text class="note" x="1150" y="44" text-anchor="end" data-at="2300">computation becomes ordinary practice</text>
-  <text class="track" x="0" y="179" data-at="2900">History</text>
-  <path class="draw" pathLength="1" data-at="3200" d="M420,170 L1150,170" fill="none" stroke="#c9a227" stroke-width="2.5"/>
-  <circle class="pt gold" cx="420" cy="170" r="6" data-at="3500"/><text class="yr" x="420" y="200" text-anchor="middle" data-at="3500">1968</text>
-  <circle class="pt gold" cx="495" cy="170" r="6" data-at="4400"/><text class="yr" x="495" y="200" text-anchor="middle" data-at="4400">1974</text>
-  <circle class="pt gold" cx="558" cy="170" r="6" data-at="5300"/><text class="yr" x="558" y="200" text-anchor="middle" data-at="5300">1979</text>
-  <circle class="pt gold" cx="1024" cy="170" r="6" data-at="6200"/><text class="yr" x="1024" y="200" text-anchor="middle" data-at="6200">2016</text>
-  <g data-at="7200"><circle cx="1150" cy="170" r="15" fill="#15161a" stroke="#c9a227" stroke-width="2.5"/><text x="1150" y="177" text-anchor="middle" style="font:400 20px Georgia,serif;fill:#c9a227">?</text><text class="yr" x="1128" y="142" text-anchor="end">2026: coding agents</text></g>
-  <line x1="130" y1="235" x2="1150" y2="235" stroke="#3a3b40" stroke-width="1" data-at="300"/>
-  <g data-at="300"><text class="tick" x="193" y="250" text-anchor="middle">1950</text><text class="tick" x="508" y="250" text-anchor="middle">1975</text><text class="tick" x="822" y="250" text-anchor="middle">2000</text><text class="tick" x="1137" y="250" text-anchor="middle">2025</text></g>
-</svg>
-<div class="tl-cards">
-  <div class="rise" data-at="3500"><b>1968</b><q>The historian of tomorrow will be a programmer, or he will not exist.</q><span class="cite">Emmanuel Le Roy Ladurie, French historian of climate and peasants</span></div>
-  <div class="rise" data-at="4400"><b>1974–76</b><i>Time on the Cross</i> applies econometrics to American slavery. Historians and economists contest its numbers and its inferences.<span class="cite">Fogel &amp; Engerman; <i>Reckoning with Slavery</i>, 1976</span></div>
-  <div class="rise" data-at="5300"><b>1979</b>Stone detects a “revival of narrative”, a reaction against social-science history.<span class="cite">Lawrence Stone, <i>Past &amp; Present</i> 85</span></div>
-  <div class="rise" data-at="6200"><b>2016</b>Digital history is stuck in a “perpetual future tense”, always describing what it could do.<span class="cite">Cameron Blevins, <i>Debates in the Digital Humanities</i></span></div>
-</div>
-<p class="motion-caption rise" data-at="8000">Both fields had the machines from the start. Physics made computation part of its method; in history it stayed a minority practice.</p>
-```
+::: {.title-block}
+[Canadian Light Source · 11 December 2026]{.label}
 
-::: notes
-0–2. Animated, about 8 seconds. This is a room of physicists: the physics track is one sourced fact, and they know the rest better than we do. The first Monte Carlo calculations ran on ENIAC in April–May 1948 (Metropolis and Ulam published the method in *JASA* 44, 1949). History had its moment too. Le Roy Ladurie wrote the programmer line in “L’historien et l’ordinateur”, *Le Nouvel Observateur*, 8 May 1968, reprinted in *Le territoire de l’historien* (1973), pp. 11–14; the English is a translation, and wordings vary. Cliometrics, economic history done with statistics and computers, peaked with Fogel and Engerman’s *Time on the Cross* (1974). Gutman’s *Slavery and the Numbers Game* (1975) and *Reckoning with Slavery* (David, Gutman, Sutch, Temin, Wright and Stampp, 1976) contested its numbers and its inferences. Stone’s essay (*Past & Present* 85, 1979) framed narrative’s revival as a reaction against social-science history. Blevins (2016) asked why digital history still talks about potential. Your framing: why physics and not history? The skills barrier, the cost in time, and being tied to particular software. [Jim: add or swap one example from your own experience.]
+Do Better, Not More
+
+Historians Working With LLMs
 :::
 
-## What arrives at *Historical Methods* now {#jim-slop}
+::: {.people}
+Dr. Jim Clifford
 
-[I co-edit *Historical Methods*, a journal for quantitative and digital history. The cost of writing has collapsed, and it shows in what arrives.]{.lede}
+Jacob Polay, PhD Student
 
-::: {.defs}
-::: {.def}
-[Slop]{.def-term}
+Jessica Jack, PhD Student
+
+[University of Saskatchewan]{.label}
+:::
+
+::: {.qr}
+Follow along:
+
+::: {.code}
+```{=html}
+<a href="https://jimclifford.ca/cls_presentation/slides.html?motion"><img src="images/jim/deck-qr.svg" alt="QR code linking to this deck: jimclifford.ca/cls_presentation"></a>
+```
+:::
+
+jimclifford.ca/cls_presentation
+:::
+
+::: notes
+0. On screen as people come in. Welcome; who we are. Three of us from the History Department at the University of Saskatchewan: me, and two PhD students, Jessica Jack and Jacob Polay. The QR code opens this deck, so you can follow at your own pace or read the speaker notes later. [Jim: the QR code points to jimclifford.ca/cls_presentation, which works once GitHub Pages is turned on for the cls_presentation repository (main, /docs).]
+:::
+
+## The talk in four sections {#jim-overview .overview label="Overview"}
+
+::: {.route}
+::: {.stop}
+Section 1
+
+Computational\
+history
+
+Jim Clifford
+:::
+::: {.stop}
+Section 2
+
+Visualization\
+as method
+
+Jessica Jack
+:::
+::: {.stop}
+Section 3
+
+Knowledge\
+graphs
+
+Jacob Polay
+:::
+::: {.stop}
+Section 4
+
+Better,\
+not more
+
+Jim Clifford
+:::
+:::
+
+::: notes
+0–1. The plan for the next forty minutes. I start with why history has been slow to take up computing, and the choice that coding agents now put in front of us. Jessica shows what one historian with no coding background built in a few months, and how quick iteration changed her method. Jacob goes into the technical detail: knowledge graphs, GraphRAG and agentic search over a two-million-page collection. I come back at the end with one large project and what "better" should mean. [Jacob's subject is a placeholder until his section has its divider title.]
+:::
+
+## Computational history {#jim-divider .divider label="Section 1 of 4"}
+
+Jim Clifford, Professor of History
+
+::: {.route}
+In this section:
+
+::: {.stop}
+Background
+:::
+::: {.stop}
+The journal
+:::
+::: {.stop}
+The choice
+:::
+:::
+
+::: notes
+1. Three parts: a short history of computing in history; what I see as an editor; and the choice in the title.
+:::
+
+## {#jim-physics .statement label="Background"}
+
+Physics made computing\
+part of its method by 1950.\
+History never did.
+
+::: notes
+1–2. This is a room of physicists, so one sourced fact and you know the rest better than I do: the first Monte Carlo calculations ran on ENIAC in April–May 1948, and Metropolis and Ulam published the method in the Journal of the American Statistical Association 44 (1949). From there computation became ordinary practice in physics. History had the same machines available and kept computing a minority practice. Why? The skills barrier, the cost in time, and being tied to particular software: ArcGIS for maps, SPSS for statistics. Question for the room: when did you last meet a physicist who couldn't program? [Jim: add one line from your own experience.]
+:::
+
+## Five moments in computational history {#jim-history .timeline label="Background"}
+
+::: {.route .five}
+::: {.stop}
+1968
+
+Le Roy Ladurie:\
+historians must\
+program
+:::
+::: {.stop}
+1974
+
+Time on the Cross:\
+slavery data,\
+contested
+:::
+::: {.stop}
+1979
+
+Stone:\
+a "revival\
+of narrative"
+:::
+::: {.stop}
+2016
+
+Blevins:\
+a "perpetual\
+future tense"
+:::
+::: {.stop}
+2026
+
+Coding agents:\
+a turning point?
+:::
+:::
+
+::: notes
+2–3. Emmanuel Le Roy Ladurie, French historian of climate and peasants, wrote "the historian of tomorrow will be a programmer, or he will not exist" in "L'historien et l'ordinateur", Le Nouvel Observateur, 8 May 1968, reprinted in Le territoire de l'historien (1973), pp. 11–14; the English is a translation, and wordings vary. Cliometrics, economic history done with statistics and computers, peaked with Fogel and Engerman's Time on the Cross (1974). Gutman's Slavery and the Numbers Game (1975) and Reckoning with Slavery (David, Gutman, Sutch, Temin, Wright and Stampp, 1976) contested its numbers and its inferences, and the backlash was long. Lawrence Stone, "The Revival of Narrative", Past & Present 85 (1979), framed narrative history's return as a reaction against social-science history. Cameron Blevins, "Digital History's Perpetual Future Tense", Debates in the Digital Humanities 2016: digital history keeps describing what it could do. The question mark is the point of this talk: coding agents remove the skills barrier. Does that change the trajectory?
+:::
+
+## What Historical Methods receives now {#jim-slop .definition label="The journal"}
+
+::: {.define}
+Slop
+
 A fluent, generated paper with no research behind it.
+
+[For example: [TBD: Jim, one anonymised case from the desk, or cut]]{.second}
 :::
 
-::: {.def}
-[Semi-slop]{.def-term}
+::: {.define}
+Semi-slop
+
 A real question or real data, with analysis and prose that nobody has checked.
-:::
-:::
 
-[[TBD: Jim, one concrete, anonymised example, or a count you can share, e.g. submissions per year then and now, or the share desk-rejected.]]{.tbd}
-
-::: {.cards}
-::: {.card .warn}
-[Science met this first]{.kicker}
-
-More than **10,000** retraction notices in 2023, a record; over **8,000** from Hindawi journals, much of it attributed to paper mills.
-
-[Van Noorden, *Nature* 624 (2023): 479–481]{.cite-line}
-:::
+[For example: [TBD: Jim, one anonymised case from the desk, or cut]]{.second}
 :::
 
 ::: notes
-1–2. This is the editor's view, and it is the reason for the title. Give one example from the desk if you can, anonymised. The definitions are draft wording; replace them with your own. The science parallel is for this room: paper mills produced sham papers at scale before LLMs did, and Hindawi's special issues were the weak point. The retraction figures are from Richard Van Noorden, "More than 10,000 research papers were retracted in 2023: a new record", *Nature* 624, 479–481 (2023). [Check the exact Hindawi figure against the article.]
+3–4. I co-edit Historical Methods, a journal for quantitative and digital history. The cost of writing has collapsed, and it shows in what arrives. Two words we use at the desk. Slop has no research in it at all. Semi-slop is harder: the data or the question is real, but nobody checked the analysis or the prose, and it reads just as fluently. [Jim: give one example from the desk, anonymised, or a count you can share, such as submissions per year then and now. If you have none, delete the two "For example" lines.]
 :::
 
-## Writing got cheap; readers did not multiply {#jim-market .motion}
+## Science saw fake papers at scale first {#jim-retractions .big-numbers label="The journal"}
+
+::: {.numbers}
+[10,000+]{.num} [retraction notices in 2023, a record]{.lbl}
+
+[8,000+]{.num} [of them from Hindawi journals, much of it\
+attributed to paper mills]{.lbl}
+:::
+
+[Richard Van Noorden, Nature 624 (2023), 479–481]{.second}
+
+::: notes
+4. This room met the problem before historians did. Paper mills produced sham papers at scale before LLMs did, and Hindawi's special issues were the weak point. Source: Richard Van Noorden, "More than 10,000 research papers were retracted in 2023: a new record", Nature 624, 479–481 (2023). [Check the exact Hindawi figure against the article before Friday.] Question for the room: how does your field check what it publishes, now that writing is nearly free?
+:::
+
+## More history, or better history? {#jim-fork .fork .motion label="The choice"}
 
 ```{=html}
-<div class="market">
-  <div class="mcol">
-    <span class="kicker rise" data-at="300">What it costs to produce</span>
-    <div class="mrow rise" data-at="700"><b>Code</b><span><s data-at="1500" class="strike-on">weeks of broken code</s> an afternoon</span></div>
-    <div class="mrow rise" data-at="1900"><b>Prose</b><span><s data-at="2700" class="strike-on">months of drafting</s> minutes for a fluent draft</span></div>
-    <div class="mfoot fall rise" data-at="3300">↓ collapsed</div>
-  </div>
-  <div class="mcol">
-    <span class="kicker rise" data-at="4000">What it costs to use</span>
-    <div class="mrow rise" data-at="4400"><b>Readers</b><span>the same number, with the same hours</span></div>
-    <div class="mrow rise" data-at="4900"><b>Review</b><span>a referee still reads every page and checks every source</span></div>
-    <div class="mfoot flat rise" data-at="5500">→ unchanged</div>
-  </div>
-</div>
-<p class="motion-caption rise" data-at="6400">There is no market for a ton more written history. The speed is only worth having if it buys better work.</p>
-<p class="mq rise" data-at="7400">What does better look like? Two examples, then the evidence from one large project.</p>
+<svg class="fork-lines" viewBox="0 0 1280 720" overflow="visible" aria-hidden="true">
+  <path class="draw" pathLength="1" data-at="300" d="M-2021 380 H180 C250 380 250 270 320 270 H360"/>
+  <path class="draw" pathLength="1" data-at="300" d="M-2021 380 H180 C250 380 250 490 320 490 H360"/>
+  <circle cx="360" cy="270" r="11" data-at="1500"/><circle cx="360" cy="490" r="11" data-at="1500"/>
+</svg>
 ```
 
-::: notes
-2–4. Animated, about 7 seconds. This is the turn of the talk. Production has collapsed in cost: code (Jessica went from never using a command line to interactive maps in under a month) and prose (a fluent draft takes minutes). Demand has not moved: readers, referees and journal pages are the same as before. More history, at this point, mostly costs other people time. So the question for the rest of the hour is what the speed should be spent on. [Jim: the "weeks" and "months" are illustrative; say them in your own terms.]
+::: {.option .rise data-at="2000" style="top:260px"}
+More
+
+- fluent drafts, maps and datasets in minutes
+- the same readers, with the same hours
 :::
 
-## What's coming {#jim-coming}
+::: {.option .rise data-at="3500" style="top:480px"}
+Better
 
-::: {.cards}
-::: {.card .accent}
-[Jessica Jack]{.kicker}
-
-#### What became possible
-
-From no command line to interactive maps of Saskatchewan's railway towns. The speed spent on asking new questions.
-:::
-
-::: {.card}
-[Jacob Polay]{.kicker}
-
-#### From GraphRAG to agentic search
-
-The speed spent on finding and ranking sources, so that a person reads the right ones.
-:::
-
-::: {.card .accent}
-[Jim Clifford]{.kicker}
-
-#### Better, not more
-
-One large project, and what separates research from slop.
-:::
+- questions we could not ask before
+- evidence checked against the source
 :::
 
 ::: notes
-4–5. Hand over to Jessica. Card wording is taken from their own material (Jessica's working paper title, Jacob's section); check that it still matches their final slides.
+4–5. Animated, about 4 seconds. This is the choice in the title. Producing code and prose now costs almost nothing: Jessica went from never using a command line to public interactive maps in under a month. But readers, referees and journal pages have not multiplied. More history, by itself, mostly costs other people time. The speed is only worth having if it buys better work. As a journal editor I haven't settled what "better" means yet; I'll come back to it at the end. Hand over to Jessica.
 :::

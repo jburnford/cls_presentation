@@ -56,8 +56,8 @@ Jessica Jack
 ::: {.stop}
 Section 3
 
-Knowledge\
-graphs
+Searching\
+big archives
 
 Jacob Polay
 :::
@@ -72,7 +72,7 @@ Jim Clifford
 :::
 
 ::: notes
-0–1. The plan for the next forty minutes. I start with why history has been slow to take up computing, and the choice that coding agents now put in front of us. Jessica shows what one historian with no coding background built in a few months, and how quick iteration changed her method. Jacob goes into the technical detail: knowledge graphs, GraphRAG and agentic search over a two-million-page collection. I come back at the end with one large project and what "better" should mean. [Jacob's subject is a placeholder until his section has its divider title.]
+0–1. The plan for the next forty minutes. I start with why history has been slow to take up computing, and the choice that coding agents now put in front of us. Jessica shows what one historian with no coding background built in a few months, and how quick iteration changed her method. Jacob goes into the technical detail: knowledge graphs, GraphRAG and agentic search over a two-million-page collection. I come back at the end with two projects and what "better" should mean. Before Jessica, one term all three of us use: the knowledge graph. Jacob's divider title is "Searching an archive too big to read".
 :::
 
 ## Computational history {#jim-divider .divider label="Section 1 of 4"}
@@ -91,10 +91,13 @@ The journal
 ::: {.stop}
 The choice
 :::
+::: {.stop}
+Knowledge graphs
+:::
 :::
 
 ::: notes
-1. Three parts: a short history of computing in history; what I see as an editor; and the choice in the title.
+1. Four parts: a short history of computing in history; what I see as an editor; the choice in the title; and one term all three of us rely on, the knowledge graph.
 :::
 
 ## {#jim-physics .statement label="Background"}
@@ -253,5 +256,76 @@ Better
 :::
 
 ::: notes
-5–6. Animated, about 4 seconds. This is the choice in the title. Producing code and prose now costs almost nothing: Jessica went from never using a command line to public interactive maps in under a month. But readers, referees and journal pages have not multiplied. More history, by itself, mostly costs other people time. The speed is only worth having if it buys better work. As a journal editor I haven't settled what "better" means yet; I'll come back to it at the end. Hand over to Jessica.
+5–6. Animated, about 4 seconds. This is the choice in the title. Producing code and prose now costs almost nothing: Jessica went from never using a command line to public interactive maps in under a month. But readers, referees and journal pages have not multiplied. More history, by itself, mostly costs other people time. The speed is only worth having if it buys better work. As a journal editor I haven't settled what "better" means yet; I'll come back to it at the end. One more term before Jessica.
+:::
+
+## How a knowledge graph grows {#jim-kg .visual .motion label="Knowledge graphs"}
+
+```{=html}
+<style>#jim-kg .vis { background: none; overflow: visible; } #jim-kg .side { gap: 48px; width: 210px; } #jim-kg .side > div { display: flex; flex-direction: column; gap: 24px; }</style>
+```
+
+::: {.vis-row}
+::: {.vis}
+```{=html}
+<svg class="kg-grow" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="A knowledge graph growing one source at a time. Ceylon Blue Books: Ceylon exported cinchona bark. UK trade tables: the bark landed in London. The Tropical Agriculturist: London sales sold it to Howards and Sons, a firm, which made quinine. Canadian trade tables: quinine imported into Canada. Ceylon, London and Canada carry Wikidata identifiers Q918153, Q84 and Q16. The path from Ceylon to Canada is then traced, five links across four sources.">
+<path class="draw" pathLength="1" data-at="12600" d="M60 95 L330 95 L640 95 L640 315 L330 315 L60 315" style="fill:none;stroke:var(--hl-main);stroke-width:16;stroke-linecap:round;stroke-linejoin:round"/>
+<g data-at="400"><circle cx="60" cy="95" r="13" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="60" y="60" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--title)">Ceylon</text></g>
+<path class="draw" pathLength="1" data-at="1300" d="M76 95 H314" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
+<g data-at="1600"><text x="195.0" y="81" text-anchor="middle" style="font-size:24px;fill:var(--body)">exported</text><text x="195.0" y="129" text-anchor="middle" style="font-size:22px;fill:var(--second)">Blue Books</text></g>
+<g data-at="2000"><rect x="318" y="83" width="24" height="24" rx="3" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="330" y="60" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--title)">Cinchona bark</text></g>
+<path class="draw" pathLength="1" data-at="2800" d="M346 95 H624" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
+<g data-at="3100"><text x="485.0" y="81" text-anchor="middle" style="font-size:24px;fill:var(--body)">landed in</text><text x="485.0" y="129" text-anchor="middle" style="font-size:22px;fill:var(--second)">UK trade tables</text></g>
+<g data-at="3500"><circle cx="640" cy="95" r="13" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="640" y="60" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--title)">London</text></g>
+<path class="draw" pathLength="1" data-at="4300" d="M640 111 V297" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
+<g data-at="4600"><text x="622" y="199.0" text-anchor="end" style="font-size:24px;fill:var(--body)">sold to</text><text x="622" y="227.0" text-anchor="end" style="font-size:22px;fill:var(--second)">Tropical Agriculturist</text></g>
+<g data-at="5000"><path d="M640 300 L655 315 L640 330 L625 315 Z" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="640" y="359" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--title)">Howards & Sons</text></g>
+<path class="draw" pathLength="1" data-at="5800" d="M624 315 H346" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
+<g data-at="6100"><text x="485.0" y="273" text-anchor="middle" style="font-size:24px;fill:var(--body)">made</text><text x="485.0" y="301" text-anchor="middle" style="font-size:22px;fill:var(--second)">Tropical Agriculturist</text></g>
+<g data-at="6500"><rect x="318" y="303" width="24" height="24" rx="3" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="330" y="359" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--title)">Quinine</text></g>
+<path class="draw" pathLength="1" data-at="7300" d="M314 315 H76" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
+<g data-at="7600"><text x="195.0" y="273" text-anchor="middle" style="font-size:24px;fill:var(--body)">imported into</text><text x="195.0" y="301" text-anchor="middle" style="font-size:22px;fill:var(--second)">Canadian trade tables</text></g>
+<g data-at="8000"><circle cx="60" cy="315" r="13" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="60" y="359" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--title)">Canada</text></g>
+<g data-at="10600">
+<text x="60" y="135" text-anchor="middle" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">Q918153</text>
+<text x="664" y="103" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">Q84</text>
+<text x="60" y="387" text-anchor="middle" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">Q16</text>
+</g>
+</svg>
+```
+:::
+::: {.side}
+::: {.rise data-at="7200"}
+[New kinds]{.head}
+
+added as\
+you read
+:::
+
+::: {.rise data-at="10600"}
+[Shared IDs]{.head}
+
+join four\
+sources
+:::
+
+::: {.rise data-at="12600"}
+[Hop by hop]{.head}
+
+links followed\
+to any depth
+:::
+:::
+:::
+
+::: notes
+6–7. Animated, about 14 seconds. Let it build while you talk. Most of you use relational databases; a knowledge graph stores the same facts as things (nodes) and named links between them. This one is the quinine chain from the end of my talk, built the way we actually built it: one source at a time. The Ceylon Blue Books say Ceylon exported cinchona bark; the UK trade tables say the bark landed in London; The Tropical Agriculturist says Howards & Sons were the principal buyer at the London sales and made quinine; the Canadian trade tables record quinine imported into Canada.
+
+Three things a SQL database makes hard, in the order they appear on the slide. New kinds: Howards & Sons is a firm, a kind of thing the trade tables never had; in a graph you add it as you read, with no tables to redesign. Shared IDs: Ceylon, London and Canada carry Wikidata identifiers (British Ceylon Q918153, London Q84, Canada Q16), so four sources that were never designed to fit together join on them, and London, England (Q84) is never confused with London, Ontario (Q92561), which the Canadian trade tables also name. Hop by hop: the question "where did Canada's quinine come from?" is a path of five links; in a graph you follow it, to any depth, instead of writing five joins in advance.
+
+To be fair to SQL: it can do all of this (foreign keys, recursive queries). The gain is in what is easy to model and to ask, not in what is possible. For this room: your publications already work this way, with DOIs and ORCIDs as shared identifiers.
+
+Then: Jessica built a 406,697-node graph from a spreadsheet she didn't know was a knowledge graph; Jacob built one of 218,000 nodes from two million printed pages, and he will show what a graph adds to AI search (GraphRAG). Hand over to Jessica.
+
+Sources: the quinine chain (SSHA 2026 deck, slides 16–18); Wikidata identifiers as linked in the project data (spark-drive-archive layer2_llm/cust4/cust4_origins.tsv for Ceylon and Canada; ports/port_gazetteer.tsv for London and London, Ontario).
 :::

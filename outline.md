@@ -6,12 +6,12 @@ Thread through the whole talk: **coding agents make computational work cheap and
 
 ---
 
-## 1. Jim: opening (about 6 min, 10 slides)
+## 1. Jim: opening (about 7 min, 11 slides)
 
-Rebuilt in the new look on 8 December 2026. Labels: Background · The journal · The choice.
+Rebuilt in the new look on 8 December 2026. Labels: Background · The journal · The choice · Knowledge graphs.
 
 1. **Title** (opening). Canadian Light Source · 11 December 2026; three names; QR code to jimclifford.ca/cls_presentation (needs GitHub Pages on).
-2. **The talk in four sections** (overview). Computational history · Visualization as method · Knowledge graphs · Better, not more.
+2. **The talk in four sections** (overview). Computational history · Visualization as method · Searching big archives · Better, not more.
 3. **Computational history** (divider, Section 1 of 4).
 4. **Physics made computing part of its method by 1950. History never did.** (statement). Monte Carlo on ENIAC, 1948, in the notes.
 5. **Five moments in computational history** (timeline, Canadian). 1967 Hamilton Project · 1975 The People of Hamilton · 2008 Cunfer, Scaling the Dust Bowl · 2016 Blevins, "perpetual future tense" · 2026 coding agents? (Gagan 1983, Le Roy Ladurie, Time on the Cross and Stone are in the notes.)
@@ -19,7 +19,8 @@ Rebuilt in the new look on 8 December 2026. Labels: Background · The journal ·
 7. **"These predictions failed repeatedly and continue to do so today."** (statement, quotation). Gaffield, Canadian Historical Review 101.4 (2020), p. 561.
 8. **What Historical Methods receives now** (definition). Slop; semi-slop; innovative solutions to longstanding bottlenecks, e.g. Mark Humphries (Historical Methods 58.3, 2025).
 9. **Science saw fake papers at scale first** (big numbers). 10,000+ retractions in 2023; 8,000+ from Hindawi (Van Noorden, Nature 2023). *Check* the Hindawi figure.
-10. **More history, or better history?** (fork, animated). Hands over to Jessica.
+10. **More history, or better history?** (fork, animated).
+11. **How a knowledge graph grows** (visual, animated, about 14 s). The quinine chain built one source at a time: Ceylon exported cinchona bark (Blue Books) → landed in London (UK trade tables) → sold to Howards & Sons, which made quinine (Tropical Agriculturist) → imported into Canada (Canadian trade tables); then Wikidata IDs on the places (Q918153, Q84, Q16) and the five-hop path lights up. Side: new kinds added as you read; shared IDs join four sources; links followed hop by hop. SQL contrast in the notes. Hands over to Jessica.
 
 ## 2. Jessica: visualization as a research method (about 13 min, 15 slides)
 

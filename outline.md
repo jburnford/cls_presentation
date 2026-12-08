@@ -6,7 +6,7 @@ Thread through the whole talk: **coding agents make computational work cheap and
 
 ---
 
-## 1. Jim: opening (5–6 min, 9 slides)
+## 1. Jim: opening (about 6 min, 10 slides)
 
 Rebuilt in the new look on 8 December 2026. Labels: Background · The journal · The choice.
 
@@ -14,11 +14,12 @@ Rebuilt in the new look on 8 December 2026. Labels: Background · The journal ·
 2. **The talk in four sections** (overview). Computational history · Visualization as method · Knowledge graphs · Better, not more.
 3. **Computational history** (divider, Section 1 of 4).
 4. **Physics made computing part of its method by 1950. History never did.** (statement). Monte Carlo on ENIAC, 1948, in the notes.
-5. **Five moments in computational history** (timeline, Canadian). Late 1960s Hamilton Project · 1975 The People of Hamilton · 1983 Gagan's "professional anxiety" · 2008 Cunfer, Scaling the Dust Bowl · 2026 coding agents? (Le Roy Ladurie, Time on the Cross, Stone and Blevins moved to the notes.)
-6. **"…the study of particles rather than people."** (statement, quotation). Critics of the Hamilton Project, as Chad Gaffield recalls them (CHA Bulletin 40.3, 2014).
-7. **What Historical Methods receives now** (definition). Slop; semi-slop; innovative solutions to longstanding bottlenecks, e.g. Mark Humphries (Historical Methods 58.3, 2025).
-8. **Science saw fake papers at scale first** (big numbers). 10,000+ retractions in 2023; 8,000+ from Hindawi (Van Noorden, Nature 2023). *Check* the Hindawi figure.
-9. **More history, or better history?** (fork, animated). Hands over to Jessica.
+5. **Five moments in computational history** (timeline, Canadian). 1967 Hamilton Project · 1983 Gagan's "professional anxiety" · 2008 Cunfer, Scaling the Dust Bowl · 2016 Blevins, "perpetual future tense" · 2026 coding agents? (The People of Hamilton, 1975, Le Roy Ladurie, Time on the Cross and Stone are in the notes.)
+6. **"…the study of particles rather than people."** (statement, quotation). Critics of the Hamilton Project, as Chad Gaffield recalls them (CHA Bulletin 40.3, 2014). Main source for the section: Gaffield, "Clio and Computers in Canada and Beyond", Canadian Historical Review 101.4 (2020).
+7. **"These predictions failed repeatedly and continue to do so today."** (statement, quotation). Gaffield, Canadian Historical Review 101.4 (2020), p. 561.
+8. **What Historical Methods receives now** (definition). Slop; semi-slop; innovative solutions to longstanding bottlenecks, e.g. Mark Humphries (Historical Methods 58.3, 2025).
+9. **Science saw fake papers at scale first** (big numbers). 10,000+ retractions in 2023; 8,000+ from Hindawi (Van Noorden, Nature 2023). *Check* the Hindawi figure.
+10. **More history, or better history?** (fork, animated). Hands over to Jessica.
 
 ## 2. Jessica: visualization as a research method (about 13 min, 15 slides)
 

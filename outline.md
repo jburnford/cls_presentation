@@ -6,7 +6,7 @@ Thread through the whole talk: **coding agents make computational work cheap and
 
 ---
 
-## 1. Jim: opening (5 min, 8 slides)
+## 1. Jim: opening (5–6 min, 9 slides)
 
 Rebuilt in the new look on 8 December 2026. Labels: Background · The journal · The choice.
 
@@ -14,10 +14,11 @@ Rebuilt in the new look on 8 December 2026. Labels: Background · The journal ·
 2. **The talk in four sections** (overview). Computational history · Visualization as method · Knowledge graphs · Better, not more.
 3. **Computational history** (divider, Section 1 of 4).
 4. **Physics made computing part of its method by 1950. History never did.** (statement). Monte Carlo on ENIAC, 1948, in the notes.
-5. **Five moments in computational history** (timeline). 1968 Le Roy Ladurie · 1974 Time on the Cross · 1979 Stone · 2016 Blevins · 2026 coding agents?
-6. **What Historical Methods receives now** (definition). Slop; semi-slop. *Needs:* one anonymised desk example, or cut the two "For example" lines.
-7. **Science saw fake papers at scale first** (big numbers). 10,000+ retractions in 2023; 8,000+ from Hindawi (Van Noorden, Nature 2023). *Check* the Hindawi figure.
-8. **More history, or better history?** (fork, animated). Hands over to Jessica.
+5. **Five moments in computational history** (timeline, Canadian). Late 1960s Hamilton Project · 1975 The People of Hamilton · 1983 Gagan's "professional anxiety" · 2008 Cunfer, Scaling the Dust Bowl · 2026 coding agents? (Le Roy Ladurie, Time on the Cross, Stone and Blevins moved to the notes.)
+6. **"…the study of particles rather than people."** (statement, quotation). Critics of the Hamilton Project, as Chad Gaffield recalls them (CHA Bulletin 40.3, 2014).
+7. **What Historical Methods receives now** (definition). Slop; semi-slop; innovative solutions to longstanding bottlenecks, e.g. Mark Humphries (Historical Methods 58.3, 2025).
+8. **Science saw fake papers at scale first** (big numbers). 10,000+ retractions in 2023; 8,000+ from Hindawi (Van Noorden, Nature 2023). *Check* the Hindawi figure.
+9. **More history, or better history?** (fork, animated). Hands over to Jessica.
 
 ## 2. Jessica: visualization as a research method (about 13 min, 15 slides)
 

@@ -111,32 +111,32 @@ History never did.
 
 ::: {.route .five}
 ::: {.stop}
-1968
+Late 1960s
 
-Le Roy Ladurie:\
-historians must\
-program
+Hamilton Project:\
+census records\
+on a mainframe
 :::
 ::: {.stop}
-1974
+1975
 
-Time on the Cross:\
-slavery data,\
-contested
+Katz, The People\
+of Hamilton,\
+Canada West
 :::
 ::: {.stop}
-1979
+1983
 
-Stone:\
-a "revival\
-of narrative"
+Gagan recalls\
+"professional\
+anxiety"
 :::
 ::: {.stop}
-2016
+2008
 
-Blevins:\
-a "perpetual\
-future tense"
+Cunfer, Scaling\
+the Dust Bowl:\
+county-level GIS
 :::
 ::: {.stop}
 2026
@@ -147,7 +147,26 @@ a turning point?
 :::
 
 ::: notes
-2–3. Emmanuel Le Roy Ladurie, French historian of climate and peasants, wrote "the historian of tomorrow will be a programmer, or he will not exist" in "L'historien et l'ordinateur", Le Nouvel Observateur, 8 May 1968, reprinted in Le territoire de l'historien (1973), pp. 11–14; the English is a translation, and wordings vary. Cliometrics, economic history done with statistics and computers, peaked with Fogel and Engerman's Time on the Cross (1974). Gutman's Slavery and the Numbers Game (1975) and Reckoning with Slavery (David, Gutman, Sutch, Temin, Wright and Stampp, 1976) contested its numbers and its inferences, and the backlash was long. Lawrence Stone, "The Revival of Narrative", Past & Present 85 (1979), framed narrative history's return as a reaction against social-science history. Cameron Blevins, "Digital History's Perpetual Future Tense", Debates in the Digital Humanities 2016: digital history keeps describing what it could do. The question mark is the point of this talk: coding agents remove the skills barrier. Does that change the trajectory?
+2–3. A Canadian story. Michael Katz joined the new Ontario Institute for Studies in Education (OISE) at the University of Toronto, which opened in 1966. The Hamilton Project, housed and mostly paid for by OISE, built computer databases from the manuscript census, property records and school records for Hamilton, Ontario, in the 1850s. It was one of the first "labs" for collective computer-based research in the humanities and social sciences: microfilm readers sat next to mainframe terminal keyboards so the census could be typed straight in. The result was Katz's The People of Hamilton, Canada West: Family and Class in a Mid-Nineteenth-Century City (Harvard University Press, 1975), which won the 1978 Albert B. Corey Prize. Reviewing the sequel in 1983, David Gagan, himself a quantitative historian, recalled "the well-springs of professional anxiety that overflowed at the appearance of high-tech history", and praised the first book for "its daring admixture of hard data and rash speculation". He ended by wishing for evidence that "might have partially muffled the sound of numbers being crunched." Then Geoff Cunfer, "Scaling the Dust Bowl", in Anne Kelly Knowles, ed., Placing History (ESRI Press, 2008), 95–121: a county-by-county GIS across the southern Great Plains that questioned the standard story that ploughing caused the Dust Bowl. Strong work, and still the work of a few specialists: the engagement with computers stayed narrow. [Jim: say it in your own words; Geoff is a colleague here.] The question mark is the point of this talk: coding agents remove the skills barrier. Does that change the trajectory?
+
+Sources: Chad Gaffield, "Michael B. Katz, 1939–2014", Canadian Historical Association Bulletin 40, no. 3 (2014): 34–35. David Gagan, review of Katz, Doucet and Stern, The Social Organization of Early Industrial Capitalism, Urban History Review 12, no. 1 (1983): 93–94, doi:10.7202/1019008ar (quotations on p. 93; "numbers being crunched" on p. 94). The start date of the Hamilton Project is given here only as the late 1960s; I found no source for the exact year. Also available if asked: Le Roy Ladurie's 1968 "the historian of tomorrow will be a programmer, or he will not exist"; the Time on the Cross controversy (1974–76); Stone's "revival of narrative" (1979); Blevins's "perpetual future tense" (2016).
+:::
+
+## {#jim-particles .statement label="Background"}
+
+> "…to conceptualize and measure\
+> change in 'scientific' ways\
+> associated with the study\
+> of particles rather than people."
+>
+> [Chad Gaffield, on critics of the Hamilton Project, 1960s–70s. CHA Bulletin, 2014]{.second}
+
+```{=html}
+<style>.reveal .slides > section#jim-particles.statement > blockquote > p:first-child { font-size: 54px; }</style>
+```
+
+::: notes
+3. This is how some historians disparaged Katz and his students in the late 1960s and early 1970s, as Chad Gaffield recalls it in his obituary of Katz: for "their quantification of History and their efforts to conceptualize and measure change in 'scientific' ways associated with the study of particles rather than people." In this room that should get a laugh. The point: the barrier was not only skills and time. Part of the discipline saw measurement itself as a threat to understanding people. Source: Chad Gaffield, "Michael B. Katz, 1939–2014", Canadian Historical Association Bulletin 40, no. 3 (2014): 35. These are Gaffield's words reporting the critics, not the critics' own.
 :::
 
 ## What Historical Methods receives now {#jim-slop .definition label="The journal"}
@@ -156,20 +175,29 @@ a turning point?
 Slop
 
 A fluent, generated paper with no research behind it.
-
-[For example: [TBD: Jim, one anonymised case from the desk, or cut]]{.second}
 :::
 
 ::: {.define}
 Semi-slop
 
-A real question or real data, with analysis and prose that nobody has checked.
+Real data, with analysis and prose nobody checked.
+:::
 
-[For example: [TBD: Jim, one anonymised case from the desk, or cut]]{.second}
+::: {.define}
+Innovative\
+solutions to\
+longstanding\
+bottlenecks
+
+New tools that remove an old obstacle in research, with evidence that they work.
+
+[For example: Mark Humphries, AI transcription of handwriting]{.second}
 :::
 
 ::: notes
-3–4. I co-edit Historical Methods, a journal for quantitative and digital history. The cost of writing has collapsed, and it shows in what arrives. Two words we use at the desk. Slop has no research in it at all. Semi-slop is harder: the data or the question is real, but nobody checked the analysis or the prose, and it reads just as fluently. [Jim: give one example from the desk, anonymised, or a count you can share, such as submissions per year then and now. If you have none, delete the two "For example" lines.]
+3–4. I co-edit Historical Methods, a journal for quantitative and digital history. The cost of writing has collapsed, and it shows in what arrives. Two words we use at the desk. Slop has no research in it at all. Semi-slop is harder: the data or the question is real, but nobody checked the analysis or the prose, and it reads just as fluently. [Jim: an anonymised example from the desk, said aloud, helps here.]
+
+And the third kind, the one we want: innovative solutions to longstanding bottlenecks. Mark Humphries, at Wilfrid Laurier University, is the key example. Reading handwriting has been one of history's oldest bottlenecks: specialist handwriting-recognition software usually needs a model trained on dozens of perfectly transcribed pages of each hand. Humphries, Lianne Leddy and colleagues built an open-source tool, Transcription Pearl, that sends page images to commercial multimodal models and corrects the output, and tested it on 18th- and 19th-century English manuscripts. In the preprint, the character error rate was 5.7–7% and the word error rate 8.9–15.9%, better than Transkribus on the same corpus. One corpus, one language, so not a general rate; a 2025 benchmark by Crosilla, Klic and Colavizza finds the comparison less clear-cut for older documents. Source: Mark Humphries, Lianne C. Leddy et al., "Unlocking the Archives: Using Large Language Models to Transcribe Handwritten Historical Documents", Historical Methods 58, no. 3 (2025): 175–193; preprint arXiv:2411.03340 (figures from the preprint; check them against the published version).
 :::
 
 ## Science saw fake papers at scale first {#jim-retractions .big-numbers label="The journal"}

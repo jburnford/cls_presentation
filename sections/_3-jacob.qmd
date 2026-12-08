@@ -36,11 +36,17 @@ The image is a printed export table, 1787 to 1803 (thesis chapter 1, Figure 2.3)
 ## {#jacob-question .statement .img-right label="Starting point"}
 
 ```{=html}
-<style>#jacob-question .img-col img { object-position: 64% 50%; }</style>
+<style>
+/* Agreed exception to the 352px image column (Jessica, 8 Dec 2026): the ledger photo is landscape and needs the width. */
+#jacob-question .img-col { width: 490px; }
+#jacob-question .img-col img { object-position: 60% 50%; }
+.reveal .slides > section#jacob-question.statement.img-right > p { right: 538px; }
+</style>
 ```
 
-How was ginger grown\
-on Caribbean plantations?
+How was ginger\
+grown on Caribbean\
+plantations?
 
 ::: {.img-col}
 ![](images/jacob/archive-ledger-2025.jpg){fig-alt="An open eighteenth-century ledger on a foam book support in an archive reading room: signatures on the left page, columns of handwritten accounts on the right"}
@@ -60,7 +66,7 @@ The photo is from that trip. [TBD: Jacob to tell this in his own words, and say 
 #jacob-corpus .img-col { background: none; }
 #jacob-corpus .img-col > p:has(img) { height: auto; }
 #jacob-corpus .img-col img { height: auto; box-sizing: border-box; border: 3px solid var(--line-b); }
-#jacob-corpus .img-cap { bottom: 169px; }
+#jacob-corpus .img-cap { top: 563px; bottom: auto; right: 0; width: 352px; text-align: left; }
 </style>
 ```
 

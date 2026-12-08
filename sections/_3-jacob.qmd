@@ -5,7 +5,7 @@ Jacob Polay, PhD Student
 ```{=html}
 <style>
 #jacob-divider .route { --y: 656px; }
-#jacob-divider .scan { position: absolute; top: 247px; left: 50%; transform: translateX(-50%); height: 316px; width: auto; max-width: none; max-height: none; margin: 0; outline: 1px solid var(--baseline); }
+#jacob-divider .scan { position: absolute; top: 247px; left: 50%; transform: translateX(-50%); height: 316px; width: auto; max-width: none; max-height: none; margin: 0; box-sizing: border-box; border: 3px solid var(--line-b); }
 </style>
 <img class="scan" src="images/jacob/customs-table.jpg" alt="A printed table of British Caribbean exports, 1787 to 1803, with columns for rum in gallons, sugar and coffee in hundredweight, and cotton in pounds">
 ```
@@ -35,20 +35,34 @@ The image is a printed export table, 1787 to 1803 (thesis chapter 1, Figure 2.3)
 
 ## {#jacob-question .statement .img-right label="Starting point"}
 
+```{=html}
+<style>#jacob-question .img-col img { object-position: 64% 50%; }</style>
+```
+
 How was ginger grown\
 on Caribbean plantations?
 
 ::: {.img-col}
-[TBD: photo from the 2025 archive trip]{.second}
+![](images/jacob/archive-ledger-2025.jpg){fig-alt="An open eighteenth-century ledger on a foam book support in an archive reading room: signatures on the left page, columns of handwritten accounts on the right"}
 :::
 
 ::: notes
 1–2. The question that started this. In 2025 I spent the summer in English archives (Bristol, the National Archives, the Wellcome, and others). The customs records show large ginger imports to England, but I could not find plantation-side evidence of how it was grown.
 
-[TBD: Jacob to tell this in his own words, and pick a photo from the Research Pictures folder.]
+The photo is from that trip. [TBD: Jacob to tell this in his own words, and say which archive the ledger is from if asked.]
 :::
 
 ## Too many pages to read {#jacob-corpus .big-numbers .img-right label="Starting point"}
+
+```{=html}
+<style>
+/* Show the scan whole, framed by a line in the rail blue, with no panel colour above or below. */
+#jacob-corpus .img-col { background: none; }
+#jacob-corpus .img-col > p:has(img) { height: auto; }
+#jacob-corpus .img-col img { height: auto; box-sizing: border-box; border: 3px solid var(--line-b); }
+#jacob-corpus .img-cap { bottom: 169px; }
+</style>
+```
 
 ::: {.numbers}
 [20,646]{.num} [printed documents, 1614 to 1810]{.lbl}
@@ -58,7 +72,7 @@ on Caribbean plantations?
 [1.22B]{.num} [words after transcription]{.lbl}
 :::
 
-::: {.img-col .contain}
+::: {.img-col}
 ![](images/jacob/sugar-plums-scan.jpg){fig-alt="A scanned early modern advertisement, Directions for the Sugar Plums, with dense small type, a woodcut and a stamp"}
 :::
 

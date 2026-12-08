@@ -118,11 +118,11 @@ census records\
 on a mainframe
 :::
 ::: {.stop}
-1983
+1975
 
-Gagan recalls\
-"professional\
-anxiety"
+Katz, The People\
+of Hamilton,\
+Canada West
 :::
 ::: {.stop}
 2008
@@ -147,26 +147,27 @@ a turning point?
 :::
 
 ::: notes
-2–3. A Canadian story. In 1967 Michael Katz arrived at the University of Toronto's Department of History and the new Ontario Institute for Studies in Education (OISE), and launched a project to study mid-nineteenth-century Hamilton, Ontario, by building databases from the census (Gaffield 2020, p. 561). The Hamilton Project, housed and mostly paid for by OISE, built computer databases from the manuscript census, property records and school records for Hamilton, Ontario, in the 1850s. It was one of the first "labs" for collective computer-based research in the humanities and social sciences: microfilm readers sat next to mainframe terminal keyboards so the census could be typed straight in. The result was Katz's The People of Hamilton, Canada West: Family and Class in a Mid-Nineteenth-Century City (Harvard University Press, 1975), which won the 1978 Albert B. Corey Prize. It was also derided. Michael Bliss, the University of Toronto historian, remembered in his memoirs that "An enterprising American social historian at the Ontario Institute for Studies in Education, where standards were notoriously suspect, went through more than $100,000 in grant money to show there was a lot of mobility in mid-nineteenth-century Hamilton, Ontario – expensive verification of what many of us thought was obvious" (Writing History: A Professor's Life, 2011, quoted in Gaffield 2020, p. 567). Even a supporter called the project "lavishly funded". Reviewing the sequel in 1983, David Gagan, himself a quantitative historian, recalled "the well-springs of professional anxiety that overflowed at the appearance of high-tech history", and praised the first book for "its daring admixture of hard data and rash speculation". He ended by wishing for evidence that "might have partially muffled the sound of numbers being crunched." Then Geoff Cunfer, founder of the Historical GIS Lab here at the University of Saskatchewan (Gaffield 2020, p. 577), "Scaling the Dust Bowl", in Anne Kelly Knowles, ed., Placing History (ESRI Press, 2008), 95–121: a county-by-county GIS across the southern Great Plains that questioned the standard story that ploughing caused the Dust Bowl. Strong work, and still the work of a few specialists: the engagement with computers stayed narrow. [Jim: say it in your own words; Geoff is a colleague here.] In 2016 Cameron Blevins named the pattern: digital history lives in a "perpetual future tense", always describing what it could do rather than what it has shown ("Digital History's Perpetual Future Tense", Debates in the Digital Humanities 2016). The question mark is the point of this talk: coding agents remove the skills barrier. Does that change the trajectory?
+2–3. A Canadian story. In 1967 Michael Katz arrived at the University of Toronto's Department of History and the new Ontario Institute for Studies in Education (OISE), and launched a project to study mid-nineteenth-century Hamilton, Ontario, by building databases from the census (Gaffield 2020, p. 561). The Hamilton Project, housed and mostly paid for by OISE, built computer databases from the manuscript census, property records and school records for Hamilton, Ontario, in the 1850s. It was one of the first "labs" for collective computer-based research in the humanities and social sciences: microfilm readers sat next to mainframe terminal keyboards so the census could be typed straight in. The result was Katz's The People of Hamilton, Canada West: Family and Class in a Mid-Nineteenth-Century City (Harvard University Press, 1975), which won the 1978 Albert B. Corey Prize. It was also derided: that is the next slide. Even a fellow quantifier remembered the reaction. Reviewing the sequel in 1983, David Gagan, who led the rival Peel County History Project, recalled "the well-springs of professional anxiety that overflowed at the appearance of high-tech history", and praised the first book for "its daring admixture of hard data and rash speculation". He ended by wishing for evidence that "might have partially muffled the sound of numbers being crunched." Then Geoff Cunfer, founder of the Historical GIS Lab here at the University of Saskatchewan (Gaffield 2020, p. 577), "Scaling the Dust Bowl", in Anne Kelly Knowles, ed., Placing History (ESRI Press, 2008), 95–121: a county-by-county GIS across the southern Great Plains that questioned the standard story that ploughing caused the Dust Bowl. Strong work, and still the work of a few specialists: the engagement with computers stayed narrow. [Jim: say it in your own words; Geoff is a colleague here.] In 2016 Cameron Blevins named the pattern: digital history lives in a "perpetual future tense", always describing what it could do rather than what it has shown ("Digital History's Perpetual Future Tense", Debates in the Digital Humanities 2016). The question mark is the point of this talk: coding agents remove the skills barrier. Does that change the trajectory?
 
 Sources: Chad Gaffield, "Clio and Computers in Canada and Beyond: Contested Past, Promising Present, Uncertain Future", Canadian Historical Review 101, no. 4 (2020): 559–584, doi:10.3138/chr-2020-0020 (1967 start, p. 561; Bliss, p. 567; Cunfer and the HGIS Lab, p. 577). Chad Gaffield, "Michael B. Katz, 1939–2014", Canadian Historical Association Bulletin 40, no. 3 (2014): 34–35. David Gagan, review of Katz, Doucet and Stern, The Social Organization of Early Industrial Capitalism, Urban History Review 12, no. 1 (1983): 93–94, doi:10.7202/1019008ar (quotations on p. 93; "numbers being crunched" on p. 94). Also in Gaffield 2020 and good for this room: in 1964 two statisticians, Frederick Mosteller and David Wallace, used computer-assisted text analysis to settle who wrote the disputed Federalist Papers, and historians ignored it (p. 565); and Carl Bridenbaugh's 1962 presidential address to the American Historical Association warned historians never to "worship at the shrine of that Bitch-goddess, QUANTIFICATION" (p. 563). Also available if asked: Le Roy Ladurie's 1968 "the historian of tomorrow will be a programmer, or he will not exist"; the Time on the Cross controversy (1974–76); Stone's "revival of narrative" (1979).
 :::
 
-## {#jim-particles .statement label="Background"}
+## {#jim-bliss .statement label="Background"}
 
-> "…to conceptualize and measure\
-> change in 'scientific' ways\
-> associated with the study\
-> of particles rather than people."
+> "…more than $100,000 in grant money\
+> to show there was a lot of mobility\
+> in mid-nineteenth-century Hamilton,\
+> Ontario – expensive verification\
+> of what many of us thought was obvious."
 >
-> [Chad Gaffield, on critics of the Hamilton Project, 1960s–70s. CHA Bulletin, 2014]{.second}
+> [Michael Bliss, Writing History, 2011]{.second}
 
 ```{=html}
-<style>.reveal .slides > section#jim-particles.statement > blockquote > p:first-child { font-size: 54px; }</style>
+<style>.reveal .slides > section#jim-bliss.statement > blockquote > p:first-child { font-size: 48px; }</style>
 ```
 
 ::: notes
-3. This is how some historians disparaged Katz and his students in the late 1960s and early 1970s, as Chad Gaffield recalls it in his obituary of Katz: for "their quantification of History and their efforts to conceptualize and measure change in 'scientific' ways associated with the study of particles rather than people." In this room that should get a laugh. The point: the barrier was not only skills and time. Part of the discipline saw measurement itself as a threat to understanding people. Source: Chad Gaffield, "Michael B. Katz, 1939–2014", Canadian Historical Association Bulletin 40, no. 3 (2014): 35. These are Gaffield's words reporting the critics, not the critics' own. For a critic in his own words, see the Bliss quotation in the previous slide's notes: "expensive verification of what many of us thought was obvious."
+3. Michael Bliss, the University of Toronto historian, on the Hamilton Project, in his memoirs: "An enterprising American social historian at the Ontario Institute for Studies in Education, where standards were notoriously suspect, went through more than $100,000 in grant money to show there was a lot of mobility in mid-nineteenth-century Hamilton, Ontario – expensive verification of what many of us thought was obvious." He also wrote in his diary of the "probably corrupt, certainly corrupting, public trough" of research grants. In this room, expensive verification of what everyone thought was obvious is called an experiment. The point: the barrier was not only skills and time. Part of the discipline saw measurement, and the grants that paid for it, as a threat to real scholarship. Others put it in terms this room will enjoy: Katz and his students were disparaged for trying to "conceptualize and measure change in 'scientific' ways associated with the study of particles rather than people" (Gaffield's summary of the critics, CHA Bulletin 40, no. 3 (2014): 35). Sources: Michael Bliss, Writing History: A Professor's Life (Toronto: Dundurn, 2011), pp. 173, 190, as quoted in Chad Gaffield, "Clio and Computers in Canada and Beyond", Canadian Historical Review 101, no. 4 (2020): 567. [Check the page for the $100,000 sentence in Bliss if you quote the page.]
 :::
 
 ## {#jim-gaffield .statement label="Background"}

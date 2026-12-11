@@ -6,8 +6,8 @@
 <script src="slides_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="slides_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="slides_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="slides_files/libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.6.42">
+<link href="slides_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <title>Do Better, Not More: Historians Working With LLMs</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,6 +16,9 @@
   <link rel="stylesheet" href="slides_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="slides_files/libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -28,7 +31,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/theme/quarto-ae7979e9f0cc4b687cac08f9c734ac79.css">
+  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/theme/quarto-c1dcaa93a7b0ec17fcc691a1df614c07.css">
   <link href="slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -638,9 +641,8 @@ to any depth</p>
 </div>
 <aside class="notes">
 <ol start="0" type="1">
-<li>Hi everyone, I’m Jessica. I’m a PhD student in History at USask, supervised by Jim.</li>
+<li>Hi everyone. My research asks how Saskatchewan’s network of settlements turned Indigenous land into private property between 1880 and 1930. This section is about how I started this work as a qualitative researcher with no coding experience, and how an LLM helped me learn that making visualizations could be an easily accessible and important tool in my research methods toolbox.</li>
 </ol>
-<p>My research asks how Saskatchewan’s network of settlements turned Indigenous land into private property between 1880 and 1930. This section is about how I started this work as a qualitative researcher with no coding experience, and how an LLM helped me learn that making visualizations could be an easily accessible and important tool in my research methods toolbox.</p>
 <p>I’ll go over my starting point, my methods, my results, and checking my work.</p>
 <p>Structure and wording from my template (<code>Do Better, Not More Template.pptx</code>, slide 2).</p>
 <style type="text/css">
@@ -692,8 +694,8 @@ no coding experience</p>
 </div>
 </div>
 <aside class="notes">
-<p>0–1. Prior to starting this degree, I spent the summer of 2025 in archives and local history collections. I was documenting when and how each of Saskatchewan’s incorporated settlements was established, building a massive spreadsheet documenting their founding dates, their railways, and many of their important institutions. I didn’t realize at the time that the spreadsheet I was building was a knowledge graph. That’s something Jacob will pick up later.</p>
-<p>Then, on the 9th of January of this year, I paid for a ClaudeCode subscription and nervously typed my first prompt: “I have my knowledge graph and the Historical Canadian Railroads GIS data, and I want to understand how they connect. Can you help me see that?” Ten days later, my first interactive maps were published and available to the public.</p>
+<p>0–1. Prior to starting this degree, I spent the summer of 2025 in archives and local history collections. I was documenting when and how each of Saskatchewan’s incorporated settlements was established, building a massive spreadsheet documenting their founding dates, their railways, and many of their important institutions. I didn’t realize at the time that the spreadsheet I was building was a knowledge graph.</p>
+<p>Then, on the 9th of January of this year, I paid for a ClaudeCode subscription and nervously typed my first prompt: “I have my knowledge graph and the Historical Canadian Railroads GIS data, and I want to understand how they connect. Can you help me see that?” Ten days later, my first interactive maps were published. Two months later, I was on my 25th interactive visualization.</p>
 <p>Sources: working paper (Jack 2026, <em>Working Papers in Critical Search</em> 003, doi:10.5281/zenodo.20706174) for the summer and the first prompt. Dates from the git histories: <code>KnowledgeGraph</code> first commit and the <code>ClaudeCode</code> folder, 9 January 2026; <code>Sask_Railway_Visualizations</code> first commit and publication, 19 January 2026; <code>economic_hierarchy.html</code>, the 25th HTML visualization in that repository, 16 March 2026. Stations are evenly spaced; they don’t imply a time scale.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1068,7 +1070,7 @@ had non-farming jobs:</p>
 </div>
 <aside class="notes">
 <p>9–10. These numbers may not seem that large in the grand scheme of things. For people working with a synchrotron, a few hundred thousand photons is barely a blink, though the data they represent could still be important. But for some historians, these numbers could represent a career-spanning amount of data. And it is an enormous scale for grad students.</p>
-<p>For students, smaller-scale case studies are the norm. Bigger pictures like the ones I’ve described are often out of reach due to issues of capacity. Now one person like me can hold half of the province in view and find patterns that only appear at that scale.</p>
+<p>For us, smaller-scale case studies are the norm. Bigger pictures like the ones I’ve described are often out of reach due to issues of capacity. Now one person like me can hold half of the province in view and find patterns that only appear at that scale.</p>
 <p>Sources: 429 settlements and 128 reserves are nodes in the knowledge graph. 933 settlement nodes, including 435 grain hamlets below the census (SSHRC proposal; <code>Elevator_Analysis</code>). 760,234 rows in <code>Census_Data/1921_Saskatchewan_Subset_no_names.csv</code>: all of Saskatchewan in 1921; 220,260 of them lived in the 429 settlements. Rough notes: “a scale accessible even to grad students.”</p>
 <p>Image: my settlement network map (<code>Elevator_Analysis/map_combined_settlement_rail.py</code>), re-drawn for this slide without its legend and cropped to the area between North Battleford, Prince Albert and Weyburn. Red: cities; orange: regional hubs; yellow: service towns; green: farm villages; purple: grain hamlets; blue: elevator sidings.</p>
 <style type="text/css">
@@ -1156,7 +1158,7 @@ were surrendered.</span></p>
 </div>
 <aside class="notes">
 <ol start="11" type="1">
-<li>Some of the most important conclusions I’ve come to in this research are about the First Nations reserve system in Saskatchewan, called Indian reserves by the government. They centered around reserve surrenders. Broadly speaking, a reserve surrender is a First Nation giving up part of its reserve land to the Crown, the federal government, under the Indian Act. This was usually done so the Crown could sell that land to settlers, and it was often undertaken by First Nations due to heavy pressures from a number of forces.</li>
+<li>Some of the most important conclusions I’ve come to in this research are about the First Nations reserve system in Saskatchewan. They centered around reserve surrenders. Broadly speaking, a reserve surrender is a First Nation giving up part of its reserve land to the Crown, the federal government, under the Indian Act. This was usually done so the Crown could sell that land to settlers, and it was often undertaken by First Nations due to heavy pressures from a number of forces.</li>
 </ol>
 <p>My research looked at how 42 First Nations reserves surrendered 54 parcels of land between 1877 and 1933.</p>
 <p>Definition wording drafted for this audience, not quoted from my work; checked by Jessica, 2 December 2026.</p>
@@ -1270,7 +1272,9 @@ They are the method.</p>
 </div>
 </div>
 <aside class="notes">
-<p>0–1. Introduce yourself in a sentence: historian of the early modern Atlantic, PhD student with Jim. Read the four stops out loud; the same labels sit above every slide in this section.</p>
+<ol start="0" type="1">
+<li>Introduce yourself in a sentence: historian of the early modern Atlantic, PhD student with Jim. Read the four stops out loud; the same labels sit above every slide in this section.</li>
+</ol>
 <p>The image is a printed export table, 1787 to 1803 (thesis chapter 1, Figure 2.3): the kind of page the whole pipeline has to read.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1299,7 +1303,7 @@ plantations?</p>
 <p><img data-src="images/jacob/archive-ledger-2025.jpg" alt="An open eighteenth-century ledger on a foam book support in an archive reading room: signatures on the left page, columns of handwritten accounts on the right"></p>
 </div>
 <aside class="notes">
-<p>1–2. The question that started this. In 2025 I spent the summer in English archives (Bristol, the National Archives, the Wellcome, and others). The customs records show large ginger imports to England, but I could not find plantation-side evidence of how it was grown.</p>
+<p>0–1. The question that started this. In 2025 I spent the summer in English archives (Bristol, the National Archives, the Wellcome, and others). The customs records show large ginger imports to England, but I could not find plantation-side evidence of how it was grown.</p>
 <p>The photo is from that trip. [TBD: Jacob to tell this in his own words, and say which archive the ledger is from if asked.]</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1334,7 +1338,7 @@ plantations?</p>
 <p>Directions for the Sugar Plums</p>
 </div>
 <aside class="notes">
-<p>2–3. The evidence exists, but it is spread across more pages than one person can read. Figures from thesis chapter 3 (corpus after deduplication; word count from the OCR output).</p>
+<p>1–2. The evidence exists, but it is spread across more pages than one person can read. Figures from thesis chapter 3 (corpus after deduplication; word count from the OCR output).</p>
 <p>The scan is from thesis chapter 1: a typical page, with a woodcut, a stamp, small type and bleed-through. Old OCR tools fail on pages like this; Tesseract got only 30% of the words right on one such page.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1369,8 +1373,8 @@ plantations?</p>
 </div>
 </div>
 <aside class="notes">
-<p>3–4. I had very little coding experience. Everything on the right I built by describing what I needed to Claude and checking what came back. Jessica showed what that looks like for visualization; this section is what it looks like for search.</p>
-<p>Keep this short: the point comes back at the end (slide 13), aimed at this room.</p>
+<p>2–3. I had very little coding experience. Everything on the right I built by describing what I needed to Claude and checking what came back. Jessica showed what that looks like for visualization; this section is what it looks like for search.</p>
+<p>Keep this short: the point comes back near the end, aimed at this room.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1412,7 +1416,7 @@ tested</p>
 </div>
 </div>
 <aside class="notes">
-<p>4–5. The pipeline, one stage at a time. Sources:</p>
+<p>3–4. The pipeline, one stage at a time. Sources:</p>
 <ul>
 <li>Transcription: olmOCR-2, mean word error rate 0.075 on the hand-transcribed test pages (thesis chapter 1). Ran on one NVIDIA 5070 Ti at about 24 seconds a page, or 50,000 documents in under 48 hours on the Alliance’s Nibi cluster.</li>
 <li>Tagging: EarlyModernNER, 451,404 entity mentions across the corpus (chapter 3).</li>
@@ -1432,25 +1436,26 @@ tested</p>
       }</style></aside>
 </section>
 <section id="jacob-ner" class="slide level2 chart" data-label="Method">
-<h2>Off-the-shelf taggers fell short</h2>
+<h2>Off-the-shelf NER fell short</h2>
 <div class="vis-row">
 <div class="bars">
-<p><span class="name key">EarlyModernNER</span> <span class="bar key" style="--v:1">0.775</span></p>
-<p><span class="name">Gemini 3 Pro</span> <span class="bar" style="--v:.858">0.665</span></p>
-<p><span class="name">Qwen3-4B, untrained</span> <span class="bar" style="--v:.632">0.490</span></p>
-<p><span class="name">GLiNER</span> <span class="bar" style="--v:.523">0.405</span></p>
-<p><span class="name">spaCy</span> <span class="bar" style="--v:.255">0.198</span></p>
-<p><span class="name">hmBERT</span> <span class="bar" style="--v:.201">0.156</span></p>
+<p><span class="name key">EarlyModernNER</span> <span class="bar key" style="--v:1">0.823</span></p>
+<p><span class="name">Gemini 3 Pro</span> <span class="bar" style="--v:.857">0.705</span></p>
+<p><span class="name">gemma2-9B</span> <span class="bar" style="--v:.769">0.633</span></p>
+<p><span class="name">MacBERTh</span> <span class="bar" style="--v:.729">0.600</span></p>
+<p><span class="name">Qwen3-4B, untrained</span> <span class="bar" style="--v:.655">0.539</span></p>
 </div>
 <div class="side">
-<p><span class="num">0.775</span></p>
-<p>strict F1 for the tagger I trained, best of 15 models tested</p>
+<p><span class="num">0.823</span></p>
+<p>partial F1 for EarlyModernNER, the name tagger (NER) I trained</p>
 </div>
 </div>
 <aside class="notes">
-<p>5–6. Source: thesis chapter 2. Strict F1 on a hand-annotated gold standard of 100 pages of olmOCR-2 output, four entity types (place, person, commodity, organisation). Strict means a boundary error counts as a miss. Six of the 15 models shown.</p>
-<p>EarlyModernNER is Qwen3-4B fine-tuned with LoRA: one specialist per entity type, about 27,000 hand-reviewed training entities. It runs on 6.5 GB of GPU memory, faster than Gemini (26.7 vs 34.4 seconds a document) and with no API fee.</p>
-<p>I tuned for precision over recall: a false name creates a false pattern; a missed one only loses data. Honest limit: its recall is still below Gemini’s.</p>
+<p>4–5. NER is named entity recognition: tagging the names of people, places, goods and organisations. Source: thesis chapter 2. I tested 15 existing models against a hand-annotated gold standard of 100 pages of olmOCR-2 output.</p>
+<p>Partial F1 uses the same formula as F1 but forgives boundary errors: if the gold standard tags “Mr.&nbsp;John Smith” and the model tags “John Smith”, it counts as a match. Strict F1, which counts that as a miss, is lower for every model: EarlyModernNER 0.775, Gemini 0.665.</p>
+<p>The chart shows the five models whose partial F1 the thesis states exactly. Gemini 3 Pro was the best existing model but cost $8.88 per 100 documents; gemma2-9B was the best free one but too large for most computers; MacBERTh is the only one trained on documents from the period. The standard tool, spaCy, scored 0.198 strict F1.</p>
+<p>EarlyModernNER is Qwen3-4B, the bottom bar, fine-tuned with LoRA: one specialist per entity type, about 27,000 hand-reviewed training entities. It runs on 6.5 GB of GPU memory, faster than Gemini (26.7 vs 34.4 seconds a document), with no API fee.</p>
+<p>I tuned for precision over recall (partial precision 0.885): a false name creates a false pattern, while a missed one only loses data. Honest limit: its recall is still below Gemini’s (partial recall 0.767 vs 0.816).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1463,22 +1468,105 @@ tested</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="jacob-terms" class="slide level2 definition" data-label="Method">
-<h2>Graphs and GraphRAG</h2>
-<div class="define">
-<p>Knowledge graph</p>
-<p>People, places and goods stored as points, linked by their relationships.</p>
-<p><span class="second">For example: Barbadoes, Barbedos and Barbadoss merged into one point, Barbados.</span></p>
+<section id="jacob-schema" class="slide level2 visual" data-label="Method">
+<h2>How I modelled the graph</h2>
+<style>
+#jacob-schema .vis { background: none; }
+#jacob-schema .side > p:nth-child(3) { margin-top: 48px; }
+#jacob-schema svg { width: 800px; height: 450px; overflow: visible; }
+#jacob-schema .ln { fill: none; stroke: var(--line-b); stroke-width: 3; }
+#jacob-schema .bx { fill: var(--bg); stroke: var(--line-b); stroke-width: 3; }
+#jacob-schema .st { font: 700 30px "Atkinson Hyperlegible Next", sans-serif; fill: var(--emphasis); }
+#jacob-schema .ed { font: 400 24px "Atkinson Hyperlegible Next", sans-serif; fill: var(--second); }
+#jacob-schema .mono { font: 400 22px "Atkinson Hyperlegible Mono", monospace; fill: var(--body); }
+</style>
+<div class="vis-row">
+<div class="vis">
+<svg class="jacob-schema" viewbox="0 0 800 450" role="img" aria-label="Tree diagram of the graph's data model. A document contains a section. The section branches into three chunks, each linked to the next by a FOLLOWED_BY edge. The middle chunk has a MENTIONS edge down to a name it mentions, muscovado, which is linked by an IS_VARIANT_OF edge to sugar.">
+  <defs><marker id="jacob-arr" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="9" markerheight="9" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--line-b)" stroke-width="1.6"></path></marker></defs>
+  <path class="ln" d="M375 56 V100 M375 152 V190 M75 190 H675 M75 190 V226 M375 190 V226 M675 190 V226"></path>
+  <path class="ln" d="M135 252 H313" marker-end="url(#jacob-arr)"></path><path class="ln" d="M435 252 H613" marker-end="url(#jacob-arr)"></path>
+  <path class="ln" d="M375 278 V366" marker-end="url(#jacob-arr)"></path>
+  <path class="ln" d="M470 394 H678" marker-end="url(#jacob-arr)"></path>
+  <rect class="bx" x="275" y="4" width="200" height="52" rx="6"></rect><text class="st" x="375" y="41" text-anchor="middle">Document</text>
+  <rect class="bx" x="275" y="100" width="200" height="52" rx="6"></rect><text class="st" x="375" y="137" text-anchor="middle">Section</text>
+  <rect class="bx" x="15" y="226" width="120" height="52" rx="6"></rect><text class="st" x="75" y="263" text-anchor="middle">Chunk</text>
+  <rect class="bx" x="315" y="226" width="120" height="52" rx="6"></rect><text class="st" x="375" y="263" text-anchor="middle">Chunk</text>
+  <rect class="bx" x="615" y="226" width="120" height="52" rx="6"></rect><text class="st" x="675" y="263" text-anchor="middle">Chunk</text>
+  <rect class="bx" x="280" y="368" width="190" height="52" rx="6"></rect><text class="st" x="375" y="405" text-anchor="middle">muscovado</text>
+  <rect class="bx" x="680" y="368" width="110" height="52" rx="6"></rect><text class="st" x="735" y="405" text-anchor="middle">sugar</text>
+  <text x="387" y="86" class="ed">contains</text><text x="387" y="180" class="ed">contains</text>
+  <text x="224" y="240" class="mono" text-anchor="middle">FOLLOWED_BY</text><text x="524" y="240" class="mono" text-anchor="middle">FOLLOWED_BY</text>
+  <text x="387" y="330" class="mono">MENTIONS</text>
+  <text x="574" y="378" class="mono" text-anchor="middle">IS_VARIANT_OF</text>
+</svg>
 </div>
-<div class="define">
-<p>GraphRAG</p>
-<p>Search where the graph first picks which documents to read.</p>
-<p><span class="second">For example: only documents linked to Jamaica, Barbados and sugar.</span></p>
+<div class="side">
+<p><span class="num">1.74M</span></p>
+<p>chunks, linked in reading order</p>
+<p><span class="num">521,000</span></p>
+<p>sections in 20,646 documents</p>
+</div>
 </div>
 <aside class="notes">
-<p>6–7. Two terms. Scientists know databases and vector search; these are the parts that may be new.</p>
-<p>Spelling variants: thesis chapter 3. The GraphRAG example is the one the thesis uses: plain search compares the question to all 20,000 documents, GraphRAG first narrows to documents that link to Jamaica, Barbados and sugar.</p>
-<p>If someone asks what the graph looks like: thesis chapter 3 has a diagram of one book, Richard Ligon’s True and Exact History of Barbadoes (1657), as the graph stores it (images/jacob/chunk-graph.png).</p>
+<p>5–6. Jim introduced knowledge graphs in his opening, so this slide is about how I designed mine. Source: thesis chapter 3, “The Corpus and the Task” and the rebuild before the Scratchpad.</p>
+<ul>
+<li>The data model is a tree that mirrors the books themselves: a document contains sections, each section contains its chunks, and FOLLOWED_BY edges keep the chunks in reading order. That is what lets the search “turn the page”.</li>
+<li>Names (places, people, goods, organisations) come from EarlyModernNER, merged by Qwen3.5-35B-A3B so that Barbadoes, Barbedos and Barbadoss become one Barbados.</li>
+<li>MENTIONS edges link each name to the exact chunk that mentions it. In my first build they pointed at whole documents, so the graph knew which book mentioned sugar but not where; that was one reason the first GraphRAG systems stalled.</li>
+<li>Commodity hierarchies use IS_VARIANT_OF and DERIVED_FROM: brown sugar, muscovado and molasses all connect to sugar.</li>
+<li>The 43,000 rows of customs records (imports, 1696 to 1755) are loaded into the same Neo4j graph, so numbers can be queried directly.</li>
+</ul>
+<p>The muscovado-to-sugar link is the real hierarchy; the chunk shown mentioning muscovado is an illustration of the pattern.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="jacob-traversal" class="slide level2 process" data-label="Method">
+<h2>How GraphRAG uses the graph</h2>
+<div class="route five">
+<div class="stop">
+<p>Seed</p>
+<p>names in the question:<br>
+Jamaica, sugar</p>
+</div>
+<div class="stop">
+<p>Follow</p>
+<p>MENTIONS edges<br>
+to every document</p>
+</div>
+<div class="stop">
+<p>Narrow</p>
+<p>two most similar<br>
+passages per document</p>
+</div>
+<div class="stop">
+<p>Rank</p>
+<p>keep the top<br>
+20 passages</p>
+</div>
+<div class="stop">
+<p>Answer</p>
+<p>the model reads<br>
+only those 20</p>
+</div>
+</div>
+<aside class="notes">
+<p>6–7. GraphRAG means using the knowledge graph to decide which documents to search, then searching within them. Plain RAG compares the question with all 20,000 documents; GraphRAG first narrows to documents that link to Jamaica, Barbados and sugar. Source: thesis chapter 3, “True GraphRAG”.</p>
+<ul>
+<li>Seed: the question is matched against 250,000 short entity-relationship snippets (embedded with Qwen3-Embedding-8B); the entities that come up most often become the seeds.</li>
+<li>Follow: the system traverses MENTIONS edges from the seeds to every document that names them.</li>
+<li>Narrow and rank: a vector search inside each document keeps its two most similar chunks; the top 20 go to the model.</li>
+</ul>
+<p>The weakness is visible on the slide: the model never reads a whole document or the text around a passage. The next slide shows what that cost.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1563,7 +1651,7 @@ with no note</p>
 <aside class="notes">
 <p>8–9. The Improved Scratchpad, designed around how a historian reads: take notes on each source separately, compare them, look for disagreements, then write. Source: thesis chapter 3.</p>
 <ul>
-<li>Gather: 35 passages chosen to be different from each other, each expanded to the passages around it (“turn the page”). When a question needs numbers, the agent writes its own query to the graph.</li>
+<li>Gather: 35 passages chosen to be different from each other, each expanded to the passages around it by following FOLLOWED_BY edges in the rebuilt graph (“turn the page”). When a question needs numbers, the agent writes its own query to the graph.</li>
 <li>Results: 63 of 70 head-to-head wins; about 10 unique documents per question against 4.2 for the other systems.</li>
 <li>Cost: 593 seconds and 22.9 model calls per question, about seven times slower. For a research tool, ten minutes for ten sources is still faster than reading one.</li>
 </ul>
@@ -1594,7 +1682,7 @@ with no note</p>
 </div>
 </div>
 <aside class="notes">
-<p>9–11. The demo. Read the question, then let the highlights play: two sources agree, a third disagrees, and the system says so instead of blending them into one confident answer. Source: thesis chapter 3, case study, question 3 (local Qwen model).</p>
+<p>9–10. The demo. Read the question, then let the highlights play: two sources agree, a third disagrees, and the system says so instead of blending them into one confident answer. Source: thesis chapter 3, case study, question 3 (local Qwen model).</p>
 <p>What it retrieved: Bryan Edwards’ History, civil and commercial; Edward Long’s History of Jamaica (1807); and Hints for a general view of the agricultural state of the Parish of Saint James. Edwards and Long say white ginger is sun-cured and black ginger boiled; Hints says both are boiled, with white also scraped.</p>
 <p>The model then guessed that Hints was the error. That is only a suggestion: deciding which source is right is the historian’s job.</p>
 <p>It also surfaced things I had suspected but could not source: ginger was an intercrop on sugar and cocoa estates, which is why it is high-volume in customs records but nearly invisible in plantation accounts.</p>
@@ -1612,6 +1700,10 @@ with no note</p>
 </section>
 <section id="jacob-models" class="slide level2 error-fix motion" data-label="Results">
 <h2>A bigger model, a worse answer</h2>
+<div class="raw">
+<p>How much ginger did the British Caribbean colonies export between 1696 and 1755, and how did volumes change over time?</p>
+<p><span class="second">Ginger question 1 of 5</span></p>
+</div>
 <div class="steps">
 <div class="before rise" data-at="500">
 <p><span class="icon-x"></span>Before</p>
@@ -1632,9 +1724,45 @@ with no note</p>
 </div>
 </div>
 <aside class="notes">
-<p>11–12. Ginger question 1: how much ginger did the British Caribbean export, 1696 to 1755, and how did volumes change? Same pipeline, only the language model swapped. Source: thesis chapter 3, end of the case study.</p>
+<p>10–11. Read the question on the slide. Same pipeline, only the language model swapped. Source: thesis chapter 3, end of the case study.</p>
 <p>Opus wrote a more restrictive filter in its graph query, got back only 1697 to 1714, and reported that the record stops there. The smaller local model (Qwen3.6-35B-A3B) got the full record: a peak of 1,639 tons in 1735, then a fall of over 90% to 79.9 tons in 1744.</p>
 <p>Two points for this room. A bigger model is not automatically a better answer. And because retrieval and writing are separate steps, we could see exactly which step went wrong. Even the best system’s answer is a lead to check, not a finding.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="jacob-next" class="slide level2 comparison" data-label="Big ideas">
+<h2>What I would test next</h2>
+<div class="lists">
+<div>
+<p>GraphRAG, the 2025 approach:</p>
+<ul>
+<li>The graph narrows the documents</li>
+<li>Vector similarity picks the passages</li>
+<li>In my tests, similarity was the weak link</li>
+</ul>
+</div>
+<div>
+<p>Keyword search on the graph:</p>
+<ul>
+<li>An agent searches names and text directly, like grep</li>
+<li>No embeddings to build or tune</li>
+<li>Not yet tested: a hypothesis</li>
+</ul>
+</div>
+</div>
+<aside class="notes">
+<p>11–12. GraphRAG was the approach everyone reached for in 2024 and 2025 (Microsoft Research published its version in 2024). In my thesis, vector similarity was where things went wrong: plain RAG could not find the customs records, adding graph facts to it made answers worse, and the graph-directed systems stalled near 15.7 out of 25. Historians working with these tools, including us, keep finding the same thing.</p>
+<p>What I would try next: drop the vectors and let an agent search the graph and the text by exact names and words, the way grep searches files, and follow the edges itself. The Claude Code team has said publicly that early versions used a vector database and that this kind of agentic text search worked better and was simpler.</p>
+<p>Say clearly that I have not tested this. It is a hypothesis, and this room is well placed to test it.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1669,7 +1797,7 @@ with no note</p>
 </div>
 <aside class="notes">
 <p>12–13. The first big idea. For thousands of documents (a facility’s manuals and logbooks, say), current agents searching plain, consistently organised text are often enough. At millions, an agent cannot read everything for every question, so you need an index it can call: a knowledge graph or a search index. At the scale of the published literature, don’t build anything: connect to open databases such as OpenAlex (about 315 million works; CLS has 3,169 of them).</p>
-<p>The fourth box is the second big idea, coming next.</p>
+<p>The fourth box leads into the last two slides.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2684,7 +2812,7 @@ when the writing is free?</p>
         margin: 0,
 
         math: {
-          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
           config: 'TeX-AMS_HTML-full',
           tex2jax: {
             inlineMath: [['\\(','\\)']],
@@ -2760,195 +2888,178 @@ when the writing is free?</p>
     })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
-    window.document.addEventListener("DOMContentLoaded", function (event) {
-      const toggleBodyColorMode = (bsSheetEl) => {
-        const mode = bsSheetEl.getAttribute("data-mode");
-        const bodyEl = window.document.querySelector("body");
-        if (mode === "dark") {
-          bodyEl.classList.add("quarto-dark");
-          bodyEl.classList.remove("quarto-light");
-        } else {
-          bodyEl.classList.add("quarto-light");
-          bodyEl.classList.remove("quarto-dark");
-        }
-      }
-      const toggleBodyColorPrimary = () => {
-        const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-        if (bsSheetEl) {
-          toggleBodyColorMode(bsSheetEl);
-        }
-      }
-      toggleBodyColorPrimary();  
-      const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
-      tabsets.forEach(function(tabset) {
-        const tabby = new Tabby('#' + tabset.id);
-      });
-      const isCodeAnnotation = (el) => {
-        for (const clz of el.classList) {
-          if (clz.startsWith('code-annotation-')) {                     
-            return true;
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
           }
+          return false;
         }
-        return false;
-      }
-      const onCopySuccess = function(e) {
-        // button target
-        const button = e.trigger;
-        // don't keep focus
-        button.blur();
-        // flash "checked"
-        button.classList.add('code-copy-button-checked');
-        var currentTitle = button.getAttribute("title");
-        button.setAttribute("title", "Copied!");
-        let tooltip;
-        if (window.bootstrap) {
-          button.setAttribute("data-bs-toggle", "tooltip");
-          button.setAttribute("data-bs-placement", "left");
-          button.setAttribute("data-bs-title", "Copied!");
-          tooltip = new bootstrap.Tooltip(button, 
-            { trigger: "manual", 
-              customClass: "code-copy-button-tooltip",
-              offset: [0, -8]});
-          tooltip.show();    
-        }
-        setTimeout(function() {
-          if (tooltip) {
-            tooltip.hide();
-            button.removeAttribute("data-bs-title");
-            button.removeAttribute("data-bs-toggle");
-            button.removeAttribute("data-bs-placement");
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
           }
-          button.setAttribute("title", currentTitle);
-          button.classList.remove('code-copy-button-checked');
-        }, 1000);
-        // clear code selection
-        e.clearSelection();
-      }
-      const getTextToCopy = function(trigger) {
-          const codeEl = trigger.previousElementSibling.cloneNode(true);
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
           for (const childEl of codeEl.children) {
             if (isCodeAnnotation(childEl)) {
               childEl.remove();
             }
           }
           return codeEl.innerText;
-      }
-      const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-        text: getTextToCopy
-      });
-      clipboard.on('success', onCopySuccess);
-      if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-        const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-          text: getTextToCopy,
-          container: window.document.getElementById('quarto-embedded-source-code-modal')
-        });
-        clipboardModal.on('success', onCopySuccess);
-      }
-        var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-        var mailtoRegex = new RegExp(/^mailto:/);
-          var filterRegex = new RegExp('/' + window.location.host + '/');
-        var isInternal = (href) => {
-            return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
         }
-        // Inspect non-navigation links and adorn them if external
-     	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-        for (var i=0; i<links.length; i++) {
-          const link = links[i];
-          if (!isInternal(link.href)) {
-            // undo the damage that might have been done by quarto-nav.js in the case of
-            // links that we want to consider external
-            if (link.dataset.originalHref !== undefined) {
-              link.href = link.dataset.originalHref;
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+                // target, if specified
+                link.setAttribute("target", "_blank");
+                if (link.getAttribute("rel") === null) {
+                  link.setAttribute("rel", "noopener");
+                }
             }
-              // target, if specified
-              link.setAttribute("target", "_blank");
-              if (link.getAttribute("rel") === null) {
-                link.setAttribute("rel", "noopener");
-              }
           }
-        }
-      function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-        const config = {
-          allowHTML: true,
-          maxWidth: 500,
-          delay: 100,
-          arrow: false,
-          appendTo: function(el) {
-              return el.closest('section.slide') || el.parentElement;
-          },
-          interactive: true,
-          interactiveBorder: 10,
-          theme: 'light-border',
-          placement: 'bottom-start',
-        };
-        if (contentFn) {
-          config.content = contentFn;
-        }
-        if (onTriggerFn) {
-          config.onTrigger = onTriggerFn;
-        }
-        if (onUntriggerFn) {
-          config.onUntrigger = onUntriggerFn;
-        }
-          config['offset'] = [0,0];
-          config['maxWidth'] = 700;
-        window.tippy(el, config); 
-      }
-      const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-      for (var i=0; i<noterefs.length; i++) {
-        const ref = noterefs[i];
-        tippyHover(ref, function() {
-          // use id or data attribute instead here
-          let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-          try { href = new URL(href).hash; } catch {}
-          const id = href.replace(/^#\/?/, "");
-          const note = window.document.getElementById(id);
-          if (note) {
-            return note.innerHTML;
-          } else {
-            return "";
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
           }
-        });
-      }
-      const findCites = (el) => {
-        const parentEl = el.parentElement;
-        if (parentEl) {
-          const cites = parentEl.dataset.cites;
-          if (cites) {
-            return {
-              el,
-              cites: cites.split(' ')
-            };
-          } else {
-            return findCites(el.parentElement)
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
           }
-        } else {
-          return undefined;
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
         }
-      };
-      var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-      for (var i=0; i<bibliorefs.length; i++) {
-        const ref = bibliorefs[i];
-        const citeInfo = findCites(ref);
-        if (citeInfo) {
-          tippyHover(citeInfo.el, function() {
-            var popup = window.document.createElement('div');
-            citeInfo.cites.forEach(function(cite) {
-              var citeDiv = window.document.createElement('div');
-              citeDiv.classList.add('hanging-indent');
-              citeDiv.classList.add('csl-entry');
-              var biblioDiv = window.document.getElementById('ref-' + cite);
-              if (biblioDiv) {
-                citeDiv.innerHTML = biblioDiv.innerHTML;
-              }
-              popup.appendChild(citeDiv);
-            });
-            return popup.innerHTML;
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
           });
         }
-      }
-    });
-    </script>
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
     
 
 </body></html>

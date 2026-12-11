@@ -28,7 +28,7 @@ Big ideas
 :::
 
 ::: notes
-0–1. Introduce yourself in a sentence: historian of the early modern Atlantic, PhD student with Jim. Read the four stops out loud; the same labels sit above every slide in this section.
+0. Introduce yourself in a sentence: historian of the early modern Atlantic, PhD student with Jim. Read the four stops out loud; the same labels sit above every slide in this section.
 
 The image is a printed export table, 1787 to 1803 (thesis chapter 1, Figure 2.3): the kind of page the whole pipeline has to read.
 :::
@@ -53,7 +53,7 @@ plantations?
 :::
 
 ::: notes
-1–2. The question that started this. In 2025 I spent the summer in English archives (Bristol, the National Archives, the Wellcome, and others). The customs records show large ginger imports to England, but I could not find plantation-side evidence of how it was grown.
+0–1. The question that started this. In 2025 I spent the summer in English archives (Bristol, the National Archives, the Wellcome, and others). The customs records show large ginger imports to England, but I could not find plantation-side evidence of how it was grown.
 
 The photo is from that trip. [TBD: Jacob to tell this in his own words, and say which archive the ledger is from if asked.]
 :::
@@ -87,7 +87,7 @@ Directions for the Sugar Plums
 :::
 
 ::: notes
-2–3. The evidence exists, but it is spread across more pages than one person can read. Figures from thesis chapter 3 (corpus after deduplication; word count from the OCR output).
+1–2. The evidence exists, but it is spread across more pages than one person can read. Figures from thesis chapter 3 (corpus after deduplication; word count from the OCR output).
 
 The scan is from thesis chapter 1: a typical page, with a woodcut, a stamp, small type and bleed-through. Old OCR tools fail on pages like this; Tesseract got only 30% of the words right on one such page.
 :::
@@ -112,9 +112,9 @@ With Claude, I built:
 :::
 
 ::: notes
-3–4. I had very little coding experience. Everything on the right I built by describing what I needed to Claude and checking what came back. Jessica showed what that looks like for visualization; this section is what it looks like for search.
+2–3. I had very little coding experience. Everything on the right I built by describing what I needed to Claude and checking what came back. Jessica showed what that looks like for visualization; this section is what it looks like for search.
 
-Keep this short: the point comes back at the end (slide 13), aimed at this room.
+Keep this short: the point comes back near the end, aimed at this room.
 :::
 
 ## Reading pages by machine {#jacob-pipeline .process label="Method"}
@@ -152,7 +152,7 @@ tested
 :::
 
 ::: notes
-4–5. The pipeline, one stage at a time. Sources:
+3–4. The pipeline, one stage at a time. Sources:
 
 - Transcription: olmOCR-2, mean word error rate 0.075 on the hand-transcribed test pages (thesis chapter 1). Ran on one NVIDIA 5070 Ti at about 24 seconds a page, or 50,000 documents in under 48 hours on the Alliance's Nibi cluster.
 - Tagging: EarlyModernNER, 451,404 entity mentions across the corpus (chapter 3).
@@ -161,61 +161,143 @@ tested
 Everything runs on open models.
 :::
 
-## Off-the-shelf taggers fell short {#jacob-ner .chart label="Method"}
+## Off-the-shelf NER fell short {#jacob-ner .chart label="Method"}
 
 ::: {.vis-row}
 ::: {.bars}
-[EarlyModernNER]{.name .key} [0.775]{.bar .key style="--v:1"}
+[EarlyModernNER]{.name .key} [0.823]{.bar .key style="--v:1"}
 
-[Gemini 3 Pro]{.name} [0.665]{.bar style="--v:.858"}
+[Gemini 3 Pro]{.name} [0.705]{.bar style="--v:.857"}
 
-[Qwen3-4B, untrained]{.name} [0.490]{.bar style="--v:.632"}
+[gemma2-9B]{.name} [0.633]{.bar style="--v:.769"}
 
-[GLiNER]{.name} [0.405]{.bar style="--v:.523"}
+[MacBERTh]{.name} [0.600]{.bar style="--v:.729"}
 
-[spaCy]{.name} [0.198]{.bar style="--v:.255"}
-
-[hmBERT]{.name} [0.156]{.bar style="--v:.201"}
+[Qwen3-4B, untrained]{.name} [0.539]{.bar style="--v:.655"}
 :::
 ::: {.side}
-[0.775]{.num}
+[0.823]{.num}
 
-strict F1 for the tagger I trained, best of 15 models tested
+partial F1 for EarlyModernNER, the name tagger (NER) I trained
 :::
 :::
 
 ::: notes
-5–6. Source: thesis chapter 2. Strict F1 on a hand-annotated gold standard of 100 pages of olmOCR-2 output, four entity types (place, person, commodity, organisation). Strict means a boundary error counts as a miss. Six of the 15 models shown.
+4–5. NER is named entity recognition: tagging the names of people, places, goods and organisations. Source: thesis chapter 2. I tested 15 existing models against a hand-annotated gold standard of 100 pages of olmOCR-2 output.
 
-EarlyModernNER is Qwen3-4B fine-tuned with LoRA: one specialist per entity type, about 27,000 hand-reviewed training entities. It runs on 6.5 GB of GPU memory, faster than Gemini (26.7 vs 34.4 seconds a document) and with no API fee.
+Partial F1 uses the same formula as F1 but forgives boundary errors: if the gold standard tags "Mr. John Smith" and the model tags "John Smith", it counts as a match. Strict F1, which counts that as a miss, is lower for every model: EarlyModernNER 0.775, Gemini 0.665.
 
-I tuned for precision over recall: a false name creates a false pattern; a missed one only loses data. Honest limit: its recall is still below Gemini's.
+The chart shows the five models whose partial F1 the thesis states exactly. Gemini 3 Pro was the best existing model but cost $8.88 per 100 documents; gemma2-9B was the best free one but too large for most computers; MacBERTh is the only one trained on documents from the period. The standard tool, spaCy, scored 0.198 strict F1.
+
+EarlyModernNER is Qwen3-4B, the bottom bar, fine-tuned with LoRA: one specialist per entity type, about 27,000 hand-reviewed training entities. It runs on 6.5 GB of GPU memory, faster than Gemini (26.7 vs 34.4 seconds a document), with no API fee.
+
+I tuned for precision over recall (partial precision 0.885): a false name creates a false pattern, while a missed one only loses data. Honest limit: its recall is still below Gemini's (partial recall 0.767 vs 0.816).
 :::
 
-## Graphs and GraphRAG {#jacob-terms .definition label="Method"}
+## How I modelled the graph {#jacob-schema .visual label="Method"}
 
-::: {.define}
-Knowledge graph
+```{=html}
+<style>
+#jacob-schema .vis { background: none; }
+#jacob-schema .side > p:nth-child(3) { margin-top: 48px; }
+#jacob-schema svg { width: 800px; height: 450px; overflow: visible; }
+#jacob-schema .ln { fill: none; stroke: var(--line-b); stroke-width: 3; }
+#jacob-schema .bx { fill: var(--bg); stroke: var(--line-b); stroke-width: 3; }
+#jacob-schema .st { font: 700 30px "Atkinson Hyperlegible Next", sans-serif; fill: var(--emphasis); }
+#jacob-schema .ed { font: 400 24px "Atkinson Hyperlegible Next", sans-serif; fill: var(--second); }
+#jacob-schema .mono { font: 400 22px "Atkinson Hyperlegible Mono", monospace; fill: var(--body); }
+</style>
+```
 
-People, places and goods stored as points, linked by their relationships.
-
-[For example: Barbadoes, Barbedos and Barbadoss merged into one point, Barbados.]{.second}
+::: {.vis-row}
+::: {.vis}
+```{=html}
+<svg class="jacob-schema" viewBox="0 0 800 450" role="img" aria-label="Tree diagram of the graph's data model. A document contains a section. The section branches into three chunks, each linked to the next by a FOLLOWED_BY edge. The middle chunk has a MENTIONS edge down to a name it mentions, muscovado, which is linked by an IS_VARIANT_OF edge to sugar.">
+  <defs><marker id="jacob-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--line-b)" stroke-width="1.6"/></marker></defs>
+  <path class="ln" d="M375 56 V100 M375 152 V190 M75 190 H675 M75 190 V226 M375 190 V226 M675 190 V226"/>
+  <path class="ln" d="M135 252 H313" marker-end="url(#jacob-arr)"/><path class="ln" d="M435 252 H613" marker-end="url(#jacob-arr)"/>
+  <path class="ln" d="M375 278 V366" marker-end="url(#jacob-arr)"/>
+  <path class="ln" d="M470 394 H678" marker-end="url(#jacob-arr)"/>
+  <rect class="bx" x="275" y="4" width="200" height="52" rx="6"/><text class="st" x="375" y="41" text-anchor="middle">Document</text>
+  <rect class="bx" x="275" y="100" width="200" height="52" rx="6"/><text class="st" x="375" y="137" text-anchor="middle">Section</text>
+  <rect class="bx" x="15" y="226" width="120" height="52" rx="6"/><text class="st" x="75" y="263" text-anchor="middle">Chunk</text>
+  <rect class="bx" x="315" y="226" width="120" height="52" rx="6"/><text class="st" x="375" y="263" text-anchor="middle">Chunk</text>
+  <rect class="bx" x="615" y="226" width="120" height="52" rx="6"/><text class="st" x="675" y="263" text-anchor="middle">Chunk</text>
+  <rect class="bx" x="280" y="368" width="190" height="52" rx="6"/><text class="st" x="375" y="405" text-anchor="middle">muscovado</text>
+  <rect class="bx" x="680" y="368" width="110" height="52" rx="6"/><text class="st" x="735" y="405" text-anchor="middle">sugar</text>
+  <text x="387" y="86" class="ed">contains</text><text x="387" y="180" class="ed">contains</text>
+  <text x="224" y="240" class="mono" text-anchor="middle">FOLLOWED_BY</text><text x="524" y="240" class="mono" text-anchor="middle">FOLLOWED_BY</text>
+  <text x="387" y="330" class="mono">MENTIONS</text>
+  <text x="574" y="378" class="mono" text-anchor="middle">IS_VARIANT_OF</text>
+</svg>
+```
 :::
+::: {.side}
+[1.74M]{.num}
 
-::: {.define}
-GraphRAG
+chunks, linked in reading order
 
-Search where the graph first picks which documents to read.
+[521,000]{.num}
 
-[For example: only documents linked to Jamaica, Barbados and sugar.]{.second}
+sections in 20,646 documents
+:::
 :::
 
 ::: notes
-6–7. Two terms. Scientists know databases and vector search; these are the parts that may be new.
+5–6. Jim introduced knowledge graphs in his opening, so this slide is about how I designed mine. Source: thesis chapter 3, "The Corpus and the Task" and the rebuild before the Scratchpad.
 
-Spelling variants: thesis chapter 3. The GraphRAG example is the one the thesis uses: plain search compares the question to all 20,000 documents, GraphRAG first narrows to documents that link to Jamaica, Barbados and sugar.
+- The data model is a tree that mirrors the books themselves: a document contains sections, each section contains its chunks, and FOLLOWED_BY edges keep the chunks in reading order. That is what lets the search "turn the page".
+- Names (places, people, goods, organisations) come from EarlyModernNER, merged by Qwen3.5-35B-A3B so that Barbadoes, Barbedos and Barbadoss become one Barbados.
+- MENTIONS edges link each name to the exact chunk that mentions it. In my first build they pointed at whole documents, so the graph knew which book mentioned sugar but not where; that was one reason the first GraphRAG systems stalled.
+- Commodity hierarchies use IS_VARIANT_OF and DERIVED_FROM: brown sugar, muscovado and molasses all connect to sugar.
+- The 43,000 rows of customs records (imports, 1696 to 1755) are loaded into the same Neo4j graph, so numbers can be queried directly.
 
-If someone asks what the graph looks like: thesis chapter 3 has a diagram of one book, Richard Ligon's True and Exact History of Barbadoes (1657), as the graph stores it (images/jacob/chunk-graph.png).
+The muscovado-to-sugar link is the real hierarchy; the chunk shown mentioning muscovado is an illustration of the pattern.
+:::
+
+## How GraphRAG uses the graph {#jacob-traversal .process label="Method"}
+
+::: {.route .five}
+::: {.stop}
+Seed
+
+names in the question:\
+Jamaica, sugar
+:::
+::: {.stop}
+Follow
+
+MENTIONS edges\
+to every document
+:::
+::: {.stop}
+Narrow
+
+two most similar\
+passages per document
+:::
+::: {.stop}
+Rank
+
+keep the top\
+20 passages
+:::
+::: {.stop}
+Answer
+
+the model reads\
+only those 20
+:::
+:::
+
+::: notes
+6–7. GraphRAG means using the knowledge graph to decide which documents to search, then searching within them. Plain RAG compares the question with all 20,000 documents; GraphRAG first narrows to documents that link to Jamaica, Barbados and sugar. Source: thesis chapter 3, "True GraphRAG".
+
+- Seed: the question is matched against 250,000 short entity-relationship snippets (embedded with Qwen3-Embedding-8B); the entities that come up most often become the seeds.
+- Follow: the system traverses MENTIONS edges from the seeds to every document that names them.
+- Narrow and rank: a vector search inside each document keeps its two most similar chunks; the top 20 go to the model.
+
+The weakness is visible on the slide: the model never reads a whole document or the text around a passage. The next slide shows what that cost.
 :::
 
 ## Eight ways to search {#jacob-systems .chart label="Results"}
@@ -297,7 +379,7 @@ with no note
 ::: notes
 8–9. The Improved Scratchpad, designed around how a historian reads: take notes on each source separately, compare them, look for disagreements, then write. Source: thesis chapter 3.
 
-- Gather: 35 passages chosen to be different from each other, each expanded to the passages around it ("turn the page"). When a question needs numbers, the agent writes its own query to the graph.
+- Gather: 35 passages chosen to be different from each other, each expanded to the passages around it by following FOLLOWED_BY edges in the rebuilt graph ("turn the page"). When a question needs numbers, the agent writes its own query to the graph.
 - Results: 63 of 70 head-to-head wins; about 10 unique documents per question against 4.2 for the other systems.
 - Cost: 593 seconds and 22.9 model calls per question, about seven times slower. For a research tool, ten minutes for ten sources is still faster than reading one.
 :::
@@ -323,7 +405,7 @@ Conversely, Hints for a general view … [presents the opposite view]{.mk .diff 
 :::
 
 ::: notes
-9–11. The demo. Read the question, then let the highlights play: two sources agree, a third disagrees, and the system says so instead of blending them into one confident answer. Source: thesis chapter 3, case study, question 3 (local Qwen model).
+9–10. The demo. Read the question, then let the highlights play: two sources agree, a third disagrees, and the system says so instead of blending them into one confident answer. Source: thesis chapter 3, case study, question 3 (local Qwen model).
 
 What it retrieved: Bryan Edwards' History, civil and commercial; Edward Long's History of Jamaica (1807); and Hints for a general view of the agricultural state of the Parish of Saint James. Edwards and Long say white ginger is sun-cured and black ginger boiled; Hints says both are boiled, with white also scraped.
 
@@ -333,6 +415,12 @@ It also surfaced things I had suspected but could not source: ginger was an inte
 :::
 
 ## A bigger model, a worse answer {#jacob-models .error-fix .motion label="Results"}
+
+::: {.raw}
+How much ginger did the British Caribbean colonies export between 1696 and 1755, and how did volumes change over time?
+
+[Ginger question 1 of 5]{.second}
+:::
 
 ::: {.steps}
 ::: {.before .rise data-at="500"}
@@ -365,11 +453,38 @@ A local Qwen model, same pipeline
 :::
 
 ::: notes
-11–12. Ginger question 1: how much ginger did the British Caribbean export, 1696 to 1755, and how did volumes change? Same pipeline, only the language model swapped. Source: thesis chapter 3, end of the case study.
+10–11. Read the question on the slide. Same pipeline, only the language model swapped. Source: thesis chapter 3, end of the case study.
 
 Opus wrote a more restrictive filter in its graph query, got back only 1697 to 1714, and reported that the record stops there. The smaller local model (Qwen3.6-35B-A3B) got the full record: a peak of 1,639 tons in 1735, then a fall of over 90% to 79.9 tons in 1744.
 
 Two points for this room. A bigger model is not automatically a better answer. And because retrieval and writing are separate steps, we could see exactly which step went wrong. Even the best system's answer is a lead to check, not a finding.
+:::
+
+## What I would test next {#jacob-next .comparison label="Big ideas"}
+
+::: {.lists}
+::: {}
+GraphRAG, the 2025 approach:
+
+- The graph narrows the documents
+- Vector similarity picks the passages
+- In my tests, similarity was the weak link
+:::
+::: {}
+Keyword search on the graph:
+
+- An agent searches names and text directly, like grep
+- No embeddings to build or tune
+- Not yet tested: a hypothesis
+:::
+:::
+
+::: notes
+11–12. GraphRAG was the approach everyone reached for in 2024 and 2025 (Microsoft Research published its version in 2024). In my thesis, vector similarity was where things went wrong: plain RAG could not find the customs records, adding graph facts to it made answers worse, and the graph-directed systems stalled near 15.7 out of 25. Historians working with these tools, including us, keep finding the same thing.
+
+What I would try next: drop the vectors and let an agent search the graph and the text by exact names and words, the way grep searches files, and follow the edges itself. The Claude Code team has said publicly that early versions used a vector database and that this kind of agentic text search worked better and was simpler.
+
+Say clearly that I have not tested this. It is a hypothesis, and this room is well placed to test it.
 :::
 
 ## Different tools for different scales {#jacob-scales .comparison label="Big ideas"}
@@ -400,7 +515,7 @@ A person reads the sources
 ::: notes
 12–13. The first big idea. For thousands of documents (a facility's manuals and logbooks, say), current agents searching plain, consistently organised text are often enough. At millions, an agent cannot read everything for every question, so you need an index it can call: a knowledge graph or a search index. At the scale of the published literature, don't build anything: connect to open databases such as OpenAlex (about 315 million works; CLS has 3,169 of them).
 
-The fourth box is the second big idea, coming next.
+The fourth box leads into the last two slides.
 :::
 
 ## {#jacob-invitation .statement label="Big ideas"}

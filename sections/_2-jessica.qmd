@@ -28,9 +28,7 @@ Checking
 :::
 
 ::: notes
-0. Hi everyone, I’m Jessica. I'm a PhD student in History at USask, supervised by Jim.
-
-My research asks how Saskatchewan's network of settlements turned Indigenous land into private property between 1880 and 1930. This section is about how I started this work as a qualitative researcher with no coding experience, and how an LLM helped me learn that making visualizations could be an easily accessible and important tool in my research methods toolbox.
+0. Hi everyone. My research asks how Saskatchewan's network of settlements turned Indigenous land into private property between 1880 and 1930. This section is about how I started this work as a qualitative researcher with no coding experience, and how an LLM helped me learn that making visualizations could be an easily accessible and important tool in my research methods toolbox.
 
 I’ll go over my starting point, my methods, my results, and checking my work.
 
@@ -82,9 +80,9 @@ First interactive map public on GitHub
 :::
 
 ::: notes
-0–1. Prior to starting this degree, I spent the summer of 2025 in archives and local history collections. I was documenting when and how each of Saskatchewan’s incorporated settlements was established, building a massive spreadsheet documenting their founding dates, their railways, and many of their important institutions. I didn't realize at the time that the spreadsheet I was building was a knowledge graph. That’s something Jacob will pick up later.
+0–1. Prior to starting this degree, I spent the summer of 2025 in archives and local history collections. I was documenting when and how each of Saskatchewan’s incorporated settlements was established, building a massive spreadsheet documenting their founding dates, their railways, and many of their important institutions. I didn't realize at the time that the spreadsheet I was building was a knowledge graph.
 
-Then, on the 9th of January of this year, I paid for a ClaudeCode subscription and nervously typed my first prompt: "I have my knowledge graph and the Historical Canadian Railroads GIS data, and I want to understand how they connect. Can you help me see that?" Ten days later, my first interactive maps were published and available to the public.
+Then, on the 9th of January of this year, I paid for a ClaudeCode subscription and nervously typed my first prompt: "I have my knowledge graph and the Historical Canadian Railroads GIS data, and I want to understand how they connect. Can you help me see that?" Ten days later, my first interactive maps were published. Two months later, I was on my 25th interactive visualization.
 
 Sources: working paper (Jack 2026, *Working Papers in Critical Search* 003, doi:10.5281/zenodo.20706174) for the summer and the first prompt. Dates from the git histories: `KnowledgeGraph` first commit and the `ClaudeCode` folder, 9 January 2026; `Sask_Railway_Visualizations` first commit and publication, 19 January 2026; `economic_hierarchy.html`, the 25th HTML visualization in that repository, 16 March 2026. Stations are evenly spaced; they don't imply a time scale.
 :::
@@ -458,7 +456,7 @@ Wording follows my template, slide 4.
 ::: notes
 9–10. These numbers may not seem that large in the grand scheme of things. For people working with a synchrotron, a few hundred thousand photons is barely a blink, though the data they represent could still be important. But for some historians, these numbers could represent a career-spanning amount of data. And it is an enormous scale for grad students.
 
-For students, smaller-scale case studies are the norm. Bigger pictures like the ones I’ve described are often out of reach due to issues of capacity. Now one person like me can hold half of the province in view and find patterns that only appear at that scale.
+For us, smaller-scale case studies are the norm. Bigger pictures like the ones I’ve described are often out of reach due to issues of capacity. Now one person like me can hold half of the province in view and find patterns that only appear at that scale.
 
 Sources: 429 settlements and 128 reserves are nodes in the knowledge graph. 933 settlement nodes, including 435 grain hamlets below the census (SSHRC proposal; `Elevator_Analysis`). 760,234 rows in `Census_Data/1921_Saskatchewan_Subset_no_names.csv`: all of Saskatchewan in 1921; 220,260 of them lived in the 429 settlements. Rough notes: "a scale accessible even to grad students."
 
@@ -549,7 +547,7 @@ Camp at Carlyle. Western Development Museum
 :::
 
 ::: notes
-11. Some of the most important conclusions I’ve come to in this research are about the First Nations reserve system in Saskatchewan, called Indian reserves by the government. They centered around reserve surrenders. Broadly speaking, a reserve surrender is a First Nation giving up part of its reserve land to the Crown, the federal government, under the Indian Act. This was usually done so the Crown could sell that land to settlers, and it was often undertaken by First Nations due to heavy pressures from a number of forces.
+11. Some of the most important conclusions I’ve come to in this research are about the First Nations reserve system in Saskatchewan. They centered around reserve surrenders. Broadly speaking, a reserve surrender is a First Nation giving up part of its reserve land to the Crown, the federal government, under the Indian Act. This was usually done so the Crown could sell that land to settlers, and it was often undertaken by First Nations due to heavy pressures from a number of forces.
 
 My research looked at how 42 First Nations reserves surrendered 54 parcels of land between 1877 and 1933.
 

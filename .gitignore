@@ -15,3 +15,5 @@ docs/archive/
 
 # slide exports (large; regenerate with scripts/export_slides.py)
 /exports/
+
+**/*.quarto_ipynb

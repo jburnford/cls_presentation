@@ -212,17 +212,25 @@ I tuned for precision over recall (partial precision 0.885): a false name create
 ::: {.vis-row}
 ::: {.vis}
 ```{=html}
-<svg class="jacob-schema" viewBox="0 0 800 450" role="img" aria-label="Diagram of the graph's data model. Along the top: a document contains sections, a section contains chunks, and each chunk is linked to the next by a FOLLOWED_BY edge. Below: a MENTIONS edge runs from a chunk down to a name it mentions, for example muscovado, which is linked by an IS_VARIANT_OF edge to sugar.">
-  <path d="M0 120 H800" class="ln"/>
-  <path d="M440 120 V320 H800" class="ln"/>
-  <circle cx="40" cy="120" r="11"/><circle cx="240" cy="120" r="11"/><circle cx="440" cy="120" r="11"/><circle cx="640" cy="120" r="11"/>
-  <circle cx="440" cy="320" r="11"/><circle cx="640" cy="320" r="11"/>
-  <text x="29" y="88" class="st">Document</text><text x="229" y="88" class="st">Section</text><text x="429" y="88" class="st">Chunk</text><text x="629" y="88" class="st">Next chunk</text>
-  <text x="140" y="164" class="ed" text-anchor="middle">contains</text><text x="340" y="164" class="ed" text-anchor="middle">contains</text><text x="540" y="164" class="mono" text-anchor="middle">FOLLOWED_BY</text>
-  <text x="458" y="228" class="mono">MENTIONS</text>
-  <text x="540" y="300" class="mono" text-anchor="middle">IS_VARIANT_OF</text>
-  <text x="429" y="372" class="st">muscovado</text><text x="629" y="372" class="st">sugar</text>
-  <text x="429" y="410" class="ed">a name the chunk mentions</text>
+<svg class="jacob-schema" viewBox="0 0 800 450" role="img" aria-label="Tree diagram of the graph's data model. A document contains a section. The section branches into three chunks, each linked to the next by a FOLLOWED_BY edge. The middle chunk has a MENTIONS edge down to a name it mentions, muscovado, which is linked by an IS_VARIANT_OF edge to sugar.">
+  <defs><marker id="jacob-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--line-b)" stroke-width="1.6"/></marker></defs>
+  <path class="ln" d="M300 20 V100 M300 100 V150 M100 150 H500 M100 150 V205 M300 150 V205 M500 150 V205"/>
+  <path class="ln" d="M108 214 Q200 268 290 216" marker-end="url(#jacob-arr)"/>
+  <path class="ln" d="M310 216 Q400 268 492 214" marker-end="url(#jacob-arr)"/>
+  <path class="ln" d="M300 217 V336" marker-end="url(#jacob-arr)"/>
+  <path class="ln" d="M300 362 V420 H546" marker-end="url(#jacob-arr)"/>
+  <circle cx="300" cy="20" r="11"/><circle cx="300" cy="100" r="11"/>
+  <circle cx="100" cy="205" r="11"/><circle cx="300" cy="205" r="11"/><circle cx="500" cy="205" r="11"/>
+  <circle cx="300" cy="350" r="11"/><circle cx="560" cy="420" r="11"/>
+  <text x="320" y="30" class="st">Document</text>
+  <text x="320" y="110" class="st">Section</text>
+  <text x="120" y="215" class="st">Chunk</text><text x="320" y="215" class="st">Chunk</text><text x="520" y="215" class="st">Chunk</text>
+  <text x="314" y="68" class="ed">contains</text><text x="286" y="140" class="ed" text-anchor="end">contains</text>
+  <text x="200" y="272" class="mono" text-anchor="middle">FOLLOWED_BY</text><text x="400" y="272" class="mono" text-anchor="middle">FOLLOWED_BY</text>
+  <text x="314" y="318" class="mono">MENTIONS</text>
+  <text x="320" y="360" class="st">muscovado</text>
+  <text x="430" y="408" class="mono" text-anchor="middle">IS_VARIANT_OF</text>
+  <text x="580" y="430" class="st">sugar</text>
 </svg>
 ```
 :::
@@ -240,7 +248,7 @@ sections in 20,646 documents
 ::: notes
 5–6. Jim introduced knowledge graphs in his opening, so this slide is about how I designed mine. Source: thesis chapter 3, "The Corpus and the Task" and the rebuild before the Scratchpad.
 
-- The data model mirrors the books themselves: document, section, chunk, with FOLLOWED_BY edges keeping the chunks in reading order. That is what lets the search "turn the page".
+- The data model is a tree that mirrors the books themselves: a document contains sections, each section contains its chunks, and FOLLOWED_BY edges keep the chunks in reading order. That is what lets the search "turn the page".
 - Names (places, people, goods, organisations) come from EarlyModernNER, merged by Qwen3.5-35B-A3B so that Barbadoes, Barbedos and Barbadoss become one Barbados.
 - MENTIONS edges link each name to the exact chunk that mentions it. In my first build they pointed at whole documents, so the graph knew which book mentioned sugar but not where; that was one reason the first GraphRAG systems stalled.
 - Commodity hierarchies use IS_VARIANT_OF and DERIVED_FROM: brown sugar, muscovado and molasses all connect to sugar.

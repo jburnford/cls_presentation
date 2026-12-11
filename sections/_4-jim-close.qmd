@@ -581,12 +581,13 @@ Better
 
 ## {#jim-question .statement label="Standards"}
 
-How should a journal\
-reward the checking,\
-when the writing is free?
+If Claude can find the source,\
+what is the historian for?\
+Are all fields under the same\
+existential threat as math?
 
 ::: notes
-15–16. The question I haven't settled as an editor, and I'd like to hear how your fields handle it. Referees still read every page and check every source, and that time has not got cheaper. Then go to questions.
+15–16. Two questions to open the floor, in my own words. The first follows from the INWOOD slides: Claude found the source and changed the question in eight minutes. What stays ours is choosing a question worth asking, judging what comes back, and making the argument; I'm not sure that is a complete answer. The second is for this room: mathematicians are already arguing about what it means when a model does research-level work [Jim: name the example you have in mind]. Does your field feel the same pressure, or does work tied to instruments and experiments protect it? Then go to questions.
 :::
 
 ## {#jim-closing .closing}

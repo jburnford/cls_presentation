@@ -85,7 +85,7 @@ Rebuilt in the new look on 8 December 2026, drawing on the SSHA 2026 deck (jimcl
 17. **Where it grew: the period texts** (visual, animated map). Minneapolis flour, Argentine wheat, US lard, Trinidad cocoa, Danish butter, German beet sugar; a line from São Tomé to Lisbon. "35% of the raw cocoa was entered from countries that grow none."
 18. **Portuguese cocoa grew on São Tomé** (source beside its record). The ledger line beside Nevinson (1906), with a chain strip: Ledger: Portugal → Urquhart: no cocoa port → van Hall: São Tomé → Nevinson: the owners.
 19. **More history, or better history?** (fork returned).
-20. **How should a journal reward the checking, when the writing is free?** (statement).
+20. **If Claude can find the source, what is the historian for? Are all fields under the same existential threat as math?** (statement, Jim's words, 11 December 2026).
 21. **Questions** (closing). Jacob's link: AI and Collaboration (activehistory.ca/blog/series/ai-and-collaboration).
 
 ## Open questions

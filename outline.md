@@ -62,7 +62,7 @@ Rebuilt 7 December 2026 in Jessica's style, from a plan Jacob agreed. Story: a r
 13. **Statement:** People who already code could build these systems far better than I did.
 14. **Statement:** Faster search gives us more time for what we do with the results. Hand to Jim.
 
-## 4. Jim: closing (about 15 min, 17 slides)
+## 4. Jim: closing (about 16 min, 18 slides)
 
 Rebuilt in the new look on 8 December 2026, drawing on the SSHA 2026 deck (jimclifford.ca/ssha-2026). Restructured 11 December 2026: the divider now carries Jessica's "migrated" quotation; the identifier test (recall, Thoth) and the three quinine slides were cut (the quinine chain now lives in section 1's SQL and knowledge-graph slides); the Colonial Office List page follows the counts; a Ceylon project introduction was added. Later the same day the wheat map and "Machine and hand reading compared" were replaced by three slides from the "One biscuit, six continents" demo (Peek Frean's Chocolate Table, 1899). Labels: Judgement · Projects · Checking · Standards. Cut candidates if short of time: 9, 12.
 
@@ -75,14 +75,15 @@ Rebuilt in the new look on 8 December 2026, drawing on the SSHA 2026 deck (jimcl
 7. **Ceylon's trade, 1913–1928** (full-screen A video, 49 s). images/jim/ceylon-trade.mp4 (SSHA slide 19).
 8. **Two botanists in The Tropical Agriculturist** (full-screen A video, 24 s). images/jim/ta-two-botanists.mp4 and .webm (SSHA slide 22).
 9. **Two days of text mining, drawn as a graph** (full-screen A image). Ceylon institutions by place (SSHA slide 25).
-10. **The same methods, for world trade** (big numbers). 2,599 commodity concepts; 286,634 CUST 4 ledger lines; 3,682 ports; about 430,000 Lloyd's Register ship entries.
-11. **A century of customs ledgers** (visual, animated). By hand 43 years; by machine 30 complete years; the other 60 dashed as planned by the end of December; linked to ports: 1899.
-12. **One biscuit's ingredients in 1899** (visual, animated map). Peek Frean's Chocolate Table: the 1899 CUST 4 ledger's wheat, butter, sugar, lard, condensed milk and cocoa drawn into London by value, one ingredient at a time; largest supplier of each beneath (United States 62%, Denmark 44%, Germany 55%, United States 95%, France 44%, British West Indies 34%). About £74 million of imports.
-13. **Portuguese cocoa grew on São Tomé** (source beside its record). The ledger line (Portugal, 8,675,881 lb, £256,145) beside Nevinson, A Modern Slavery (1906); van Hall (1914) and Cadbury (1910) in the notes.
-14. **Checking one ledger line** (error and fix, label Checking). Belgian raw cocoa read as £10,432 → the ledger's own total and the printed Annual Statement → £13,432. Ten of twelve headings match to the pound; the 4,104-figure CUST 4 comparison is in the notes.
-15. **More history, or better history?** (fork returned).
-16. **How should a journal reward the checking, when the writing is free?** (statement).
-17. **Questions** (closing). *Needs:* Jacob's link.
+10. **Finding the source for a new paper** (process). Question: lowland forest into coconut? · Search: Blue Books, trade tables and Gazettes · Source: Waste Lands notices in the Gazette · Reframe: rubber and coconut, the Crown's claim · Judgement: framing, claims and wording, mine. The INWOOD abstract of 30 November 2026 (ceylon/inwood_2027/abstract.md).
+11. **The same methods, for world trade** (big numbers). 2,599 commodity concepts; 286,634 CUST 4 ledger lines; 3,682 ports; about 430,000 Lloyd's Register ship entries.
+12. **A century of customs ledgers** (visual, animated). By hand 43 years; by machine 30 complete years; the other 60 dashed as planned by the end of December; linked to ports: 1899.
+13. **One biscuit's ingredients in 1899** (visual, animated map). Peek Frean's Chocolate Table: the 1899 CUST 4 ledger's wheat, butter, sugar, lard, condensed milk and cocoa drawn into London by value, one ingredient at a time; largest supplier of each beneath (United States 62%, Denmark 44%, Germany 55%, United States 95%, France 44%, British West Indies 34%). About £74 million of imports.
+14. **Portuguese cocoa grew on São Tomé** (source beside its record). The ledger line (Portugal, 8,675,881 lb, £256,145) beside Nevinson, A Modern Slavery (1906); van Hall (1914) and Cadbury (1910) in the notes.
+15. **Checking one ledger line** (error and fix, label Checking). Belgian raw cocoa read as £10,432 → the ledger's own total and the printed Annual Statement → £13,432. Ten of twelve headings match to the pound; the 4,104-figure CUST 4 comparison is in the notes.
+16. **More history, or better history?** (fork returned).
+17. **How should a journal reward the checking, when the writing is free?** (statement).
+18. **Questions** (closing). *Needs:* Jacob's link.
 
 ## Open questions
 

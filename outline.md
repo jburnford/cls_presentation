@@ -21,7 +21,7 @@ Rebuilt in the new look on 8 December 2026. Labels: Background · The journal ·
 9. **Science saw fake papers at scale first** (big numbers). 10,000+ retractions in 2023; 8,000+ from Hindawi (Van Noorden, Nature 2023). *Check* the Hindawi figure.
 10. **More history, or better history?** (fork, animated).
 11. **The quinine chain as SQL tables** (visual, animated, about 8 s). The same chain as four tables with real 1886 rows: uk_imports (Ceylon, Cinchona bark) joins london_sales on the bark; firms, a new table, joins on Howards & Sons; canada_imports ("Quinine, sulphate of, in powder", 18,661 oz) fails to match "Quinine". Side: schema first; exact names; fixed joins. Fairness to SQL in the notes.
-12. **How a knowledge graph grows** (visual, animated, about 14 s). The quinine chain built one source at a time: Ceylon exported cinchona bark (Blue Books) → landed in London (UK trade tables) → sold to Howards & Sons, which made quinine (Tropical Agriculturist) → imported into Canada (Canadian trade tables); then Wikidata IDs on the places (Q918153, Q84, Q16) and the five-hop path lights up. Side: new kinds added as you read; shared IDs join four sources; links followed hop by hop. Each side point answers one on the SQL slide. Hands over to Jessica.
+12. **How a knowledge graph grows** (visual, full width, animated, about 14 s). A web with Howards & Sons at the centre: Ceylon → cinchona bark → bought by Howards & Sons → made quinine → imported into Canada; then bark also from Madras, Java, Colombia and Peru (UK trade tables); works at Stratford (London Gazette); partner John Eliot Howard, who analysed bark for the Royal Botanic Gardens, Peradeniya (Tropical Agriculturist 1881, 1884); dashed links for quinine markets not yet linked. Wikidata IDs on Ceylon, Canada, Peradeniya (Q3119056) and Howard (Q3181423); the Ceylon-to-Canada path lights up. Row beneath: new kinds; shared IDs; hop by hop, each answering a point on the SQL slide. *Check:* J. E. Howard as partner.
 
 ## 2. Jessica: visualization as a research method (about 13 min, 15 slides)
 
@@ -62,33 +62,26 @@ Rebuilt 7 December 2026 in Jessica's style, from a plan Jacob agreed. Story: a r
 13. **Statement:** People who already code could build these systems far better than I did.
 14. **Statement:** Faster search gives us more time for what we do with the results. Hand to Jim.
 
-## 4. Jim: closing (about 16 min, 21 slides)
+## 4. Jim: closing (about 14 min, 16 slides)
 
-Rebuilt in the new look on 8 December 2026, drawing on the SSHA 2026 deck (jimclifford.ca/ssha-2026). Labels: Judgement · Checking · Projects · Standards. Concrete Ceylon examples and the Open Empire scaling slides added the same day; the section now runs long (cut candidates: 14, 18). "What it cost to run" was cut on 8 December 2026 to make room for the SQL slide in section 1; its figures are in the notes of slide 7. Map of wheat origins and ports, and the century-of-ledgers slide before it, added 8 December 2026.
+Rebuilt in the new look on 8 December 2026, drawing on the SSHA 2026 deck (jimclifford.ca/ssha-2026). Restructured 11 December 2026: the divider now carries Jessica's "migrated" quotation; the identifier test (recall, Thoth) and the three quinine slides were cut (the quinine chain now lives in section 1's SQL and knowledge-graph slides); the Colonial Office List page follows the counts; a Ceylon project introduction was added. Labels: Judgement · Projects · Checking · Standards. Cut candidates if short of time: 9, 12.
 
-1. **Better, not more** (divider, Section 4 of 4).
-2. **"The analytical work migrated from programming to history."** (statement, quotation from Jessica's working paper).
-3. **A research assistant who has read everything, but can't remember where it read it.** (statement).
-4. **Asking a model for database identifiers** (big numbers). 0 of 16 from memory; 16 of 16 with web search; 7 of 16 near misses (JHU repo, outputs/ground-test/).
-5. **Checking one identifier** (error and fix). Q7326830 (Thoth) → Wikidata search, read the item → Q4120852, Richard James Wilkinson.
-6. **The source: the 1913 Colonial Office List** (visual). About 40 careers on two facing pages.
-7. **Imperial Careers: the Lists read in full** (big numbers). 85 volumes; 46,926 person records; 305,164 events; 211,581 linked to a place (4 September 2026 build).
-8. **Atlas video** (full-screen A). Local copy: images/jim/combined-mobility.mp4.
-9. **Tracing quinine needs four sources** (process). Ceylon's estates · London sales · Stratford works · Canada, each with the source that records it (SSHA slide 16).
-10. **Cinchona bark from Ceylon** (visual, column chart, animated: columns appear year by year). 10,179 cwt in 1880, 114,932 in 1886; "11 times" (SSHA slide 17; quinine_chain_data.tsv).
-11. **The price of quinine in Canada** (visual, caption below, line chart, animated: bark line draws, then quinine). Price per unit, 1880 = 100; by 1890 an eighth. Canadian figures unchecked extractions (SSHA slide 18).
-12. **Ceylon's trade, 1913–1928** (full-screen A video, 49 s). images/jim/ceylon-trade.mp4 (SSHA slide 19).
-13. **Two botanists in The Tropical Agriculturist** (full-screen A video, 24 s). The original SSHA animation, recorded: the network builds year by year, 1881–1944. images/jim/ta-two-botanists.mp4 and .webm (SSHA slide 22).
-14. **Two days of text mining, drawn as a graph** (full-screen A image). Ceylon institutions by place (SSHA slide 25).
-15. **The same methods, for world trade** (big numbers). 2,599 commodity concepts; 286,634 CUST 4 ledger lines; 3,682 ports; about 430,000 Lloyd's Register ship entries (Open Empire site, v7.1).
-16. **A century of customs ledgers** (visual, animated). One mark per year: by hand, British North America only, 43 years (1809–1852); by machine, every origin, 30 complete years (1809–1899), the other 60 surviving years dashed as planned by the end of December; linked to ports: 1899. Marks have no height, so nothing reads as trade rising or falling (spark-drive-archive layer1 KEW_CUST 4; layer2_llm/cust4/CUST4_INGEST_REPORT.md; curated_cust4_ledger_files.tsv).
-17. **Wheat in 1899: countries and ports** (visual, animated map). The 1899 CUST 4 ledger's nine largest wheat origins (97% of £22.3 million) joined to the United Kingdom, each fanning out to the ports Urquhart (1910) lists for wheat or other grain: 78 drawn. Capacity, not shipment (spark-drive-archive layer2_llm/urquhart_1910; scripts/build_trade_ports_map.py).
-18. **Machine and hand reading compared** (chart). Same 4,104 CUST 4 figures: Gemini misread 0.41%, research assistants 0.58% (CUST4_TWO_READINGS_REPORT.md).
-19. **More history, or better history?** (fork returned; "More" dimmed, four standards on "Better").
-20. **How should a journal reward the checking, when the writing is free?** (statement).
-21. **Questions** (closing). Links per speaker, QR code. *Needs:* Jacob's link.
-
----
+1. **Better, not more** (divider, Section 4 of 4), with Jessica's quotation: "The analytical work migrated from programming to history."
+2. **A research assistant who has read everything, but can't remember where it read it.** (statement). The 0-of-16 identifier test is in the notes.
+3. **Imperial Careers: the Lists read in full** (big numbers). 85 volumes; 46,926 person records; 305,164 events; 211,581 linked to a place (4 September 2026 build). Cost figures in the notes.
+4. **The source: the 1913 Colonial Office List** (visual). About 40 careers on two facing pages.
+5. **Atlas video** (full-screen A). Local copy: images/jim/combined-mobility.mp4.
+6. **How the Ceylon project is built** (process). Foundation: the Colonial Office List · Every source: download all that is digitised on Ceylon · Snowball: text mining for places, goods, people and organisations · Blue Books: key information, exports included. *Needs:* corpus size, if wanted.
+7. **Ceylon's trade, 1913–1928** (full-screen A video, 49 s). images/jim/ceylon-trade.mp4 (SSHA slide 19).
+8. **Two botanists in The Tropical Agriculturist** (full-screen A video, 24 s). images/jim/ta-two-botanists.mp4 and .webm (SSHA slide 22).
+9. **Two days of text mining, drawn as a graph** (full-screen A image). Ceylon institutions by place (SSHA slide 25).
+10. **The same methods, for world trade** (big numbers). 2,599 commodity concepts; 286,634 CUST 4 ledger lines; 3,682 ports; about 430,000 Lloyd's Register ship entries.
+11. **A century of customs ledgers** (visual, animated). By hand 43 years; by machine 30 complete years; the other 60 dashed as planned by the end of December; linked to ports: 1899.
+12. **Wheat in 1899: countries and ports** (visual, animated map).
+13. **Machine and hand reading compared** (chart, label Checking). Same 4,104 CUST 4 figures: Gemini misread 0.41%, research assistants 0.58%.
+14. **More history, or better history?** (fork returned).
+15. **How should a journal reward the checking, when the writing is free?** (statement).
+16. **Questions** (closing). *Needs:* Jacob's link.
 
 ## Open questions
 

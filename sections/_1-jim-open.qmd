@@ -343,7 +343,7 @@ written first
 :::
 
 ::: notes
-6–7. Animated, about 8 seconds. Most of you would put this in a relational database, so start there: the quinine chain as four tables, with real 1886 rows. uk_imports is the UK Annual Statement of trade (114,932 cwt of cinchona bark from Ceylon that year). london_sales is The Tropical Agriculturist on the London bark sales, where Howards & Sons were the principal buyer. canada_imports is the Canadian Tables of Trade and Navigation: 18,661 oz of "Quinine, sulphate of, in powder" from Great Britain in the year to 30 June 1886.
+6–7. Animated, about 8 seconds. One example from my own work, used on this slide and the next: cinchona bark, the raw material of quinine (the malaria drug), grown on Ceylon's estates, sold in London, made into quinine by Howards & Sons, and imported into Canada. No single source records that line; it appears only when several are joined. Most of you would put this in a relational database, so start there: the chain as four tables, with real 1886 rows. uk_imports is the UK Annual Statement of trade (114,932 cwt of cinchona bark from Ceylon that year); that is our cleaned table, since the printed Statements call it "Bark, Peruvian", which would not have matched either. london_sales is The Tropical Agriculturist on the London bark sales, where Howards & Sons were the principal buyer. canada_imports is the Canadian Tables of Trade and Navigation: 18,661 oz of "Quinine, sulphate of, in powder" from Great Britain in the year to 30 June 1886.
 
 Three costs, in the order they appear. Schema first: Howards & Sons is a firm, and none of the trade tables has a place for one, so before you can store what you just read you design a new table and a column to join it on. Exact names: joins match text, and the Canadian clerks wrote "Quinine, sulphate of, in powder", so it never meets "Quinine"; "Great Britain" never meets "London" either, and "London" in the Canadian tables can mean London, Ontario. Fixed joins: the question "where did Canada's quinine come from?" is three joins written before the query runs, and every new source adds a table and a join.
 
@@ -355,70 +355,73 @@ Sources: sri_lanka_history/spine/trade_articles/uk_reread/uk_series.tsv (cinchon
 ## How a knowledge graph grows {#jim-kg .visual .motion label="Knowledge graphs"}
 
 ```{=html}
-<style>#jim-kg .vis { background: none; overflow: visible; } #jim-kg .side { gap: 48px; width: 210px; } #jim-kg .side > div { display: flex; flex-direction: column; gap: 24px; }</style>
+<style>
+#jim-kg .vis { background: none; overflow: visible; width: 1024px; height: 450px; display: flex; flex-direction: column; justify-content: space-between; }
+#jim-kg .kg-answers { display: flex; gap: 48px; }
+#jim-kg .kg-answers > div { width: 309px; white-space: nowrap; display: flex; flex-direction: column; gap: 12px; }
+#jim-kg .kg-answers b { font-size: 30px; color: var(--emphasis); }
+#jim-kg .kg-answers span { font-size: 24px; color: var(--second); }
+</style>
 ```
 
 ::: {.vis-row}
 ::: {.vis}
 ```{=html}
-<svg class="kg-grow" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="A knowledge graph growing one source at a time. Ceylon Blue Books: Ceylon exported cinchona bark. UK trade tables: the bark landed in London. The Tropical Agriculturist: London sales sold it to Howards and Sons, a firm, which made quinine. Canadian trade tables: quinine imported into Canada. Ceylon, London and Canada carry Wikidata identifiers Q918153, Q84 and Q16. The path from Ceylon to Canada is then traced, five links across four sources.">
-<path class="draw" pathLength="1" data-at="12600" d="M60 95 L330 95 L640 95 L640 315 L330 315 L60 315" style="fill:none;stroke:var(--hl-main);stroke-width:16;stroke-linecap:round;stroke-linejoin:round"/>
-<g data-at="400"><circle cx="60" cy="95" r="13" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="60" y="60" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--title)">Ceylon</text></g>
-<path class="draw" pathLength="1" data-at="1300" d="M76 95 H314" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
-<g data-at="1600"><text x="195.0" y="81" text-anchor="middle" style="font-size:24px;fill:var(--body)">exported</text><text x="195.0" y="129" text-anchor="middle" style="font-size:22px;fill:var(--second)">Blue Books</text></g>
-<g data-at="2000"><rect x="318" y="83" width="24" height="24" rx="3" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="330" y="60" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--title)">Cinchona bark</text></g>
-<path class="draw" pathLength="1" data-at="2800" d="M346 95 H624" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
-<g data-at="3100"><text x="485.0" y="81" text-anchor="middle" style="font-size:24px;fill:var(--body)">landed in</text><text x="485.0" y="129" text-anchor="middle" style="font-size:22px;fill:var(--second)">UK trade tables</text></g>
-<g data-at="3500"><circle cx="640" cy="95" r="13" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="640" y="60" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--title)">London</text></g>
-<path class="draw" pathLength="1" data-at="4300" d="M640 111 V297" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
-<g data-at="4600"><text x="622" y="199.0" text-anchor="end" style="font-size:24px;fill:var(--body)">sold to</text><text x="622" y="227.0" text-anchor="end" style="font-size:22px;fill:var(--second)">Tropical Agriculturist</text></g>
-<g data-at="5000"><path d="M640 300 L655 315 L640 330 L625 315 Z" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="640" y="359" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--title)">Howards & Sons</text></g>
-<path class="draw" pathLength="1" data-at="5800" d="M624 315 H346" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
-<g data-at="6100"><text x="485.0" y="273" text-anchor="middle" style="font-size:24px;fill:var(--body)">made</text><text x="485.0" y="301" text-anchor="middle" style="font-size:22px;fill:var(--second)">Tropical Agriculturist</text></g>
-<g data-at="6500"><rect x="318" y="303" width="24" height="24" rx="3" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="330" y="359" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--title)">Quinine</text></g>
-<path class="draw" pathLength="1" data-at="7300" d="M314 315 H76" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
-<g data-at="7600"><text x="195.0" y="273" text-anchor="middle" style="font-size:24px;fill:var(--body)">imported into</text><text x="195.0" y="301" text-anchor="middle" style="font-size:22px;fill:var(--second)">Canadian trade tables</text></g>
-<g data-at="8000"><circle cx="60" cy="315" r="13" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="60" y="359" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--title)">Canada</text></g>
-<g data-at="10600">
-<text x="60" y="135" text-anchor="middle" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">Q918153</text>
-<text x="664" y="103" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">Q84</text>
-<text x="60" y="387" text-anchor="middle" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">Q16</text>
-</g>
+<svg class="kg-grow" viewBox="0 0 1024 335" width="1024" height="335" overflow="visible" role="img" aria-label="A knowledge graph centred on the firm Howards and Sons. It starts as one chain: Ceylon to cinchona bark, bought by Howards and Sons, who made quinine, imported into Canada. Then it widens into a web: bark also came from Madras, Java, Colombia and Peru; the firm had works at Stratford and a partner, John Eliot Howard, who analysed bark for the Royal Botanic Gardens at Peradeniya; dashed links mark other markets for quinine, not yet linked. Ceylon, Canada, Peradeniya and John Eliot Howard carry Wikidata identifiers Q918153, Q16, Q3119056 and Q3181423, and the path from Ceylon to Canada is traced.">
+<path class="draw" pathLength="1" data-at="11800" d="M130 22 L330 85 L512 170 L694 85 L930 85" style="fill:none;stroke:var(--hl-main);stroke-width:16;stroke-linecap:round;stroke-linejoin:round"/>
+<path class="draw" pathLength="1" data-at="800" d="M144.3 26.5 L314.7 80.2" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
+<path class="draw" pathLength="1" data-at="1800" d="M344.5 91.8 L493.0 161.1" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
+<path class="draw" pathLength="1" data-at="3000" d="M531.0 161.1 L679.5 91.8" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
+<path class="draw" pathLength="1" data-at="4200" d="M710.0 85.0 L915.0 85.0" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
+<path class="draw" pathLength="1" data-at="5800" d="M145.0 76.7 L314.0 84.3" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
+<path class="draw" pathLength="1" data-at="6250" d="M144.6 126.7 L314.4 88.5" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
+<path class="draw" pathLength="1" data-at="6700" d="M143.4 177.3 L315.7 92.1" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
+<path class="draw" pathLength="1" data-at="7150" d="M141.9 228.9 L317.3 94.7" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
+<path class="draw" pathLength="1" data-at="8000" d="M531.0 179.0 L710.4 263.6" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
+<path class="draw" pathLength="1" data-at="8900" d="M493.9 180.6 L343.0 268.5" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
+<path class="draw" pathLength="1" data-at="9800" d="M315.1 277.5 L144.9 294.5" style="fill:none;stroke:var(--line-b);stroke-width:3"/>
+<g data-at="300"><circle cx="130" cy="22" r="12" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="110" y="30" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Ceylon</text></g>
+<g data-at="1200"><rect x="318" y="73" width="24" height="24" rx="3" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="330" y="52" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Cinchona bark</text></g>
+<g data-at="2400"><path d="M512 152 L530 170 L512 188 L494 170 Z" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="512" y="222" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Howards &amp; Sons</text></g>
+<g data-at="3600"><rect x="682" y="73" width="24" height="24" rx="3" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="694" y="52" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Quinine</text></g>
+<g data-at="4800"><circle cx="930" cy="85" r="12" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="930" y="52" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Canada</text></g>
+<g data-at="6050"><circle cx="130" cy="76" r="12" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="110" y="84" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Madras</text></g>
+<g data-at="6500"><circle cx="130" cy="130" r="12" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="110" y="138" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Java</text></g>
+<g data-at="6950"><circle cx="130" cy="184" r="12" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="110" y="192" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Colombia</text></g>
+<g data-at="7400"><circle cx="130" cy="238" r="12" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="110" y="246" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Peru</text></g>
+<g data-at="8400"><circle cx="724" cy="270" r="12" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="724" y="312" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Stratford</text></g>
+<g data-at="9300"><circle cx="330" cy="276" r="12" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><circle cx="330" cy="276" r="4.5" style="fill:var(--emphasis)"/><text x="330" y="318" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">John Eliot Howard</text></g>
+<g data-at="10100"><circle cx="130" cy="296" r="12" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"/><text x="112" y="304" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Peradeniya</text></g>
+<g data-at="2000"><text x="398" y="112" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:22px;fill:var(--body)">bought</text></g>
+<g data-at="3200"><text x="626" y="112" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:22px;fill:var(--body)">made</text></g>
+<g data-at="4400"><text x="812" y="74" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:22px;fill:var(--body)">imported into</text></g>
+<g data-at="7600"><text x="262" y="172" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:22px;fill:var(--body)">exported</text></g>
+<g data-at="8200"><text x="626" y="214" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:22px;fill:var(--body)">works at</text></g>
+<g data-at="9100"><text x="398" y="214" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:22px;fill:var(--body)">partner</text></g>
+<g data-at="10000"><text x="205" y="270" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:22px;fill:var(--body)">analysed bark for</text></g>
+<g data-at="10500">
+<path d="M707.6 93.4 L800.0 150.0" style="fill:none;stroke:var(--line-b);stroke-width:3;stroke-dasharray:6 7"/>
+<path d="M703.9 97.6 L780.0 195.0" style="fill:none;stroke:var(--line-b);stroke-width:3;stroke-dasharray:6 7"/>
+<text x="812" y="168" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:22px;fill:var(--second)">other markets,</text><text x="812" y="194" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:22px;fill:var(--second)">not yet linked</text></g>
+<g data-at="11000"><text x="110" y="56" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">Q918153</text><text x="930" y="124" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">Q16</text><text x="112" y="330" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">Q3119056</text><text x="446" y="318" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">Q3181423</text></g>
 </svg>
+<div class="kg-answers">
+<div class="rise" data-at="8400"><b>New kinds</b><span>added as you read</span></div>
+<div class="rise" data-at="11000"><b>Shared IDs</b><span>join the sources</span></div>
+<div class="rise" data-at="11800"><b>Hop by hop</b><span>four links, Ceylon to Canada</span></div>
+</div>
 ```
-:::
-::: {.side}
-::: {.rise data-at="7200"}
-[New kinds]{.head}
-
-added as\
-you read
-:::
-
-::: {.rise data-at="10600"}
-[Shared IDs]{.head}
-
-join four\
-sources
-:::
-
-::: {.rise data-at="12600"}
-[Hop by hop]{.head}
-
-links followed\
-to any depth
-:::
 :::
 :::
 
 ::: notes
-7–8. Animated, about 14 seconds. Let it build while you talk. A knowledge graph stores the same facts as things (nodes) and named links between them. This one is the quinine chain from the end of my talk, built the way we actually built it: one source at a time. The Ceylon Blue Books say Ceylon exported cinchona bark; the UK trade tables say the bark landed in London; The Tropical Agriculturist says Howards & Sons were the principal buyer at the London sales and made quinine; the Canadian trade tables record quinine imported into Canada.
+7–8. Animated, about 14 seconds. Let it build while you talk. A knowledge graph stores the same facts as things (nodes) and named links between them. It starts as the chain from the last slide: Ceylon exported cinchona bark, Howards & Sons bought it at the London sales and made quinine, and quinine was imported into Canada. Then it widens, because the chain was never the whole story. The UK trade tables record bark arriving from many places: Ceylon, but also Madras, Java, Colombia and Peru (in 1882 Colombia sent more than Ceylon). The London Gazette adds the firm's works at Stratford. John Eliot Howard, a partner and the leading quinologist of his day, analysed bark sent from Ceylon's government gardens: in 1881 The Tropical Agriculturist printed his analysis of bark from Hakgala, one of the gardens run from Peradeniya, and in 1884 it reported him disputing how Henry Trimen, Peradeniya's director, named Ceylon's Cinchona Ledgeriana. So the firm in the middle also reaches back into the botany. Canada was one market among many; the dashed links are markets we haven't linked yet. Howards & Sons sits in the middle because that is where the links meet.
 
-The answers to the three costs on the last slide, in the order they appear. New kinds: Howards & Sons is a firm, a kind of thing the trade tables never had; in a graph you add it as you read, with no tables to redesign. Shared IDs: Ceylon, London and Canada carry Wikidata identifiers (British Ceylon Q918153, London Q84, Canada Q16), so four sources that were never designed to fit together join on them, and London, England (Q84) is never confused with London, Ontario (Q92561), which the Canadian trade tables also name. Hop by hop: the question "where did Canada's quinine come from?" is a path of five links; in a graph you follow it, to any depth, instead of writing five joins in advance.
+The answers to the three costs on the last slide. New kinds: a works, a person and a botanic garden are kinds of thing the trade tables never had; in a graph you add them as you read, with no tables to redesign. Shared IDs: Ceylon (British Ceylon, Q918153), Canada (Q16), the Royal Botanic Gardens, Peradeniya (Q3119056) and John Eliot Howard (Q3181423) carry Wikidata identifiers, so sources that were never designed to fit together join on them, whatever each one calls the place. Hop by hop: "where did Canada's quinine come from?" is a path of four links, Ceylon to Canada; in a graph you follow it, to any depth, instead of writing the joins in advance. Ask the same graph a different question, such as "what else did Ceylon's bark become?", and you follow different links, with no new tables.
 
 The gain is in what is easy to model and to ask, not in what is possible. For this room: your publications already work this way, with DOIs and ORCIDs as shared identifiers.
 
 Then: Jessica built a 406,697-node graph from a spreadsheet she didn't know was a knowledge graph; Jacob built one of 218,000 nodes from two million printed pages, and he will show what a graph adds to AI search (GraphRAG). Hand over to Jessica.
 
-Sources: the quinine chain (SSHA 2026 deck, slides 16–18); Wikidata identifiers as linked in the project data (spark-drive-archive layer2_llm/cust4/cust4_origins.tsv for Ceylon and Canada; ports/port_gazetteer.tsv for London and London, Ontario).
+Sources: UK Annual Statements of trade, "Bark, Peruvian" imports by country (uk_trade_db/exports/_country_year_final.csv; Ceylon series in sri_lanka_history/spine/trade_articles/uk_reread/uk_series.tsv); The Tropical Agriculturist on the London bark sales; London Gazette notices for Howards and Sons at Stratford (6 November 1866; 27 October 1893) and (ceylon/quinine_chain/london_gazette_quinine.csv); The Tropical Agriculturist, July 1881 (Howard's analysis of Hakgala bark) and May 1884 (his dispute with Trimen), from ceylon/ner_test/gardens_people.tsv; Wikidata Q3181423 and Q3119056, found with the Wikidata MCP search. [Jim: confirm the partnership; Wikidata doesn't state it, and the Gazette extract doesn't name him.] Canadian Tables of Trade and Navigation (uk_trade_db/exports/canada_imports_article_country_year.csv). Wikidata identifiers as linked in spark-drive-archive layer2_llm/cust4/cust4_origins.tsv. The dashed "other markets" are deliberately unnamed: we have no destination data for British quinine yet.
 :::

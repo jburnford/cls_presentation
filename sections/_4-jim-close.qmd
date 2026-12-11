@@ -2,6 +2,17 @@
 
 Jim Clifford, Professor of History
 
+```{=html}
+<style>#jim-close-divider .divider-quote { margin-top: 48px; } #jim-close-divider .divider-quote blockquote { margin: 0; }</style>
+```
+
+::: {.divider-quote}
+> "The analytical work migrated\
+> from programming to history."
+>
+> [Jessica Jack, What Became Possible, 2026]{.second}
+:::
+
 ::: {.route}
 In this section:
 
@@ -9,10 +20,10 @@ In this section:
 Judgement
 :::
 ::: {.stop}
-Checking
+Projects
 :::
 ::: {.stop}
-Projects
+Checking
 :::
 ::: {.stop}
 Standards
@@ -20,18 +31,7 @@ Standards
 :::
 
 ::: notes
-0. Back to the question from the start: what should the speed buy? Four parts: where the judgement now sits, how we check, two projects (Imperial Careers, then Ceylon and the global trade archive), and what a journal should ask for. This section runs about 16 minutes.
-:::
-
-## {#jim-migrated .statement label="Judgement"}
-
-> "The analytical work migrated\
-> from programming to history."
->
-> [Jessica Jack, What Became Possible, Working Papers in Critical Search 003, 2026]{.second}
-
-::: notes
-0–1. Two talks, one result. Jessica's pipeline and Jacob's both end at a person reading sources and deciding what they show. The agent writes the code; what's left is the part that was always the discipline. For this room: the same is true at a beamline. Software runs the analysis, and someone still decides what the data can support. Source: Jessica Jack, "What Became Possible", Working Papers in Critical Search 003 (2026), doi:10.5281/zenodo.20706174.
+0–1. Back to the question from the start: what should the speed buy? Start with Jessica's line, because it is where the rest of this section sits. Two talks, one result: Jessica's pipeline and Jacob's both end at a person reading sources and deciding what they show. The agent writes the code; what's left is the part that was always the discipline. For this room: the same is true at a beamline. Software runs the analysis, and someone still decides what the data can support. Then four parts: where the judgement sits, two projects (Imperial Careers, then Ceylon and the global trade archive), how we check, and what a journal should ask for. This section runs about 14 minutes. Source: Jessica Jack, "What Became Possible", Working Papers in Critical Search 003 (2026), doi:10.5281/zenodo.20706174.
 :::
 
 ## {#jim-assistant .statement label="Judgement"}
@@ -42,59 +42,23 @@ but can't remember\
 where it read it.
 
 ::: notes
-1–2. This is how the three of us describe a large language model to each other (from our planning notes). It is useful: it has read more than any of us. And it is why sources and checking still matter. It knows who and what; it does not reliably know where, or the exact number. The next two slides show what that looks like.
+1–2. This is how the three of us describe a large language model to each other (from our planning notes). It is useful: it has read more than any of us. And it is why sources and checking still matter. It knows who and what; it does not reliably know where, or the exact number. In a saved test of 16 Wikidata identifiers for colonial officials, a chat model with no tools got none right from memory (one was Thoth, the Egyptian deity); with web search and reading the page, 16 of 16. That is why our pipeline retrieves every identifier and checks it (JHU workshop repository, outputs/ground-test/).
 :::
 
-## Asking a model for database identifiers {#jim-recall .big-numbers label="Checking"}
+## Imperial Careers: the Lists read in full {#jim-counts .big-numbers label="Projects"}
 
 ::: {.numbers}
-[0 of 16]{.num} [right from memory, with no tools]{.lbl}
+[85]{.num} [volumes, 1867–1966, plus the India Office List]{.lbl}
 
-[16 of 16]{.num} [right with web search, same entries]{.lbl}
+[46,926]{.num} [person records across the two Lists]{.lbl}
 
-[7 of 16]{.num} [wrong answers a few thousand\
-from the right number]{.lbl}
+[305,164]{.num} [dated career events]{.lbl}
+
+[211,581]{.num} [events linked to a place in Wikidata]{.lbl}
 :::
 
 ::: notes
-2–3. A saved test from 7 October 2026. Twenty long biographies from the Colonial Office List, with the prompt "Parse these bios and ground the places, schools and people to Wikidata ids where possible." Wikidata is an open, linked database in which each person or place has a stable identifier. Gemini 3.8 Flash in a chat, with no tools, gave 16 person identifiers, and none was right: six are not people at all (a plant, a patent, an Egyptian deity, an Iranian village, an archive series, a reptile). It wrote the right name and description every time; the numbers were near misses, typical of a number seen near a name and reconstructed. It declined four, correctly. Claude Opus 5.5 with web search reported only identifiers it had read on a page: 16 of 16. Its first guess for George V was Q269, which is Tashkent; it read the page, corrected itself and left the note "Not Q269". The models, tools and coverage differ, so this is not a model ranking. It is the reason our pipeline retrieves every identifier and checks it. For physicists: a value from memory without its provenance is a measurement without a calibration. Source: the JHU workshop repository, outputs/ground-test/ (gemini-scoring.md, opus-scoring.md).
-:::
-
-## Checking one identifier {#jim-thoth .error-fix label="Checking"}
-
-::: {.steps}
-::: {.before}
-[]{.icon-x}Before
-
-Q7326830
-
-Thoth, the Egyptian deity
-:::
-
-[]{.arrow}
-
-::: {.checked}
-Checked
-
-Wikidata search
-
-then read the item
-:::
-
-[]{.arrow}
-
-::: {.after}
-[]{.icon-ok}After
-
-Q4120852
-
-Richard James\
-Wilkinson, governor
-:::
-:::
-
-::: notes
-3–4. One row from that test. The entry is Richard James Wilkinson, C.M.G. (1912), a colonial governor. From memory, the model gave Q7326830, which is Thoth, the Egyptian deity. The fix is not a better guess: search Wikidata, read the item, and check the name, dates and offices against the printed entry. Q4120852 is Richard James Wilkinson, British colonial governor (1867–1941). Our pipeline does this for every identifier, and records why each match was accepted. Source: outputs/ground-test/gemini-scoring.md, entry 8.
+2–3. The Colonial Office List was an annual printed directory of the British colonial service; the India Office List did the same for India. Imperial Careers reads every edition. Counts are from the 4 September 2026 build. OCR (optical character recognition) turned the page images into text; an open model read each biography into dated career events. Person counts are resolved within each List, so their sum includes people who served in both. The SSHA talk in November gave the rounded October figures (about 47,000 people, 305,000 events). [Jim: say how long this project waited, and what made it possible now.] If asked about cost: the India Office biographies (30,496) ran overnight in 8.24 hours on one desktop GPU (Qwen3.6 served by vLLM on an NVIDIA DGX Spark); the same job on a hosted service would be about $22–45, worked from the measured tokens. Producing the data is no longer the limit; the checking is.
 :::
 
 ## The source: the 1913 Colonial Office List {#jim-col .visual label="Projects"}
@@ -116,23 +80,7 @@ facing pages
 :::
 
 ::: notes
-4–5. The Colonial Office List was an annual printed directory of the British colonial service; the India Office List did the same for India. Each biography compresses a whole career into a paragraph of abbreviations, and the same official returns in edition after edition, so one person may be printed forty times. For years this was a deferred project: we knew a computer could read it, and it would have taken weeks of broken code we didn't have time for. Pages 561–562. Scan digitised by Google, from the Internet Archive.
-:::
-
-## Imperial Careers: the Lists read in full {#jim-counts .big-numbers label="Projects"}
-
-::: {.numbers}
-[85]{.num} [volumes, 1867–1966, plus the India Office List]{.lbl}
-
-[46,926]{.num} [person records across the two Lists]{.lbl}
-
-[305,164]{.num} [dated career events]{.lbl}
-
-[211,581]{.num} [events linked to a place in Wikidata]{.lbl}
-:::
-
-::: notes
-5–6. Counts are from the 4 September 2026 build. OCR (optical character recognition) turned the page images into text; an open model read each biography into dated career events. Person counts are resolved within each List, so their sum includes people who served in both. The SSHA talk in November gave the rounded October figures (about 47,000 people, 305,000 events). [Jim: say how long this project waited, and what made it possible now.] If asked about cost: the India Office biographies (30,496) ran overnight in 8.24 hours on one desktop GPU (Qwen3.6 served by vLLM on an NVIDIA DGX Spark); the same job on a hosted service would be about $22–45, worked from the measured tokens. Producing the data is no longer the limit; the checking is.
+3–4. This is what one of those pages looks like. Each biography compresses a whole career into a paragraph of abbreviations, and the same official returns in edition after edition, so one person may be printed forty times. For years this was a deferred project: we knew a computer could read it, and it would have taken weeks of broken code we didn't have time for. Pages 561–562. Scan digitised by Google, from the Internet Archive.
 :::
 
 ## {#jim-atlas-video .full-a}
@@ -148,129 +96,41 @@ facing pages
 :::
 
 ::: notes
-6–7. Say before it plays: "Every recorded move between postings, Colonial Office in blue and India Office in yellow, from the 1820s to the 1960s." A 56-second video; talk over it or move on early. Each arc joins two recorded postings of one official; arcs connect postings, not observed journeys. This is an earlier export, so its on-screen counts are older than the September build. The file plays from the deck itself (images/jim/combined-mobility.mp4), so it doesn't need the venue's network. Original: jimclifford.ca/col_matching/combined_mobility.mp4.
+4–5. Say before it plays: "Every recorded move between postings, Colonial Office in blue and India Office in yellow, from the 1820s to the 1960s." A 56-second video; talk over it or move on early. Each arc joins two recorded postings of one official; arcs connect postings, not observed journeys. This is an earlier export, so its on-screen counts are older than the September build. The file plays from the deck itself (images/jim/combined-mobility.mp4), so it doesn't need the venue's network. Original: jimclifford.ca/col_matching/combined_mobility.mp4.
 :::
 
-## Tracing quinine needs four sources {#jim-quinine .process label="Projects"}
+## How the Ceylon project is built {#jim-ceylon-intro .process label="Projects"}
 
 ::: {.route}
 ::: {.stop}
-Ceylon's estates
+Foundation
 
-Blue Books:\
-bark exported
+the Colonial\
+Office List
 :::
 ::: {.stop}
-London sales
+Every source
 
-British trade tables:\
-bark landed
+download all that is\
+digitised on Ceylon
 :::
 ::: {.stop}
-Stratford works
+Snowball
 
-Tropical Agriculturist:\
-Howards & Sons buy
+text mining for places,\
+goods, people and\
+organisations
 :::
 ::: {.stop}
-Canada
+Blue Books
 
-Canadian\
-trade tables:\
-quinine imported
+key information,\
+exports included
 :::
 :::
 
 ::: notes
-7–8. This is what "better" looks like to me: a question no one could ask before, rather than more of the same answer. Cinchona bark, the source of quinine, grown on Ceylon's estates, sold in London, made into quinine at Howards & Sons' works in Stratford, east London, and imported into Canada. No single source records this line. It appears only when four are joined: the Ceylon Blue Books (bark exported, by destination), the British trade tables (bark landed from Ceylon), The Tropical Agriculturist (Howards & Sons as "principal buyer"), and the Canadian trade tables (quinine imported; a purchase of "Howard's quinine" in 1899). They can be joined because each place is tied to the same Wikidata identifier. By 1885 nearly all of London's bark came from Ceylon; Canada took nine times as much quinine in 1890 as in 1880, for about the same money. Figures are extracted readings, rounded (SSHA 2026 deck, slides 16–18; data in quinine_chain/quinine_chain_data.tsv).
-:::
-
-## Cinchona bark from Ceylon {#jim-bark .visual .motion label="Projects"}
-
-```{=html}
-<style>#jim-bark .vis, #jim-quinine-price .vis { background: none; }</style>
-```
-
-::: {.vis-row}
-::: {.vis}
-```{=html}
-<svg class="chart-svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Column chart: cinchona bark landed in Britain from Ceylon, 1880 to 1900. 10,179 hundredweight in 1880, rising to 114,932 in 1886, then falling to 7,892 in 1900.">
-<path data-at="560" d="M66.1 392 V368.7 Q66.1 364.7 70.1 364.7 H84.1 Q88.1 364.7 88.1 368.7 V392 Z" style="fill:var(--bar)"/>
-<text x="77.1" y="428" text-anchor="middle" style="font-size:24px;fill:var(--second)">1880</text>
-<text data-at="560" x="66.1" y="352.7" style="font-size:24px;fill:var(--second)">10,179</text>
-<path data-at="820" d="M100.4 392 V376.0 Q100.4 372.0 104.4 372.0 H118.4 Q122.4 372.0 122.4 376.0 V392 Z" style="fill:var(--bar)"/>
-<path data-at="1080" d="M134.7 392 V334.7 Q134.7 330.7 138.7 330.7 H152.7 Q156.7 330.7 156.7 334.7 V392 Z" style="fill:var(--bar)"/>
-<path data-at="1340" d="M169.0 392 V267.7 Q169.0 263.7 173.0 263.7 H187.0 Q191.0 263.7 191.0 267.7 V392 Z" style="fill:var(--bar)"/>
-<path data-at="1600" d="M203.3 392 V186.8 Q203.3 182.8 207.3 182.8 H221.3 Q225.3 182.8 225.3 186.8 V392 Z" style="fill:var(--bar)"/>
-<path data-at="1860" d="M237.6 392 V110.9 Q237.6 106.9 241.6 106.9 H255.6 Q259.6 106.9 259.6 110.9 V392 Z" style="fill:var(--bar)"/>
-<text x="248.6" y="428" text-anchor="middle" style="font-size:24px;fill:var(--second)">1885</text>
-<path data-at="2120" d="M271.9 392 V88.0 Q271.9 84.0 275.9 84.0 H289.9 Q293.9 84.0 293.9 88.0 V392 Z" style="fill:var(--emphasis)"/>
-<text data-at="2400" x="282.9" y="72.0" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--body)">114,932 cwt</text>
-<path data-at="2380" d="M306.1 392 V113.9 Q306.1 109.9 310.1 109.9 H324.1 Q328.1 109.9 328.1 113.9 V392 Z" style="fill:var(--bar)"/>
-<path data-at="2640" d="M340.4 392 V115.6 Q340.4 111.6 344.4 111.6 H358.4 Q362.4 111.6 362.4 115.6 V392 Z" style="fill:var(--bar)"/>
-<path data-at="2900" d="M374.7 392 V179.1 Q374.7 175.1 378.7 175.1 H392.7 Q396.7 175.1 396.7 179.1 V392 Z" style="fill:var(--bar)"/>
-<path data-at="3160" d="M409.0 392 V201.3 Q409.0 197.3 413.0 197.3 H427.0 Q431.0 197.3 431.0 201.3 V392 Z" style="fill:var(--bar)"/>
-<text x="420.0" y="428" text-anchor="middle" style="font-size:24px;fill:var(--second)">1890</text>
-<path data-at="3420" d="M443.3 392 V268.6 Q443.3 264.6 447.3 264.6 H461.3 Q465.3 264.6 465.3 268.6 V392 Z" style="fill:var(--bar)"/>
-<path data-at="3680" d="M477.6 392 V241.6 Q477.6 237.6 481.6 237.6 H495.6 Q499.6 237.6 499.6 241.6 V392 Z" style="fill:var(--bar)"/>
-<path data-at="3940" d="M511.9 392 V316.0 Q511.9 312.0 515.9 312.0 H529.9 Q533.9 312.0 533.9 316.0 V392 Z" style="fill:var(--bar)"/>
-<path data-at="4200" d="M546.1 392 V334.2 Q546.1 330.2 550.1 330.2 H564.1 Q568.1 330.2 568.1 334.2 V392 Z" style="fill:var(--bar)"/>
-<path data-at="4460" d="M580.4 392 V373.8 Q580.4 369.8 584.4 369.8 H598.4 Q602.4 369.8 602.4 373.8 V392 Z" style="fill:var(--bar)"/>
-<text x="591.4" y="428" text-anchor="middle" style="font-size:24px;fill:var(--second)">1895</text>
-<path data-at="4720" d="M614.7 392 V362.3 Q614.7 358.3 618.7 358.3 H632.7 Q636.7 358.3 636.7 362.3 V392 Z" style="fill:var(--bar)"/>
-<path data-at="4980" d="M649.0 392 V384.2 Q649.0 380.2 653.0 380.2 H667.0 Q671.0 380.2 671.0 384.2 V392 Z" style="fill:var(--bar)"/>
-<path data-at="5240" d="M683.3 392 V380.7 Q683.3 376.7 687.3 376.7 H701.3 Q705.3 376.7 705.3 380.7 V392 Z" style="fill:var(--bar)"/>
-<path data-at="5500" d="M717.6 392 V374.2 Q717.6 370.2 721.6 370.2 H735.6 Q739.6 370.2 739.6 374.2 V392 Z" style="fill:var(--bar)"/>
-<path data-at="5760" d="M751.9 392 V374.9 Q751.9 370.9 755.9 370.9 H769.9 Q773.9 370.9 773.9 374.9 V392 Z" style="fill:var(--bar)"/>
-<text x="762.9" y="428" text-anchor="middle" style="font-size:24px;fill:var(--second)">1900</text>
-<path d="M54 393 H780" style="stroke:var(--baseline);stroke-width:2"/>
-</svg>
-```
-:::
-::: {.side}
-[11 times]{.head}
-
-as much bark\
-in 1886\
-as in 1880
-
-[]{.gap}
-
-cwt landed\
-in Britain,\
-by year
-:::
-:::
-
-::: notes
-8. The first link in the chain, measured. Cinchona bark landed in Britain from Ceylon: 10,179 hundredweight in 1880, 114,932 in 1886, then down to under 10,000 by 1895 as the planters switched to tea. (A hundredweight is 112 lb, about 51 kg.) By 1885 nearly all of London's bark came from Ceylon. Source: the UK Annual Statements of Trade, read by machine and checked against Ceylon's own Blue Book export figures, which mostly agree (quinine_chain/quinine_chain_data.tsv, column uk_bark_from_ceylon_cwt; built from sri_lanka_history/spine/trade_articles/uk_reread/uk_series.tsv). SSHA 2026 deck, slide 17.
-:::
-
-## The price of quinine in Canada {#jim-quinine-price .visual .caption-below .motion label="Projects"}
-
-::: {.vis}
-```{=html}
-<svg class="chart-svg" viewBox="0 0 736 414" width="736" height="414" role="img" aria-label="Line chart, price per unit with 1880 as 100: cinchona bark in London fell to 20 by 1890; quinine imported into Canada fell to 12 by 1890 and stayed near 10.">
-<path d="M40 351 H568" style="stroke:var(--baseline);stroke-width:2"/>
-<text x="40.0" y="386" text-anchor="middle" style="font-size:24px;fill:var(--second)">1880</text>
-<text x="170.0" y="386" text-anchor="middle" style="font-size:24px;fill:var(--second)">1885</text>
-<text x="300.0" y="386" text-anchor="middle" style="font-size:24px;fill:var(--second)">1890</text>
-<text x="430.0" y="386" text-anchor="middle" style="font-size:24px;fill:var(--second)">1895</text>
-<text x="560.0" y="386" text-anchor="middle" style="font-size:24px;fill:var(--second)">1900</text>
-<path class="draw" pathLength="1" data-at="800" d="M40.0 80.0 L66.0 85.7 L92.0 108.1 L118.0 136.2 L144.0 189.9 M196.0 243.9 L222.0 261.7 L248.0 276.6 L274.0 286.3 L300.0 295.5 L326.0 307.3 L352.0 308.4 L378.0 314.1 L404.0 316.8 L430.0 317.6 L456.0 312.5 L482.0 289.2 L508.0 312.5 L534.0 311.9 L560.0 305.2" style="fill:none;stroke:var(--bar);stroke-width:4;stroke-linejoin:round;stroke-linecap:round"/>
-<path class="draw" pathLength="1" data-at="2800" d="M40.0 80.0 L66.0 102.1 L92.0 176.9 L118.0 176.1 L144.0 203.4 L170.0 251.4 L196.0 274.9 L222.0 293.0 L248.0 302.5 L274.0 316.2 L300.0 317.9 L326.0 322.2 L352.0 326.8 L378.0 328.4 L404.0 326.2 M456.0 321.6 L482.0 330.8 L508.0 328.1 L534.0 324.1" style="fill:none;stroke:var(--emphasis);stroke-width:5;stroke-linejoin:round;stroke-linecap:round"/>
-<circle cx="40.0" cy="80.0" r="6" style="fill:var(--body)"/>
-<text x="34.0" y="60.0" style="font-size:24px;fill:var(--second)">1880 price = 100</text>
-<text data-at="2300" x="576.0" y="301.2" style="font-size:24px;fill:var(--second)">Bark, London</text>
-<text data-at="4300" x="550.0" y="350.1" style="font-size:24px;font-weight:700;fill:var(--emphasis)">Quinine, Canada</text>
-</svg>
-```
-:::
-
-[By 1890, quinine cost an eighth of its 1880 price.]{.second}
-
-::: notes
-8–9. The other end of the chain. Price per unit, with 1880 as 100: the declared value of bark landed in London (grey) and the import value per ounce of quinine entering Canada (blue). Quinine fell from $2.86 an ounce in 1880 to $0.34 in 1890. Canada imported 11,296 ounces in 1880 and 98,892 in 1890, almost nine times as much, for about the same money (about $32,000 and $34,000). Gaps are years with no figure (bark 1885; Canada 1895 and 1900). Say it plainly: the Canadian figures are plain sums of machine-extracted rows from the Trade and Navigation returns and have not yet been checked against the pages; the British bark series agrees with Ceylon's own export figures. That is the honest status of a chart like this. Source: quinine_chain/quinine_chain_data.tsv (built by build_quinine_chain_chart.py from uk_trade_db). SSHA 2026 deck, slide 18.
+5–6. The second project starts from the first. The Colonial Office List gives the foundation: the officials, their posts and dates. From there, download every digitised source on the history of Ceylon. Then mine the text by snowballing: start from the names we already know, find them in the new texts, collect the places, commodities, people and organisations named alongside them, and search again with those. Finally, the Ceylon Blue Books, the colony's annual statistical returns: extract the key information, including exports by commodity and destination. The next slides show what came out: the trade, one journal's network, and two days of text mining. [Jim: add the size of the downloaded corpus if you want a number here.]
 :::
 
 ## {#jim-ceylon-trade .full-a}
@@ -286,7 +146,7 @@ by year
 :::
 
 ::: notes
-9–10. Say before it plays: "Ceylon's trade with every partner, 1913 to 1928: tea, rubber and coconut going out, rice coming in. Each dot is about a million rupees a year." A 49-second video. The figures are the Ceylon Blue Books' article-by-country ledgers, read by machine. Only the years whose extracted total is within about 15% of the total printed in the Blue Book's own Statistical View are shown (1913, 1915 and 1917–1928); 1907–1912, 1914 and 1916 are left out because the reader lost tea or most imports in those volumes. About 97% of value is mapped. A country is one point (the United States is drawn in Kansas), so this shows who traded with Ceylon, not the sea routes. America's rubber came from Ceylon; Ceylon's rice came from Burma. Source: ceylon/trade_video/build_ceylon_trade_video.py. SSHA 2026 deck, slide 19.
+6–7. Say before it plays: "Ceylon's trade with every partner, 1913 to 1928: tea, rubber and coconut going out, rice coming in. Each dot is about a million rupees a year." A 49-second video. The figures are the Ceylon Blue Books' article-by-country ledgers, read by machine. Only the years whose extracted total is within about 15% of the total printed in the Blue Book's own Statistical View are shown (1913, 1915 and 1917–1928); 1907–1912, 1914 and 1916 are left out because the reader lost tea or most imports in those volumes. About 97% of value is mapped. A country is one point (the United States is drawn in Kansas), so this shows who traded with Ceylon, not the sea routes. America's rubber came from Ceylon; Ceylon's rice came from Burma. Source: ceylon/trade_video/build_ceylon_trade_video.py. SSHA 2026 deck, slide 19.
 :::
 
 ## {#jim-botanists .full-a}
@@ -303,7 +163,7 @@ by year
 :::
 
 ::: notes
-10–11. The same sources read a different way. A 24-second animation from the SSHA deck: the network builds year by year, 1881 to 1944; let it run. The Tropical Agriculturist was a Colombo monthly, 1881 to the 1940s: we OCR'd 253 volumes, 63,680 pages, split into about 53,500 articles. Henry Trimen ran the botanic gardens at Peradeniya; Daniel Morris was at Kew and in the West Indies. Each grey dot is an article naming one of them; the lines run to the people, commodities and places those articles also name. About 1,250 articles: a source for ecological imperialism and for the people involved in it, well beyond the trade statistics. Status: built from an earlier entity-extraction run over the journal's index, not checked article by article. Source: Ceylon graph, journal index; SSHA 2026 deck, slide 22.
+7–8. The same sources read a different way. A 24-second animation from the SSHA deck: the network builds year by year, 1881 to 1944; let it run. The Tropical Agriculturist was a Colombo monthly, 1881 to the 1940s: we OCR'd 253 volumes, 63,680 pages, split into about 53,500 articles. Henry Trimen ran the botanic gardens at Peradeniya; Daniel Morris was at Kew and in the West Indies. Each grey dot is an article naming one of them; the lines run to the people, commodities and places those articles also name. About 1,250 articles: a source for ecological imperialism and for the people involved in it, well beyond the trade statistics. Status: built from an earlier entity-extraction run over the journal's index, not checked article by article. Source: Ceylon graph, journal index; SSHA 2026 deck, slide 22.
 :::
 
 ## {#jim-ceylon-graph .full-a}
@@ -313,7 +173,7 @@ by year
 :::
 
 ::: notes
-11. Two days of text mining, 18 and 19 November 2026, drawn as a graph. Each dot is a person named under an institution (a society, firm, court, newspaper or office), grouped by place; orange is Ceylonese, blue is British or European. A line is the same person under two institutions, about 380 so far. Colombo alone: about 730 people in 195 bodies. The Low-Country Products Association: 43 officers, all but one Ceylonese. The cacao dealers in Kandy: 45 names. The planting districts in 1890 and 1920, and the botanic gardens. Status: these people are not yet merged across sources or tied to identifiers; that is the next step, and then we meet the roughly 1,150 Ceylonese already in Wikidata. For this room: it is a first pass, drawn so we can see where to check. SSHA 2026 deck, slide 25.
+8. Two days of text mining, 18 and 19 November 2026, drawn as a graph. Each dot is a person named under an institution (a society, firm, court, newspaper or office), grouped by place; orange is Ceylonese, blue is British or European. A line is the same person under two institutions, about 380 so far. Colombo alone: about 730 people in 195 bodies. The Low-Country Products Association: 43 officers, all but one Ceylonese. The cacao dealers in Kandy: 45 names. The planting districts in 1890 and 1920, and the botanic gardens. Status: these people are not yet merged across sources or tied to identifiers; that is the next step, and then we meet the roughly 1,150 Ceylonese already in Wikidata. For this room: it is a first pass, drawn so we can see where to check. SSHA 2026 deck, slide 25.
 :::
 
 ## The same methods, for world trade {#jim-open-empire .big-numbers label="Projects"}
@@ -329,7 +189,7 @@ by year
 :::
 
 ::: notes
-11–12. Ceylon was the pilot. Open Empire (jimclifford.ca/spark-drive-archive, CC0) takes the same methods to global questions. Four pieces, each built to be reused. (1) A vocabulary of commodities: 9 sectors, 44 groups, 185 substance groups, 2,599 concepts, published as linked open data (SKOS) and tied to Wikidata where a match fits. (2) The National Archives' CUST 4 import ledgers, Britain's imports by country and commodity: 286,634 ledger lines from 125 parts so far, read from page images by Gemini (the slide after the map shows how well). (3) A gazetteer of 3,682 ports named in seven sources, 2,946 with a known position, linked to Wikidata. (4) Ship entries read by machine from 31 annual volumes of Lloyd's Register and the shipowners' register, 1830 to 1900: 429,325 rows (394,216 from the 1830–1900 volumes, 35,109 from 1889–90), not yet checked or de-duplicated; the same ship appears in many years. These are the lists we mine sources like The Tropical Agriculturist with: commodity names, ports and ships are how a planter's letter or a shipping column joins the trade figures. Counts from the published site (version 7.1, 7 December 2026); the local build is a little ahead (about 3,900 ports). [Jim: check the "LOD for all ships" wording; the ship rows are extracted tables, not yet published as linked data.]
+8–9. Ceylon was the pilot. Open Empire (jimclifford.ca/spark-drive-archive, CC0) takes the same methods to global questions. Four pieces, each built to be reused. (1) A vocabulary of commodities: 9 sectors, 44 groups, 185 substance groups, 2,599 concepts, published as linked open data (SKOS) and tied to Wikidata where a match fits. (2) The National Archives' CUST 4 import ledgers, Britain's imports by country and commodity: 286,634 ledger lines from 125 parts so far, read from page images by Gemini (the slide after the map shows how well). (3) A gazetteer of 3,682 ports named in seven sources, 2,946 with a known position, linked to Wikidata. (4) Ship entries read by machine from 31 annual volumes of Lloyd's Register and the shipowners' register, 1830 to 1900: 429,325 rows (394,216 from the 1830–1900 volumes, 35,109 from 1889–90), not yet checked or de-duplicated; the same ship appears in many years. These are the lists we mine sources like The Tropical Agriculturist with: commodity names, ports and ships are how a planter's letter or a shipping column joins the trade figures. Counts from the published site (version 7.1, 7 December 2026); the local build is a little ahead (about 3,900 ports). [Jim: check the "LOD for all ships" wording; the ship rows are extracted tables, not yet published as linked data.]
 :::
 
 ## A century of customs ledgers {#jim-ledger-years .visual .motion label="Projects"}
@@ -514,7 +374,7 @@ December
 :::
 
 ::: notes
-12. How the scale changed, on one source. CUST 4 is the National Archives' ledgers of Britain's imports, country by country, every year from 1809 to 1899 (1813 does not survive). Top row: what paid research assistants transcribed by hand: the lines for British North America only, 43 years from 1809 to 1852, 9,765 rows. Middle row: what Gemini has read from the page images since early December, every origin and every line, 30 complete years spread across the whole century; one mark per year read in full. The marks deliberately have no height: this slide is about which years we have, not how much was traded, so nothing on it should be read as trade rising or falling. Four more years are only partly read so far (1841, 1847, 1867, 1887: some of their image files are not yet transcribed, so whole countries are missing), and they are drawn as not yet done. About 295,000 lines in the current build, partial years included (286,634 on the published site). Dashed outlines: the other 60 surviving years, the four partial ones included (90 survive; 1813 does not), which we expect to have read by the end of December 2026, so the whole century, every year. Say it as a plan, not a result. Bottom: linking down to ports is where the work is now. 1899 is the first year joined to the ports a shipping guide names; the next slide shows it for wheat. The other years use different headings and need their own crosswalk. Sources: spark-drive-archive, human_trade/layer1_human (series KEW_CUST 4) and layer2_llm/cust4/CUST4_INGEST_REPORT.md.
+9–10. How the scale changed, on one source. CUST 4 is the National Archives' ledgers of Britain's imports, country by country, every year from 1809 to 1899 (1813 does not survive). Top row: what paid research assistants transcribed by hand: the lines for British North America only, 43 years from 1809 to 1852, 9,765 rows. Middle row: what Gemini has read from the page images since early December, every origin and every line, 30 complete years spread across the whole century; one mark per year read in full. The marks deliberately have no height: this slide is about which years we have, not how much was traded, so nothing on it should be read as trade rising or falling. Four more years are only partly read so far (1841, 1847, 1867, 1887: some of their image files are not yet transcribed, so whole countries are missing), and they are drawn as not yet done. About 295,000 lines in the current build, partial years included (286,634 on the published site). Dashed outlines: the other 60 surviving years, the four partial ones included (90 survive; 1813 does not), which we expect to have read by the end of December 2026, so the whole century, every year. Say it as a plan, not a result. Bottom: linking down to ports is where the work is now. 1899 is the first year joined to the ports a shipping guide names; the next slide shows it for wheat. The other years use different headings and need their own crosswalk. Sources: spark-drive-archive, human_trade/layer1_human (series KEW_CUST 4) and layer2_llm/cust4/CUST4_INGEST_REPORT.md.
 :::
 
 ## Wheat in 1899: countries and ports {#jim-wheat-ports .visual .motion label="Projects"}
@@ -545,10 +405,10 @@ or other grain
 :::
 
 ::: notes
-12–13. Two of those pieces joined on a map. The 1899 customs ledger (CUST 4) says where Britain's wheat came from, country by country, with a declared value: £22.3 million from 26 origins. It never names a port. The nine origins drawn each sent 1% or more, together 97% of the value; the line's width grows with the value (square-root scale). The Atlantic ports of the United States sent £9.7 million, 44%; Argentina £3.6 million; Canada's Atlantic ports £1.8 million. Then each origin fans out to its ports. These come from a different book: Urquhart's Dues and Charges on Shipping (1910), which lists the goods each port exports. Because both sources use the one commodity vocabulary and the one port gazetteer, the join is a lookup. A filled dot is a port whose list names wheat (29 drawn); a hollow dot names other goods of the same group: grain, breadstuffs, flour, maize or another cereal (49 drawn). Say the limit plainly: this is evidence of capacity, not a record of shipment. The guide was printed eleven years after the ledger and gives no quantities, so the map narrows "which ports?" to the ports that handled grain; it does not show that a given port sent Britain's wheat in 1899. Each station sits at the mean position of its ports, and the lines are not sea routes. 81 ports are listed for these nine origins; 78 have a printed position and are drawn. For this room: Saskatchewan's wheat left by Montreal and Quebec, and the ledger records it as "Canada: Ports on the Atlantic". Source: spark-drive-archive, layer2_llm/urquhart_1910/cust4_1899_flows.tsv and cust4_1899_supplying_ports.tsv (CUST4_1899_PORTS_REPORT.md); drawn by scripts/build_trade_ports_map.py.
+10–11. Two of those pieces joined on a map. The 1899 customs ledger (CUST 4) says where Britain's wheat came from, country by country, with a declared value: £22.3 million from 26 origins. It never names a port. The nine origins drawn each sent 1% or more, together 97% of the value; the line's width grows with the value (square-root scale). The Atlantic ports of the United States sent £9.7 million, 44%; Argentina £3.6 million; Canada's Atlantic ports £1.8 million. Then each origin fans out to its ports. These come from a different book: Urquhart's Dues and Charges on Shipping (1910), which lists the goods each port exports. Because both sources use the one commodity vocabulary and the one port gazetteer, the join is a lookup. A filled dot is a port whose list names wheat (29 drawn); a hollow dot names other goods of the same group: grain, breadstuffs, flour, maize or another cereal (49 drawn). Say the limit plainly: this is evidence of capacity, not a record of shipment. The guide was printed eleven years after the ledger and gives no quantities, so the map narrows "which ports?" to the ports that handled grain; it does not show that a given port sent Britain's wheat in 1899. Each station sits at the mean position of its ports, and the lines are not sea routes. 81 ports are listed for these nine origins; 78 have a printed position and are drawn. For this room: Saskatchewan's wheat left by Montreal and Quebec, and the ledger records it as "Canada: Ports on the Atlantic". Source: spark-drive-archive, layer2_llm/urquhart_1910/cust4_1899_flows.tsv and cust4_1899_supplying_ports.tsv (CUST4_1899_PORTS_REPORT.md); drawn by scripts/build_trade_ports_map.py.
 :::
 
-## Machine and hand reading compared {#jim-cust4 .chart label="Projects"}
+## Machine and hand reading compared {#jim-cust4 .chart label="Checking"}
 
 ::: {.vis-row}
 ::: {.bars}
@@ -566,7 +426,7 @@ share misread
 :::
 
 ::: notes
-13–14. This is the test this room will ask for. The same 4,104 figures from the CUST 4 ledgers (British North America, 1809–1852), read twice: once by paid research assistants, by hand; once by Gemini from the page images. 94.8% were read alike. Where they differed, the disagreement was decided by evidence neither reader produced: the ledger's own sums on the line, or the official duty rate per unit. Gemini misread 17 figures (0.41%, 95% interval 0.26–0.66%); the hand transcription misread 24 (0.58%, 0.39–0.87%). The difference is not significant: the machine's error rate is at most 1.31 times the hand's (95%). Caveat to say out loud: 154 disagreements (3.75%) no check can decide yet; counted against each reader in turn, the rates are 4.2% and 4.3%. Every disagreement is listed for checking on the page image. So "about 99% accurate" is fair for the decided cases (99.6% not found misread), with that caveat. Source: spark-drive-archive, layer2_llm/cust4/CUST4_TWO_READINGS_REPORT.md.
+11–12. This is the test this room will ask for. The same 4,104 figures from the CUST 4 ledgers (British North America, 1809–1852), read twice: once by paid research assistants, by hand; once by Gemini from the page images. 94.8% were read alike. Where they differed, the disagreement was decided by evidence neither reader produced: the ledger's own sums on the line, or the official duty rate per unit. Gemini misread 17 figures (0.41%, 95% interval 0.26–0.66%); the hand transcription misread 24 (0.58%, 0.39–0.87%). The difference is not significant: the machine's error rate is at most 1.31 times the hand's (95%). Caveat to say out loud: 154 disagreements (3.75%) no check can decide yet; counted against each reader in turn, the rates are 4.2% and 4.3%. Every disagreement is listed for checking on the page image. So "about 99% accurate" is fair for the decided cases (99.6% not found misread), with that caveat. Source: spark-drive-archive, layer2_llm/cust4/CUST4_TWO_READINGS_REPORT.md.
 :::
 
 ## More history, or better history? {#jim-fork-again .fork label="Standards"}
@@ -596,7 +456,7 @@ Better
 :::
 
 ::: notes
-14–15. The fork from the start, with what I'd now put on the "better" side. None of these is new to experimental science: provenance, sampling, calibration, who made the call, reproducibility. What is new is that history needs them now, because the writing no longer costs anything. Imperial Careers tries to sit on this side: every merge of two records keeps its reason; person links cover 1,066 of 27,526 Colonial Office people (3.9%), and we say so; when the atlas put an official in the wrong Victoria, the fix went back into the pipeline and the affected records were rebuilt and checked.
+12–13. The fork from the start, with what I'd now put on the "better" side. None of these is new to experimental science: provenance, sampling, calibration, who made the call, reproducibility. What is new is that history needs them now, because the writing no longer costs anything. Imperial Careers tries to sit on this side: every merge of two records keeps its reason; person links cover 1,066 of 27,526 Colonial Office people (3.9%), and we say so; when the atlas put an official in the wrong Victoria, the fix went back into the pipeline and the affected records were rebuilt and checked.
 :::
 
 ## {#jim-question .statement label="Standards"}
@@ -606,7 +466,7 @@ reward the checking,\
 when the writing is free?
 
 ::: notes
-15–16. The question I haven't settled as an editor, and I'd like to hear how your fields handle it. Referees still read every page and check every source, and that time has not got cheaper. Then go to questions.
+13–14. The question I haven't settled as an editor, and I'd like to hear how your fields handle it. Referees still read every page and check every source, and that time has not got cheaper. Then go to questions.
 :::
 
 ## {#jim-closing .closing}
@@ -648,5 +508,5 @@ jimclifford.ca/cls_presentation
 :::
 
 ::: notes
-16. Take questions. Jacob should supply his own link (the style-guide demo used EarlyModernNER as a placeholder).
+14. Take questions. Jacob should supply his own link (the style-guide demo used EarlyModernNER as a placeholder).
 :::

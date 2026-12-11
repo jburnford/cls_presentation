@@ -531,7 +531,7 @@ written first</p>
 </div>
 </div>
 <aside class="notes">
-<p>6–7. Animated, about 8 seconds. Most of you would put this in a relational database, so start there: the quinine chain as four tables, with real 1886 rows. uk_imports is the UK Annual Statement of trade (114,932 cwt of cinchona bark from Ceylon that year). london_sales is The Tropical Agriculturist on the London bark sales, where Howards &amp; Sons were the principal buyer. canada_imports is the Canadian Tables of Trade and Navigation: 18,661 oz of “Quinine, sulphate of, in powder” from Great Britain in the year to 30 June 1886.</p>
+<p>6–7. Animated, about 8 seconds. One example from my own work, used on this slide and the next: cinchona bark, the raw material of quinine (the malaria drug), grown on Ceylon’s estates, sold in London, made into quinine by Howards &amp; Sons, and imported into Canada. No single source records that line; it appears only when several are joined. Most of you would put this in a relational database, so start there: the chain as four tables, with real 1886 rows. uk_imports is the UK Annual Statement of trade (114,932 cwt of cinchona bark from Ceylon that year); that is our cleaned table, since the printed Statements call it “Bark, Peruvian”, which would not have matched either. london_sales is The Tropical Agriculturist on the London bark sales, where Howards &amp; Sons were the principal buyer. canada_imports is the Canadian Tables of Trade and Navigation: 18,661 oz of “Quinine, sulphate of, in powder” from Great Britain in the year to 30 June 1886.</p>
 <p>Three costs, in the order they appear. Schema first: Howards &amp; Sons is a firm, and none of the trade tables has a place for one, so before you can store what you just read you design a new table and a column to join it on. Exact names: joins match text, and the Canadian clerks wrote “Quinine, sulphate of, in powder”, so it never meets “Quinine”; “Great Britain” never meets “London” either, and “London” in the Canadian tables can mean London, Ontario. Fixed joins: the question “where did Canada’s quinine come from?” is three joins written before the query runs, and every new source adds a table and a join.</p>
 <p>To be fair to SQL: a careful designer adds lookup tables with shared identifiers and writes a recursive query. That works, and it is most of the way to building a graph inside the database. Next: the same facts as a graph.</p>
 <p>Sources: sri_lanka_history/spine/trade_articles/uk_reread/uk_series.tsv (cinchona bark, 1886); uk_trade_db/exports/canada_imports_article_country_year.csv (1886, “Quinine, sulphate of, in powder”, Great Britain).</p>
@@ -549,58 +549,66 @@ written first</p>
 </section>
 <section id="jim-kg" class="slide level2 visual motion" data-label="Knowledge graphs">
 <h2>How a knowledge graph grows</h2>
-<style>#jim-kg .vis { background: none; overflow: visible; } #jim-kg .side { gap: 48px; width: 210px; } #jim-kg .side > div { display: flex; flex-direction: column; gap: 24px; }</style>
+<style>
+#jim-kg .vis { background: none; overflow: visible; width: 1024px; height: 450px; display: flex; flex-direction: column; justify-content: space-between; }
+#jim-kg .kg-answers { display: flex; gap: 48px; }
+#jim-kg .kg-answers > div { width: 309px; white-space: nowrap; display: flex; flex-direction: column; gap: 12px; }
+#jim-kg .kg-answers b { font-size: 30px; color: var(--emphasis); }
+#jim-kg .kg-answers span { font-size: 24px; color: var(--second); }
+</style>
 <div class="vis-row">
 <div class="vis">
-<svg class="kg-grow" viewbox="0 0 800 450" width="800" height="450" role="img" aria-label="A knowledge graph growing one source at a time. Ceylon Blue Books: Ceylon exported cinchona bark. UK trade tables: the bark landed in London. The Tropical Agriculturist: London sales sold it to Howards and Sons, a firm, which made quinine. Canadian trade tables: quinine imported into Canada. Ceylon, London and Canada carry Wikidata identifiers Q918153, Q84 and Q16. The path from Ceylon to Canada is then traced, five links across four sources.">
-<path class="draw" pathlength="1" data-at="12600" d="M60 95 L330 95 L640 95 L640 315 L330 315 L60 315" style="fill:none;stroke:var(--hl-main);stroke-width:16;stroke-linecap:round;stroke-linejoin:round"></path>
-<g data-at="400"><circle cx="60" cy="95" r="13" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"></circle><text x="60" y="60" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--title)">Ceylon</text></g>
-<path class="draw" pathlength="1" data-at="1300" d="M76 95 H314" style="fill:none;stroke:var(--line-b);stroke-width:3"></path>
-<g data-at="1600"><text x="195.0" y="81" text-anchor="middle" style="font-size:24px;fill:var(--body)">exported</text><text x="195.0" y="129" text-anchor="middle" style="font-size:22px;fill:var(--second)">Blue Books</text></g>
-<g data-at="2000"><rect x="318" y="83" width="24" height="24" rx="3" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"></rect><text x="330" y="60" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--title)">Cinchona bark</text></g>
-<path class="draw" pathlength="1" data-at="2800" d="M346 95 H624" style="fill:none;stroke:var(--line-b);stroke-width:3"></path>
-<g data-at="3100"><text x="485.0" y="81" text-anchor="middle" style="font-size:24px;fill:var(--body)">landed in</text><text x="485.0" y="129" text-anchor="middle" style="font-size:22px;fill:var(--second)">UK trade tables</text></g>
-<g data-at="3500"><circle cx="640" cy="95" r="13" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"></circle><text x="640" y="60" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--title)">London</text></g>
-<path class="draw" pathlength="1" data-at="4300" d="M640 111 V297" style="fill:none;stroke:var(--line-b);stroke-width:3"></path>
-<g data-at="4600"><text x="622" y="199.0" text-anchor="end" style="font-size:24px;fill:var(--body)">sold to</text><text x="622" y="227.0" text-anchor="end" style="font-size:22px;fill:var(--second)">Tropical Agriculturist</text></g>
-<g data-at="5000"><path d="M640 300 L655 315 L640 330 L625 315 Z" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"></path><text x="640" y="359" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--title)">Howards &amp; Sons</text></g>
-<path class="draw" pathlength="1" data-at="5800" d="M624 315 H346" style="fill:none;stroke:var(--line-b);stroke-width:3"></path>
-<g data-at="6100"><text x="485.0" y="273" text-anchor="middle" style="font-size:24px;fill:var(--body)">made</text><text x="485.0" y="301" text-anchor="middle" style="font-size:22px;fill:var(--second)">Tropical Agriculturist</text></g>
-<g data-at="6500"><rect x="318" y="303" width="24" height="24" rx="3" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"></rect><text x="330" y="359" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--title)">Quinine</text></g>
-<path class="draw" pathlength="1" data-at="7300" d="M314 315 H76" style="fill:none;stroke:var(--line-b);stroke-width:3"></path>
-<g data-at="7600"><text x="195.0" y="273" text-anchor="middle" style="font-size:24px;fill:var(--body)">imported into</text><text x="195.0" y="301" text-anchor="middle" style="font-size:22px;fill:var(--second)">Canadian trade tables</text></g>
-<g data-at="8000"><circle cx="60" cy="315" r="13" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"></circle><text x="60" y="359" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--title)">Canada</text></g>
-<g data-at="10600">
-<text x="60" y="135" text-anchor="middle" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">Q918153</text>
-<text x="664" y="103" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">Q84</text>
-<text x="60" y="387" text-anchor="middle" style="font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">Q16</text>
-</g>
+<svg class="kg-grow" viewbox="0 0 1024 335" width="1024" height="335" overflow="visible" role="img" aria-label="A knowledge graph centred on the firm Howards and Sons. It starts as one chain: Ceylon to cinchona bark, bought by Howards and Sons, who made quinine, imported into Canada. Then it widens into a web: bark also came from Madras, Java, Colombia and Peru; the firm had works at Stratford and a partner, John Eliot Howard, who analysed bark for the Royal Botanic Gardens at Peradeniya; dashed links mark other markets for quinine, not yet linked. Ceylon, Canada, Peradeniya and John Eliot Howard carry Wikidata identifiers Q918153, Q16, Q3119056 and Q3181423, and the path from Ceylon to Canada is traced.">
+<path class="draw" pathlength="1" data-at="11800" d="M130 22 L330 85 L512 170 L694 85 L930 85" style="fill:none;stroke:var(--hl-main);stroke-width:16;stroke-linecap:round;stroke-linejoin:round"></path>
+<path class="draw" pathlength="1" data-at="800" d="M144.3 26.5 L314.7 80.2" style="fill:none;stroke:var(--line-b);stroke-width:3"></path>
+<path class="draw" pathlength="1" data-at="1800" d="M344.5 91.8 L493.0 161.1" style="fill:none;stroke:var(--line-b);stroke-width:3"></path>
+<path class="draw" pathlength="1" data-at="3000" d="M531.0 161.1 L679.5 91.8" style="fill:none;stroke:var(--line-b);stroke-width:3"></path>
+<path class="draw" pathlength="1" data-at="4200" d="M710.0 85.0 L915.0 85.0" style="fill:none;stroke:var(--line-b);stroke-width:3"></path>
+<path class="draw" pathlength="1" data-at="5800" d="M145.0 76.7 L314.0 84.3" style="fill:none;stroke:var(--line-b);stroke-width:3"></path>
+<path class="draw" pathlength="1" data-at="6250" d="M144.6 126.7 L314.4 88.5" style="fill:none;stroke:var(--line-b);stroke-width:3"></path>
+<path class="draw" pathlength="1" data-at="6700" d="M143.4 177.3 L315.7 92.1" style="fill:none;stroke:var(--line-b);stroke-width:3"></path>
+<path class="draw" pathlength="1" data-at="7150" d="M141.9 228.9 L317.3 94.7" style="fill:none;stroke:var(--line-b);stroke-width:3"></path>
+<path class="draw" pathlength="1" data-at="8000" d="M531.0 179.0 L710.4 263.6" style="fill:none;stroke:var(--line-b);stroke-width:3"></path>
+<path class="draw" pathlength="1" data-at="8900" d="M493.9 180.6 L343.0 268.5" style="fill:none;stroke:var(--line-b);stroke-width:3"></path>
+<path class="draw" pathlength="1" data-at="9800" d="M315.1 277.5 L144.9 294.5" style="fill:none;stroke:var(--line-b);stroke-width:3"></path>
+<g data-at="300"><circle cx="130" cy="22" r="12" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"></circle><text x="110" y="30" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Ceylon</text></g>
+<g data-at="1200"><rect x="318" y="73" width="24" height="24" rx="3" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"></rect><text x="330" y="52" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Cinchona bark</text></g>
+<g data-at="2400"><path d="M512 152 L530 170 L512 188 L494 170 Z" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"></path><text x="512" y="222" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Howards &amp; Sons</text></g>
+<g data-at="3600"><rect x="682" y="73" width="24" height="24" rx="3" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"></rect><text x="694" y="52" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Quinine</text></g>
+<g data-at="4800"><circle cx="930" cy="85" r="12" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"></circle><text x="930" y="52" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Canada</text></g>
+<g data-at="6050"><circle cx="130" cy="76" r="12" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"></circle><text x="110" y="84" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Madras</text></g>
+<g data-at="6500"><circle cx="130" cy="130" r="12" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"></circle><text x="110" y="138" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Java</text></g>
+<g data-at="6950"><circle cx="130" cy="184" r="12" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"></circle><text x="110" y="192" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Colombia</text></g>
+<g data-at="7400"><circle cx="130" cy="238" r="12" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"></circle><text x="110" y="246" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Peru</text></g>
+<g data-at="8400"><circle cx="724" cy="270" r="12" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"></circle><text x="724" y="312" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Stratford</text></g>
+<g data-at="9300"><circle cx="330" cy="276" r="12" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"></circle><circle cx="330" cy="276" r="4.5" style="fill:var(--emphasis)"></circle><text x="330" y="318" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">John Eliot Howard</text></g>
+<g data-at="10100"><circle cx="130" cy="296" r="12" style="fill:var(--bg);stroke:var(--emphasis);stroke-width:3"></circle><text x="112" y="304" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:24px;font-weight:700;fill:var(--title)">Peradeniya</text></g>
+<g data-at="2000"><text x="398" y="112" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:22px;fill:var(--body)">bought</text></g>
+<g data-at="3200"><text x="626" y="112" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:22px;fill:var(--body)">made</text></g>
+<g data-at="4400"><text x="812" y="74" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:22px;fill:var(--body)">imported into</text></g>
+<g data-at="7600"><text x="262" y="172" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:22px;fill:var(--body)">exported</text></g>
+<g data-at="8200"><text x="626" y="214" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:22px;fill:var(--body)">works at</text></g>
+<g data-at="9100"><text x="398" y="214" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:22px;fill:var(--body)">partner</text></g>
+<g data-at="10000"><text x="205" y="270" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:22px;fill:var(--body)">analysed bark for</text></g>
+<g data-at="10500">
+<path d="M707.6 93.4 L800.0 150.0" style="fill:none;stroke:var(--line-b);stroke-width:3;stroke-dasharray:6 7"></path>
+<path d="M703.9 97.6 L780.0 195.0" style="fill:none;stroke:var(--line-b);stroke-width:3;stroke-dasharray:6 7"></path>
+<text x="812" y="168" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:22px;fill:var(--second)">other markets,</text><text x="812" y="194" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-size:22px;fill:var(--second)">not yet linked</text></g>
+<g data-at="11000"><text x="110" y="56" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">Q918153</text><text x="930" y="124" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">Q16</text><text x="112" y="330" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">Q3119056</text><text x="446" y="318" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;font-family:Atkinson Hyperlegible Mono, monospace;font-size:22px;fill:var(--second)">Q3181423</text></g>
 </svg>
-</div>
-<div class="side">
-<div class="rise" data-at="7200">
-<p><span class="head">New kinds</span></p>
-<p>added as<br>
-you read</p>
-</div>
-<div class="rise" data-at="10600">
-<p><span class="head">Shared IDs</span></p>
-<p>join four<br>
-sources</p>
-</div>
-<div class="rise" data-at="12600">
-<p><span class="head">Hop by hop</span></p>
-<p>links followed<br>
-to any depth</p>
+<div class="kg-answers">
+<div class="rise" data-at="8400"><b>New kinds</b><span>added as you read</span></div>
+<div class="rise" data-at="11000"><b>Shared IDs</b><span>join the sources</span></div>
+<div class="rise" data-at="11800"><b>Hop by hop</b><span>four links, Ceylon to Canada</span></div>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>7–8. Animated, about 14 seconds. Let it build while you talk. A knowledge graph stores the same facts as things (nodes) and named links between them. This one is the quinine chain from the end of my talk, built the way we actually built it: one source at a time. The Ceylon Blue Books say Ceylon exported cinchona bark; the UK trade tables say the bark landed in London; The Tropical Agriculturist says Howards &amp; Sons were the principal buyer at the London sales and made quinine; the Canadian trade tables record quinine imported into Canada.</p>
-<p>The answers to the three costs on the last slide, in the order they appear. New kinds: Howards &amp; Sons is a firm, a kind of thing the trade tables never had; in a graph you add it as you read, with no tables to redesign. Shared IDs: Ceylon, London and Canada carry Wikidata identifiers (British Ceylon Q918153, London Q84, Canada Q16), so four sources that were never designed to fit together join on them, and London, England (Q84) is never confused with London, Ontario (Q92561), which the Canadian trade tables also name. Hop by hop: the question “where did Canada’s quinine come from?” is a path of five links; in a graph you follow it, to any depth, instead of writing five joins in advance.</p>
+<p>7–8. Animated, about 14 seconds. Let it build while you talk. A knowledge graph stores the same facts as things (nodes) and named links between them. It starts as the chain from the last slide: Ceylon exported cinchona bark, Howards &amp; Sons bought it at the London sales and made quinine, and quinine was imported into Canada. Then it widens, because the chain was never the whole story. The UK trade tables record bark arriving from many places: Ceylon, but also Madras, Java, Colombia and Peru (in 1882 Colombia sent more than Ceylon). The London Gazette adds the firm’s works at Stratford. John Eliot Howard, a partner and the leading quinologist of his day, analysed bark sent from Ceylon’s government gardens: in 1881 The Tropical Agriculturist printed his analysis of bark from Hakgala, one of the gardens run from Peradeniya, and in 1884 it reported him disputing how Henry Trimen, Peradeniya’s director, named Ceylon’s Cinchona Ledgeriana. So the firm in the middle also reaches back into the botany. Canada was one market among many; the dashed links are markets we haven’t linked yet. Howards &amp; Sons sits in the middle because that is where the links meet.</p>
+<p>The answers to the three costs on the last slide. New kinds: a works, a person and a botanic garden are kinds of thing the trade tables never had; in a graph you add them as you read, with no tables to redesign. Shared IDs: Ceylon (British Ceylon, Q918153), Canada (Q16), the Royal Botanic Gardens, Peradeniya (Q3119056) and John Eliot Howard (Q3181423) carry Wikidata identifiers, so sources that were never designed to fit together join on them, whatever each one calls the place. Hop by hop: “where did Canada’s quinine come from?” is a path of four links, Ceylon to Canada; in a graph you follow it, to any depth, instead of writing the joins in advance. Ask the same graph a different question, such as “what else did Ceylon’s bark become?”, and you follow different links, with no new tables.</p>
 <p>The gain is in what is easy to model and to ask, not in what is possible. For this room: your publications already work this way, with DOIs and ORCIDs as shared identifiers.</p>
 <p>Then: Jessica built a 406,697-node graph from a spreadsheet she didn’t know was a knowledge graph; Jacob built one of 218,000 nodes from two million printed pages, and he will show what a graph adds to AI search (GraphRAG). Hand over to Jessica.</p>
-<p>Sources: the quinine chain (SSHA 2026 deck, slides 16–18); Wikidata identifiers as linked in the project data (spark-drive-archive layer2_llm/cust4/cust4_origins.tsv for Ceylon and Canada; ports/port_gazetteer.tsv for London and London, Ontario).</p>
+<p>Sources: UK Annual Statements of trade, “Bark, Peruvian” imports by country (uk_trade_db/exports/_country_year_final.csv; Ceylon series in sri_lanka_history/spine/trade_articles/uk_reread/uk_series.tsv); The Tropical Agriculturist on the London bark sales; London Gazette notices for Howards and Sons at Stratford (6 November 1866; 27 October 1893) and (ceylon/quinine_chain/london_gazette_quinine.csv); The Tropical Agriculturist, July 1881 (Howard’s analysis of Hakgala bark) and May 1884 (his dispute with Trimen), from ceylon/ner_test/gardens_people.tsv; Wikidata Q3181423 and Q3119056, found with the Wikidata MCP search. [Jim: confirm the partnership; Wikidata doesn’t state it, and the Gazette extract doesn’t name him.] Canadian Tables of Trade and Navigation (uk_trade_db/exports/canada_imports_article_country_year.csv). Wikidata identifiers as linked in spark-drive-archive layer2_llm/cust4/cust4_origins.tsv. The dashed “other markets” are deliberately unnamed: we have no destination data for British quinine yet.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1849,46 +1857,31 @@ for what we do with the results.</p>
 <section id="jim-close-divider" class="slide level2 divider" data-label="Section 4 of 4">
 <h2>Better, not more</h2>
 <p>Jim Clifford, Professor of History</p>
+<style>#jim-close-divider .divider-quote { margin-top: 48px; } #jim-close-divider .divider-quote blockquote { margin: 0; }</style>
+<div class="divider-quote">
+<blockquote>
+<p>“The analytical work migrated<br>
+from programming to history.”</p>
+<p><span class="second">Jessica Jack, What Became Possible, 2026</span></p>
+</blockquote>
+</div>
 <div class="route">
 <p>In this section:</p>
 <div class="stop">
 <p>Judgement</p>
 </div>
 <div class="stop">
-<p>Checking</p>
+<p>Projects</p>
 </div>
 <div class="stop">
-<p>Projects</p>
+<p>Checking</p>
 </div>
 <div class="stop">
 <p>Standards</p>
 </div>
 </div>
 <aside class="notes">
-<ol start="0" type="1">
-<li>Back to the question from the start: what should the speed buy? Four parts: where the judgement now sits, how we check, two projects (Imperial Careers, then Ceylon and the global trade archive), and what a journal should ask for. This section runs about 16 minutes.</li>
-</ol>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="jim-migrated" class="slide level2 statement" data-label="Judgement">
-<h2></h2>
-<blockquote>
-<p>“The analytical work migrated<br>
-from programming to history.”</p>
-<p><span class="second">Jessica Jack, What Became Possible, Working Papers in Critical Search 003, 2026</span></p>
-</blockquote>
-<aside class="notes">
-<p>0–1. Two talks, one result. Jessica’s pipeline and Jacob’s both end at a person reading sources and deciding what they show. The agent writes the code; what’s left is the part that was always the discipline. For this room: the same is true at a beamline. Software runs the analysis, and someone still decides what the data can support. Source: Jessica Jack, “What Became Possible”, Working Papers in Critical Search 003 (2026), doi:10.5281/zenodo.20706174.</p>
+<p>0–1. Back to the question from the start: what should the speed buy? Start with Jessica’s line, because it is where the rest of this section sits. Two talks, one result: Jessica’s pipeline and Jacob’s both end at a person reading sources and deciding what they show. The agent writes the code; what’s left is the part that was always the discipline. For this room: the same is true at a beamline. Software runs the analysis, and someone still decides what the data can support. Then four parts: where the judgement sits, two projects (Imperial Careers, then Ceylon and the global trade archive), how we check, and what a journal should ask for. This section runs about 14 minutes. Source: Jessica Jack, “What Became Possible”, Working Papers in Critical Search 003 (2026), doi:10.5281/zenodo.20706174.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1908,7 +1901,7 @@ who has read everything,<br>
 but can’t remember<br>
 where it read it.</p>
 <aside class="notes">
-<p>1–2. This is how the three of us describe a large language model to each other (from our planning notes). It is useful: it has read more than any of us. And it is why sources and checking still matter. It knows who and what; it does not reliably know where, or the exact number. The next two slides show what that looks like.</p>
+<p>1–2. This is how the three of us describe a large language model to each other (from our planning notes). It is useful: it has read more than any of us. And it is why sources and checking still matter. It knows who and what; it does not reliably know where, or the exact number. In a saved test of 16 Wikidata identifiers for colonial officials, a chat model with no tools got none right from memory (one was Thoth, the Egyptian deity); with web search and reading the page, 16 of 16. That is why our pipeline retrieves every identifier and checks it (JHU workshop repository, outputs/ground-test/).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1921,52 +1914,16 @@ where it read it.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="jim-recall" class="slide level2 big-numbers" data-label="Checking">
-<h2>Asking a model for database identifiers</h2>
+<section id="jim-counts" class="slide level2 big-numbers" data-label="Projects">
+<h2>Imperial Careers: the Lists read in full</h2>
 <div class="numbers">
-<p><span class="num">0 of 16</span> <span class="lbl">right from memory, with no tools</span></p>
-<p><span class="num">16 of 16</span> <span class="lbl">right with web search, same entries</span></p>
-<p><span class="num">7 of 16</span> <span class="lbl">wrong answers a few thousand<br>
-from the right number</span></p>
+<p><span class="num">85</span> <span class="lbl">volumes, 1867–1966, plus the India Office List</span></p>
+<p><span class="num">46,926</span> <span class="lbl">person records across the two Lists</span></p>
+<p><span class="num">305,164</span> <span class="lbl">dated career events</span></p>
+<p><span class="num">211,581</span> <span class="lbl">events linked to a place in Wikidata</span></p>
 </div>
 <aside class="notes">
-<p>2–3. A saved test from 7 October 2026. Twenty long biographies from the Colonial Office List, with the prompt “Parse these bios and ground the places, schools and people to Wikidata ids where possible.” Wikidata is an open, linked database in which each person or place has a stable identifier. Gemini 3.8 Flash in a chat, with no tools, gave 16 person identifiers, and none was right: six are not people at all (a plant, a patent, an Egyptian deity, an Iranian village, an archive series, a reptile). It wrote the right name and description every time; the numbers were near misses, typical of a number seen near a name and reconstructed. It declined four, correctly. Claude Opus 5.5 with web search reported only identifiers it had read on a page: 16 of 16. Its first guess for George V was Q269, which is Tashkent; it read the page, corrected itself and left the note “Not Q269”. The models, tools and coverage differ, so this is not a model ranking. It is the reason our pipeline retrieves every identifier and checks it. For physicists: a value from memory without its provenance is a measurement without a calibration. Source: the JHU workshop repository, outputs/ground-test/ (gemini-scoring.md, opus-scoring.md).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="jim-thoth" class="slide level2 error-fix" data-label="Checking">
-<h2>Checking one identifier</h2>
-<div class="steps">
-<div class="before">
-<p><span class="icon-x"></span>Before</p>
-<p>Q7326830</p>
-<p>Thoth, the Egyptian deity</p>
-</div>
-<p><span class="arrow"></span></p>
-<div class="checked">
-<p>Checked</p>
-<p>Wikidata search</p>
-<p>then read the item</p>
-</div>
-<p><span class="arrow"></span></p>
-<div class="after">
-<p><span class="icon-ok"></span>After</p>
-<p>Q4120852</p>
-<p>Richard James<br>
-Wilkinson, governor</p>
-</div>
-</div>
-<aside class="notes">
-<p>3–4. One row from that test. The entry is Richard James Wilkinson, C.M.G. (1912), a colonial governor. From memory, the model gave Q7326830, which is Thoth, the Egyptian deity. The fix is not a better guess: search Wikidata, read the item, and check the name, dates and offices against the printed entry. Q4120852 is Richard James Wilkinson, British colonial governor (1867–1941). Our pipeline does this for every identifier, and records why each match was accepted. Source: outputs/ground-test/gemini-scoring.md, entry 8.</p>
+<p>2–3. The Colonial Office List was an annual printed directory of the British colonial service; the India Office List did the same for India. Imperial Careers reads every edition. Counts are from the 4 September 2026 build. OCR (optical character recognition) turned the page images into text; an open model read each biography into dated career events. Person counts are resolved within each List, so their sum includes people who served in both. The SSHA talk in November gave the rounded October figures (about 47,000 people, 305,000 events). [Jim: say how long this project waited, and what made it possible now.] If asked about cost: the India Office biographies (30,496) ran overnight in 8.24 hours on one desktop GPU (Qwen3.6 served by vLLM on an NVIDIA DGX Spark); the same job on a hosted service would be about $22–45, worked from the measured tokens. Producing the data is no longer the limit; the checking is.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1993,29 +1950,7 @@ facing pages</p>
 </div>
 </div>
 <aside class="notes">
-<p>4–5. The Colonial Office List was an annual printed directory of the British colonial service; the India Office List did the same for India. Each biography compresses a whole career into a paragraph of abbreviations, and the same official returns in edition after edition, so one person may be printed forty times. For years this was a deferred project: we knew a computer could read it, and it would have taken weeks of broken code we didn’t have time for. Pages 561–562. Scan digitised by Google, from the Internet Archive.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="jim-counts" class="slide level2 big-numbers" data-label="Projects">
-<h2>Imperial Careers: the Lists read in full</h2>
-<div class="numbers">
-<p><span class="num">85</span> <span class="lbl">volumes, 1867–1966, plus the India Office List</span></p>
-<p><span class="num">46,926</span> <span class="lbl">person records across the two Lists</span></p>
-<p><span class="num">305,164</span> <span class="lbl">dated career events</span></p>
-<p><span class="num">211,581</span> <span class="lbl">events linked to a place in Wikidata</span></p>
-</div>
-<aside class="notes">
-<p>5–6. Counts are from the 4 September 2026 build. OCR (optical character recognition) turned the page images into text; an open model read each biography into dated career events. Person counts are resolved within each List, so their sum includes people who served in both. The SSHA talk in November gave the rounded October figures (about 47,000 people, 305,000 events). [Jim: say how long this project waited, and what made it possible now.] If asked about cost: the India Office biographies (30,496) ran overnight in 8.24 hours on one desktop GPU (Qwen3.6 served by vLLM on an NVIDIA DGX Spark); the same job on a hosted service would be about $22–45, worked from the measured tokens. Producing the data is no longer the limit; the checking is.</p>
+<p>3–4. This is what one of those pages looks like. Each biography compresses a whole career into a paragraph of abbreviations, and the same official returns in edition after edition, so one person may be printed forty times. For years this was a deferred project: we knew a computer could read it, and it would have taken weeks of broken code we didn’t have time for. Pages 561–562. Scan digitised by Google, from the Internet Archive.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2037,7 +1972,7 @@ facing pages</p>
 </video>
 </div>
 <aside class="notes">
-<p>6–7. Say before it plays: “Every recorded move between postings, Colonial Office in blue and India Office in yellow, from the 1820s to the 1960s.” A 56-second video; talk over it or move on early. Each arc joins two recorded postings of one official; arcs connect postings, not observed journeys. This is an earlier export, so its on-screen counts are older than the September build. The file plays from the deck itself (images/jim/combined-mobility.mp4), so it doesn’t need the venue’s network. Original: jimclifford.ca/col_matching/combined_mobility.mp4.</p>
+<p>4–5. Say before it plays: “Every recorded move between postings, Colonial Office in blue and India Office in yellow, from the 1820s to the 1960s.” A 56-second video; talk over it or move on early. Each arc joins two recorded postings of one official; arcs connect postings, not observed journeys. This is an earlier export, so its on-screen counts are older than the September build. The file plays from the deck itself (images/jim/combined-mobility.mp4), so it doesn’t need the venue’s network. Original: jimclifford.ca/col_matching/combined_mobility.mp4.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2050,130 +1985,33 @@ facing pages</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="jim-quinine" class="slide level2 process" data-label="Projects">
-<h2>Tracing quinine needs four sources</h2>
+<section id="jim-ceylon-intro" class="slide level2 process" data-label="Projects">
+<h2>How the Ceylon project is built</h2>
 <div class="route">
 <div class="stop">
-<p>Ceylon’s estates</p>
-<p>Blue Books:<br>
-bark exported</p>
+<p>Foundation</p>
+<p>the Colonial<br>
+Office List</p>
 </div>
 <div class="stop">
-<p>London sales</p>
-<p>British trade tables:<br>
-bark landed</p>
+<p>Every source</p>
+<p>download all that is<br>
+digitised on Ceylon</p>
 </div>
 <div class="stop">
-<p>Stratford works</p>
-<p>Tropical Agriculturist:<br>
-Howards &amp; Sons buy</p>
+<p>Snowball</p>
+<p>text mining for places,<br>
+goods, people and<br>
+organisations</p>
 </div>
 <div class="stop">
-<p>Canada</p>
-<p>Canadian<br>
-trade tables:<br>
-quinine imported</p>
+<p>Blue Books</p>
+<p>key information,<br>
+exports included</p>
 </div>
 </div>
 <aside class="notes">
-<p>7–8. This is what “better” looks like to me: a question no one could ask before, rather than more of the same answer. Cinchona bark, the source of quinine, grown on Ceylon’s estates, sold in London, made into quinine at Howards &amp; Sons’ works in Stratford, east London, and imported into Canada. No single source records this line. It appears only when four are joined: the Ceylon Blue Books (bark exported, by destination), the British trade tables (bark landed from Ceylon), The Tropical Agriculturist (Howards &amp; Sons as “principal buyer”), and the Canadian trade tables (quinine imported; a purchase of “Howard’s quinine” in 1899). They can be joined because each place is tied to the same Wikidata identifier. By 1885 nearly all of London’s bark came from Ceylon; Canada took nine times as much quinine in 1890 as in 1880, for about the same money. Figures are extracted readings, rounded (SSHA 2026 deck, slides 16–18; data in quinine_chain/quinine_chain_data.tsv).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="jim-bark" class="slide level2 visual motion" data-label="Projects">
-<h2>Cinchona bark from Ceylon</h2>
-<style>#jim-bark .vis, #jim-quinine-price .vis { background: none; }</style>
-<div class="vis-row">
-<div class="vis">
-<svg class="chart-svg" viewbox="0 0 800 450" width="800" height="450" role="img" aria-label="Column chart: cinchona bark landed in Britain from Ceylon, 1880 to 1900. 10,179 hundredweight in 1880, rising to 114,932 in 1886, then falling to 7,892 in 1900.">
-<path data-at="560" d="M66.1 392 V368.7 Q66.1 364.7 70.1 364.7 H84.1 Q88.1 364.7 88.1 368.7 V392 Z" style="fill:var(--bar)"></path>
-<text x="77.1" y="428" text-anchor="middle" style="font-size:24px;fill:var(--second)">1880</text>
-<text data-at="560" x="66.1" y="352.7" style="font-size:24px;fill:var(--second)">10,179</text>
-<path data-at="820" d="M100.4 392 V376.0 Q100.4 372.0 104.4 372.0 H118.4 Q122.4 372.0 122.4 376.0 V392 Z" style="fill:var(--bar)"></path>
-<path data-at="1080" d="M134.7 392 V334.7 Q134.7 330.7 138.7 330.7 H152.7 Q156.7 330.7 156.7 334.7 V392 Z" style="fill:var(--bar)"></path>
-<path data-at="1340" d="M169.0 392 V267.7 Q169.0 263.7 173.0 263.7 H187.0 Q191.0 263.7 191.0 267.7 V392 Z" style="fill:var(--bar)"></path>
-<path data-at="1600" d="M203.3 392 V186.8 Q203.3 182.8 207.3 182.8 H221.3 Q225.3 182.8 225.3 186.8 V392 Z" style="fill:var(--bar)"></path>
-<path data-at="1860" d="M237.6 392 V110.9 Q237.6 106.9 241.6 106.9 H255.6 Q259.6 106.9 259.6 110.9 V392 Z" style="fill:var(--bar)"></path>
-<text x="248.6" y="428" text-anchor="middle" style="font-size:24px;fill:var(--second)">1885</text>
-<path data-at="2120" d="M271.9 392 V88.0 Q271.9 84.0 275.9 84.0 H289.9 Q293.9 84.0 293.9 88.0 V392 Z" style="fill:var(--emphasis)"></path>
-<text data-at="2400" x="282.9" y="72.0" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--body)">114,932 cwt</text>
-<path data-at="2380" d="M306.1 392 V113.9 Q306.1 109.9 310.1 109.9 H324.1 Q328.1 109.9 328.1 113.9 V392 Z" style="fill:var(--bar)"></path>
-<path data-at="2640" d="M340.4 392 V115.6 Q340.4 111.6 344.4 111.6 H358.4 Q362.4 111.6 362.4 115.6 V392 Z" style="fill:var(--bar)"></path>
-<path data-at="2900" d="M374.7 392 V179.1 Q374.7 175.1 378.7 175.1 H392.7 Q396.7 175.1 396.7 179.1 V392 Z" style="fill:var(--bar)"></path>
-<path data-at="3160" d="M409.0 392 V201.3 Q409.0 197.3 413.0 197.3 H427.0 Q431.0 197.3 431.0 201.3 V392 Z" style="fill:var(--bar)"></path>
-<text x="420.0" y="428" text-anchor="middle" style="font-size:24px;fill:var(--second)">1890</text>
-<path data-at="3420" d="M443.3 392 V268.6 Q443.3 264.6 447.3 264.6 H461.3 Q465.3 264.6 465.3 268.6 V392 Z" style="fill:var(--bar)"></path>
-<path data-at="3680" d="M477.6 392 V241.6 Q477.6 237.6 481.6 237.6 H495.6 Q499.6 237.6 499.6 241.6 V392 Z" style="fill:var(--bar)"></path>
-<path data-at="3940" d="M511.9 392 V316.0 Q511.9 312.0 515.9 312.0 H529.9 Q533.9 312.0 533.9 316.0 V392 Z" style="fill:var(--bar)"></path>
-<path data-at="4200" d="M546.1 392 V334.2 Q546.1 330.2 550.1 330.2 H564.1 Q568.1 330.2 568.1 334.2 V392 Z" style="fill:var(--bar)"></path>
-<path data-at="4460" d="M580.4 392 V373.8 Q580.4 369.8 584.4 369.8 H598.4 Q602.4 369.8 602.4 373.8 V392 Z" style="fill:var(--bar)"></path>
-<text x="591.4" y="428" text-anchor="middle" style="font-size:24px;fill:var(--second)">1895</text>
-<path data-at="4720" d="M614.7 392 V362.3 Q614.7 358.3 618.7 358.3 H632.7 Q636.7 358.3 636.7 362.3 V392 Z" style="fill:var(--bar)"></path>
-<path data-at="4980" d="M649.0 392 V384.2 Q649.0 380.2 653.0 380.2 H667.0 Q671.0 380.2 671.0 384.2 V392 Z" style="fill:var(--bar)"></path>
-<path data-at="5240" d="M683.3 392 V380.7 Q683.3 376.7 687.3 376.7 H701.3 Q705.3 376.7 705.3 380.7 V392 Z" style="fill:var(--bar)"></path>
-<path data-at="5500" d="M717.6 392 V374.2 Q717.6 370.2 721.6 370.2 H735.6 Q739.6 370.2 739.6 374.2 V392 Z" style="fill:var(--bar)"></path>
-<path data-at="5760" d="M751.9 392 V374.9 Q751.9 370.9 755.9 370.9 H769.9 Q773.9 370.9 773.9 374.9 V392 Z" style="fill:var(--bar)"></path>
-<text x="762.9" y="428" text-anchor="middle" style="font-size:24px;fill:var(--second)">1900</text>
-<path d="M54 393 H780" style="stroke:var(--baseline);stroke-width:2"></path>
-</svg>
-</div>
-<div class="side">
-<p><span class="head">11 times</span></p>
-<p>as much bark<br>
-in 1886<br>
-as in 1880</p>
-<p><span class="gap"></span></p>
-<p>cwt landed<br>
-in Britain,<br>
-by year</p>
-</div>
-</div>
-<aside class="notes">
-<ol start="8" type="1">
-<li>The first link in the chain, measured. Cinchona bark landed in Britain from Ceylon: 10,179 hundredweight in 1880, 114,932 in 1886, then down to under 10,000 by 1895 as the planters switched to tea. (A hundredweight is 112 lb, about 51 kg.) By 1885 nearly all of London’s bark came from Ceylon. Source: the UK Annual Statements of Trade, read by machine and checked against Ceylon’s own Blue Book export figures, which mostly agree (quinine_chain/quinine_chain_data.tsv, column uk_bark_from_ceylon_cwt; built from sri_lanka_history/spine/trade_articles/uk_reread/uk_series.tsv). SSHA 2026 deck, slide 17.</li>
-</ol>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="jim-quinine-price" class="slide level2 visual caption-below motion" data-label="Projects">
-<h2>The price of quinine in Canada</h2>
-<div class="vis">
-<svg class="chart-svg" viewbox="0 0 736 414" width="736" height="414" role="img" aria-label="Line chart, price per unit with 1880 as 100: cinchona bark in London fell to 20 by 1890; quinine imported into Canada fell to 12 by 1890 and stayed near 10.">
-<path d="M40 351 H568" style="stroke:var(--baseline);stroke-width:2"></path>
-<text x="40.0" y="386" text-anchor="middle" style="font-size:24px;fill:var(--second)">1880</text>
-<text x="170.0" y="386" text-anchor="middle" style="font-size:24px;fill:var(--second)">1885</text>
-<text x="300.0" y="386" text-anchor="middle" style="font-size:24px;fill:var(--second)">1890</text>
-<text x="430.0" y="386" text-anchor="middle" style="font-size:24px;fill:var(--second)">1895</text>
-<text x="560.0" y="386" text-anchor="middle" style="font-size:24px;fill:var(--second)">1900</text>
-<path class="draw" pathlength="1" data-at="800" d="M40.0 80.0 L66.0 85.7 L92.0 108.1 L118.0 136.2 L144.0 189.9 M196.0 243.9 L222.0 261.7 L248.0 276.6 L274.0 286.3 L300.0 295.5 L326.0 307.3 L352.0 308.4 L378.0 314.1 L404.0 316.8 L430.0 317.6 L456.0 312.5 L482.0 289.2 L508.0 312.5 L534.0 311.9 L560.0 305.2" style="fill:none;stroke:var(--bar);stroke-width:4;stroke-linejoin:round;stroke-linecap:round"></path>
-<path class="draw" pathlength="1" data-at="2800" d="M40.0 80.0 L66.0 102.1 L92.0 176.9 L118.0 176.1 L144.0 203.4 L170.0 251.4 L196.0 274.9 L222.0 293.0 L248.0 302.5 L274.0 316.2 L300.0 317.9 L326.0 322.2 L352.0 326.8 L378.0 328.4 L404.0 326.2 M456.0 321.6 L482.0 330.8 L508.0 328.1 L534.0 324.1" style="fill:none;stroke:var(--emphasis);stroke-width:5;stroke-linejoin:round;stroke-linecap:round"></path>
-<circle cx="40.0" cy="80.0" r="6" style="fill:var(--body)"></circle>
-<text x="34.0" y="60.0" style="font-size:24px;fill:var(--second)">1880 price = 100</text>
-<text data-at="2300" x="576.0" y="301.2" style="font-size:24px;fill:var(--second)">Bark, London</text>
-<text data-at="4300" x="550.0" y="350.1" style="font-size:24px;font-weight:700;fill:var(--emphasis)">Quinine, Canada</text>
-</svg>
-</div>
-<p><span class="second">By 1890, quinine cost an eighth of its 1880 price.</span></p>
-<aside class="notes">
-<p>8–9. The other end of the chain. Price per unit, with 1880 as 100: the declared value of bark landed in London (grey) and the import value per ounce of quinine entering Canada (blue). Quinine fell from $2.86 an ounce in 1880 to $0.34 in 1890. Canada imported 11,296 ounces in 1880 and 98,892 in 1890, almost nine times as much, for about the same money (about $32,000 and $34,000). Gaps are years with no figure (bark 1885; Canada 1895 and 1900). Say it plainly: the Canadian figures are plain sums of machine-extracted rows from the Trade and Navigation returns and have not yet been checked against the pages; the British bark series agrees with Ceylon’s own export figures. That is the honest status of a chart like this. Source: quinine_chain/quinine_chain_data.tsv (built by build_quinine_chain_chart.py from uk_trade_db). SSHA 2026 deck, slide 18.</p>
+<p>5–6. The second project starts from the first. The Colonial Office List gives the foundation: the officials, their posts and dates. From there, download every digitised source on the history of Ceylon. Then mine the text by snowballing: start from the names we already know, find them in the new texts, collect the places, commodities, people and organisations named alongside them, and search again with those. Finally, the Ceylon Blue Books, the colony’s annual statistical returns: extract the key information, including exports by commodity and destination. The next slides show what came out: the trade, one journal’s network, and two days of text mining. [Jim: add the size of the downloaded corpus if you want a number here.]</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2195,7 +2033,7 @@ by year</p>
 </video>
 </div>
 <aside class="notes">
-<p>9–10. Say before it plays: “Ceylon’s trade with every partner, 1913 to 1928: tea, rubber and coconut going out, rice coming in. Each dot is about a million rupees a year.” A 49-second video. The figures are the Ceylon Blue Books’ article-by-country ledgers, read by machine. Only the years whose extracted total is within about 15% of the total printed in the Blue Book’s own Statistical View are shown (1913, 1915 and 1917–1928); 1907–1912, 1914 and 1916 are left out because the reader lost tea or most imports in those volumes. About 97% of value is mapped. A country is one point (the United States is drawn in Kansas), so this shows who traded with Ceylon, not the sea routes. America’s rubber came from Ceylon; Ceylon’s rice came from Burma. Source: ceylon/trade_video/build_ceylon_trade_video.py. SSHA 2026 deck, slide 19.</p>
+<p>6–7. Say before it plays: “Ceylon’s trade with every partner, 1913 to 1928: tea, rubber and coconut going out, rice coming in. Each dot is about a million rupees a year.” A 49-second video. The figures are the Ceylon Blue Books’ article-by-country ledgers, read by machine. Only the years whose extracted total is within about 15% of the total printed in the Blue Book’s own Statistical View are shown (1913, 1915 and 1917–1928); 1907–1912, 1914 and 1916 are left out because the reader lost tea or most imports in those volumes. About 97% of value is mapped. A country is one point (the United States is drawn in Kansas), so this shows who traded with Ceylon, not the sea routes. America’s rubber came from Ceylon; Ceylon’s rice came from Burma. Source: ceylon/trade_video/build_ceylon_trade_video.py. SSHA 2026 deck, slide 19.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2218,7 +2056,7 @@ by year</p>
 </video>
 </div>
 <aside class="notes">
-<p>10–11. The same sources read a different way. A 24-second animation from the SSHA deck: the network builds year by year, 1881 to 1944; let it run. The Tropical Agriculturist was a Colombo monthly, 1881 to the 1940s: we OCR’d 253 volumes, 63,680 pages, split into about 53,500 articles. Henry Trimen ran the botanic gardens at Peradeniya; Daniel Morris was at Kew and in the West Indies. Each grey dot is an article naming one of them; the lines run to the people, commodities and places those articles also name. About 1,250 articles: a source for ecological imperialism and for the people involved in it, well beyond the trade statistics. Status: built from an earlier entity-extraction run over the journal’s index, not checked article by article. Source: Ceylon graph, journal index; SSHA 2026 deck, slide 22.</p>
+<p>7–8. The same sources read a different way. A 24-second animation from the SSHA deck: the network builds year by year, 1881 to 1944; let it run. The Tropical Agriculturist was a Colombo monthly, 1881 to the 1940s: we OCR’d 253 volumes, 63,680 pages, split into about 53,500 articles. Henry Trimen ran the botanic gardens at Peradeniya; Daniel Morris was at Kew and in the West Indies. Each grey dot is an article naming one of them; the lines run to the people, commodities and places those articles also name. About 1,250 articles: a source for ecological imperialism and for the people involved in it, well beyond the trade statistics. Status: built from an earlier entity-extraction run over the journal’s index, not checked article by article. Source: Ceylon graph, journal index; SSHA 2026 deck, slide 22.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2237,7 +2075,7 @@ by year</p>
 <p><img data-src="images/jim/ceylon-institutions-graph.webp" alt="Network of Ceylon's institutions grouped by place: each dot a person named under a society, firm, court, paper or office, orange for Ceylonese and blue for British or European; lines join the same person in two institutions"></p>
 </div>
 <aside class="notes">
-<ol start="11" type="1">
+<ol start="8" type="1">
 <li>Two days of text mining, 18 and 19 November 2026, drawn as a graph. Each dot is a person named under an institution (a society, firm, court, newspaper or office), grouped by place; orange is Ceylonese, blue is British or European. A line is the same person under two institutions, about 380 so far. Colombo alone: about 730 people in 195 bodies. The Low-Country Products Association: 43 officers, all but one Ceylonese. The cacao dealers in Kandy: 45 names. The planting districts in 1890 and 1920, and the botanic gardens. Status: these people are not yet merged across sources or tied to identifiers; that is the next step, and then we meet the roughly 1,150 Ceylonese already in Wikidata. For this room: it is a first pass, drawn so we can see where to check. SSHA 2026 deck, slide 25.</li>
 </ol>
 <style type="text/css">
@@ -2261,7 +2099,7 @@ by year</p>
 <p><span class="num">430,000</span> <span class="lbl">ship entries from Lloyd’s Register, rounded</span></p>
 </div>
 <aside class="notes">
-<p>11–12. Ceylon was the pilot. Open Empire (jimclifford.ca/spark-drive-archive, CC0) takes the same methods to global questions. Four pieces, each built to be reused. (1) A vocabulary of commodities: 9 sectors, 44 groups, 185 substance groups, 2,599 concepts, published as linked open data (SKOS) and tied to Wikidata where a match fits. (2) The National Archives’ CUST 4 import ledgers, Britain’s imports by country and commodity: 286,634 ledger lines from 125 parts so far, read from page images by Gemini (the slide after the map shows how well). (3) A gazetteer of 3,682 ports named in seven sources, 2,946 with a known position, linked to Wikidata. (4) Ship entries read by machine from 31 annual volumes of Lloyd’s Register and the shipowners’ register, 1830 to 1900: 429,325 rows (394,216 from the 1830–1900 volumes, 35,109 from 1889–90), not yet checked or de-duplicated; the same ship appears in many years. These are the lists we mine sources like The Tropical Agriculturist with: commodity names, ports and ships are how a planter’s letter or a shipping column joins the trade figures. Counts from the published site (version 7.1, 7 December 2026); the local build is a little ahead (about 3,900 ports). [Jim: check the “LOD for all ships” wording; the ship rows are extracted tables, not yet published as linked data.]</p>
+<p>8–9. Ceylon was the pilot. Open Empire (jimclifford.ca/spark-drive-archive, CC0) takes the same methods to global questions. Four pieces, each built to be reused. (1) A vocabulary of commodities: 9 sectors, 44 groups, 185 substance groups, 2,599 concepts, published as linked open data (SKOS) and tied to Wikidata where a match fits. (2) The National Archives’ CUST 4 import ledgers, Britain’s imports by country and commodity: 286,634 ledger lines from 125 parts so far, read from page images by Gemini (the slide after the map shows how well). (3) A gazetteer of 3,682 ports named in seven sources, 2,946 with a known position, linked to Wikidata. (4) Ship entries read by machine from 31 annual volumes of Lloyd’s Register and the shipowners’ register, 1830 to 1900: 429,325 rows (394,216 from the 1830–1900 volumes, 35,109 from 1889–90), not yet checked or de-duplicated; the same ship appears in many years. These are the lists we mine sources like The Tropical Agriculturist with: commodity names, ports and ships are how a planter’s letter or a shipping column joins the trade figures. Counts from the published site (version 7.1, 7 December 2026); the local build is a little ahead (about 3,900 ports). [Jim: check the “LOD for all ships” wording; the ship rows are extracted tables, not yet published as linked data.]</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2443,9 +2281,7 @@ December</p>
 </div>
 </div>
 <aside class="notes">
-<ol start="12" type="1">
-<li>How the scale changed, on one source. CUST 4 is the National Archives’ ledgers of Britain’s imports, country by country, every year from 1809 to 1899 (1813 does not survive). Top row: what paid research assistants transcribed by hand: the lines for British North America only, 43 years from 1809 to 1852, 9,765 rows. Middle row: what Gemini has read from the page images since early December, every origin and every line, 30 complete years spread across the whole century; one mark per year read in full. The marks deliberately have no height: this slide is about which years we have, not how much was traded, so nothing on it should be read as trade rising or falling. Four more years are only partly read so far (1841, 1847, 1867, 1887: some of their image files are not yet transcribed, so whole countries are missing), and they are drawn as not yet done. About 295,000 lines in the current build, partial years included (286,634 on the published site). Dashed outlines: the other 60 surviving years, the four partial ones included (90 survive; 1813 does not), which we expect to have read by the end of December 2026, so the whole century, every year. Say it as a plan, not a result. Bottom: linking down to ports is where the work is now. 1899 is the first year joined to the ports a shipping guide names; the next slide shows it for wheat. The other years use different headings and need their own crosswalk. Sources: spark-drive-archive, human_trade/layer1_human (series KEW_CUST 4) and layer2_llm/cust4/CUST4_INGEST_REPORT.md.</li>
-</ol>
+<p>9–10. How the scale changed, on one source. CUST 4 is the National Archives’ ledgers of Britain’s imports, country by country, every year from 1809 to 1899 (1813 does not survive). Top row: what paid research assistants transcribed by hand: the lines for British North America only, 43 years from 1809 to 1852, 9,765 rows. Middle row: what Gemini has read from the page images since early December, every origin and every line, 30 complete years spread across the whole century; one mark per year read in full. The marks deliberately have no height: this slide is about which years we have, not how much was traded, so nothing on it should be read as trade rising or falling. Four more years are only partly read so far (1841, 1847, 1867, 1887: some of their image files are not yet transcribed, so whole countries are missing), and they are drawn as not yet done. About 295,000 lines in the current build, partial years included (286,634 on the published site). Dashed outlines: the other 60 surviving years, the four partial ones included (90 survive; 1813 does not), which we expect to have read by the end of December 2026, so the whole century, every year. Say it as a plan, not a result. Bottom: linking down to ports is where the work is now. 1899 is the first year joined to the ports a shipping guide names; the next slide shows it for wheat. The other years use different headings and need their own crosswalk. Sources: spark-drive-archive, human_trade/layer1_human (series KEW_CUST 4) and layer2_llm/cust4/CUST4_INGEST_REPORT.md.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2481,7 +2317,7 @@ or other grain</p>
 </div>
 </div>
 <aside class="notes">
-<p>12–13. Two of those pieces joined on a map. The 1899 customs ledger (CUST 4) says where Britain’s wheat came from, country by country, with a declared value: £22.3 million from 26 origins. It never names a port. The nine origins drawn each sent 1% or more, together 97% of the value; the line’s width grows with the value (square-root scale). The Atlantic ports of the United States sent £9.7 million, 44%; Argentina £3.6 million; Canada’s Atlantic ports £1.8 million. Then each origin fans out to its ports. These come from a different book: Urquhart’s Dues and Charges on Shipping (1910), which lists the goods each port exports. Because both sources use the one commodity vocabulary and the one port gazetteer, the join is a lookup. A filled dot is a port whose list names wheat (29 drawn); a hollow dot names other goods of the same group: grain, breadstuffs, flour, maize or another cereal (49 drawn). Say the limit plainly: this is evidence of capacity, not a record of shipment. The guide was printed eleven years after the ledger and gives no quantities, so the map narrows “which ports?” to the ports that handled grain; it does not show that a given port sent Britain’s wheat in 1899. Each station sits at the mean position of its ports, and the lines are not sea routes. 81 ports are listed for these nine origins; 78 have a printed position and are drawn. For this room: Saskatchewan’s wheat left by Montreal and Quebec, and the ledger records it as “Canada: Ports on the Atlantic”. Source: spark-drive-archive, layer2_llm/urquhart_1910/cust4_1899_flows.tsv and cust4_1899_supplying_ports.tsv (CUST4_1899_PORTS_REPORT.md); drawn by scripts/build_trade_ports_map.py.</p>
+<p>10–11. Two of those pieces joined on a map. The 1899 customs ledger (CUST 4) says where Britain’s wheat came from, country by country, with a declared value: £22.3 million from 26 origins. It never names a port. The nine origins drawn each sent 1% or more, together 97% of the value; the line’s width grows with the value (square-root scale). The Atlantic ports of the United States sent £9.7 million, 44%; Argentina £3.6 million; Canada’s Atlantic ports £1.8 million. Then each origin fans out to its ports. These come from a different book: Urquhart’s Dues and Charges on Shipping (1910), which lists the goods each port exports. Because both sources use the one commodity vocabulary and the one port gazetteer, the join is a lookup. A filled dot is a port whose list names wheat (29 drawn); a hollow dot names other goods of the same group: grain, breadstuffs, flour, maize or another cereal (49 drawn). Say the limit plainly: this is evidence of capacity, not a record of shipment. The guide was printed eleven years after the ledger and gives no quantities, so the map narrows “which ports?” to the ports that handled grain; it does not show that a given port sent Britain’s wheat in 1899. Each station sits at the mean position of its ports, and the lines are not sea routes. 81 ports are listed for these nine origins; 78 have a printed position and are drawn. For this room: Saskatchewan’s wheat left by Montreal and Quebec, and the ledger records it as “Canada: Ports on the Atlantic”. Source: spark-drive-archive, layer2_llm/urquhart_1910/cust4_1899_flows.tsv and cust4_1899_supplying_ports.tsv (CUST4_1899_PORTS_REPORT.md); drawn by scripts/build_trade_ports_map.py.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2494,7 +2330,7 @@ or other grain</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="jim-cust4" class="slide level2 chart" data-label="Projects">
+<section id="jim-cust4" class="slide level2 chart" data-label="Checking">
 <h2>Machine and hand reading compared</h2>
 <div class="vis-row">
 <div class="bars">
@@ -2509,7 +2345,7 @@ share misread</p>
 </div>
 </div>
 <aside class="notes">
-<p>13–14. This is the test this room will ask for. The same 4,104 figures from the CUST 4 ledgers (British North America, 1809–1852), read twice: once by paid research assistants, by hand; once by Gemini from the page images. 94.8% were read alike. Where they differed, the disagreement was decided by evidence neither reader produced: the ledger’s own sums on the line, or the official duty rate per unit. Gemini misread 17 figures (0.41%, 95% interval 0.26–0.66%); the hand transcription misread 24 (0.58%, 0.39–0.87%). The difference is not significant: the machine’s error rate is at most 1.31 times the hand’s (95%). Caveat to say out loud: 154 disagreements (3.75%) no check can decide yet; counted against each reader in turn, the rates are 4.2% and 4.3%. Every disagreement is listed for checking on the page image. So “about 99% accurate” is fair for the decided cases (99.6% not found misread), with that caveat. Source: spark-drive-archive, layer2_llm/cust4/CUST4_TWO_READINGS_REPORT.md.</p>
+<p>11–12. This is the test this room will ask for. The same 4,104 figures from the CUST 4 ledgers (British North America, 1809–1852), read twice: once by paid research assistants, by hand; once by Gemini from the page images. 94.8% were read alike. Where they differed, the disagreement was decided by evidence neither reader produced: the ledger’s own sums on the line, or the official duty rate per unit. Gemini misread 17 figures (0.41%, 95% interval 0.26–0.66%); the hand transcription misread 24 (0.58%, 0.39–0.87%). The difference is not significant: the machine’s error rate is at most 1.31 times the hand’s (95%). Caveat to say out loud: 154 disagreements (3.75%) no check can decide yet; counted against each reader in turn, the rates are 4.2% and 4.3%. Every disagreement is listed for checking on the page image. So “about 99% accurate” is fair for the decided cases (99.6% not found misread), with that caveat. Source: spark-drive-archive, layer2_llm/cust4/CUST4_TWO_READINGS_REPORT.md.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2546,7 +2382,7 @@ share misread</p>
 </ul>
 </div>
 <aside class="notes">
-<p>14–15. The fork from the start, with what I’d now put on the “better” side. None of these is new to experimental science: provenance, sampling, calibration, who made the call, reproducibility. What is new is that history needs them now, because the writing no longer costs anything. Imperial Careers tries to sit on this side: every merge of two records keeps its reason; person links cover 1,066 of 27,526 Colonial Office people (3.9%), and we say so; when the atlas put an official in the wrong Victoria, the fix went back into the pipeline and the affected records were rebuilt and checked.</p>
+<p>12–13. The fork from the start, with what I’d now put on the “better” side. None of these is new to experimental science: provenance, sampling, calibration, who made the call, reproducibility. What is new is that history needs them now, because the writing no longer costs anything. Imperial Careers tries to sit on this side: every merge of two records keeps its reason; person links cover 1,066 of 27,526 Colonial Office people (3.9%), and we say so; when the atlas put an official in the wrong Victoria, the fix went back into the pipeline and the affected records were rebuilt and checked.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2565,7 +2401,7 @@ share misread</p>
 reward the checking,<br>
 when the writing is free?</p>
 <aside class="notes">
-<p>15–16. The question I haven’t settled as an editor, and I’d like to hear how your fields handle it. Referees still read every page and check every source, and that time has not got cheaper. Then go to questions.</p>
+<p>13–14. The question I haven’t settled as an editor, and I’d like to hear how your fields handle it. Referees still read every page and check every source, and that time has not got cheaper. Then go to questions.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2604,7 +2440,7 @@ when the writing is free?</p>
 <p>jimclifford.ca/cls_presentation</p>
 </div>
 <aside class="notes">
-<ol start="16" type="1">
+<ol start="14" type="1">
 <li>Take questions. Jacob should supply his own link (the style-guide demo used EarlyModernNER as a placeholder).</li>
 </ol>
 <style type="text/css">

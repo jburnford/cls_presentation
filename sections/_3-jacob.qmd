@@ -161,35 +161,37 @@ tested
 Everything runs on open models.
 :::
 
-## Off-the-shelf taggers fell short {#jacob-ner .chart label="Method"}
+## Off-the-shelf NER fell short {#jacob-ner .chart label="Method"}
 
 ::: {.vis-row}
 ::: {.bars}
-[EarlyModernNER]{.name .key} [0.775]{.bar .key style="--v:1"}
+[EarlyModernNER]{.name .key} [0.823]{.bar .key style="--v:1"}
 
-[Gemini 3 Pro]{.name} [0.665]{.bar style="--v:.858"}
+[Gemini 3 Pro]{.name} [0.705]{.bar style="--v:.857"}
 
-[Qwen3-4B, untrained]{.name} [0.490]{.bar style="--v:.632"}
+[gemma2-9B]{.name} [0.633]{.bar style="--v:.769"}
 
-[GLiNER]{.name} [0.405]{.bar style="--v:.523"}
+[MacBERTh]{.name} [0.600]{.bar style="--v:.729"}
 
-[spaCy]{.name} [0.198]{.bar style="--v:.255"}
-
-[hmBERT]{.name} [0.156]{.bar style="--v:.201"}
+[Qwen3-4B, untrained]{.name} [0.539]{.bar style="--v:.655"}
 :::
 ::: {.side}
-[0.775]{.num}
+[0.823]{.num}
 
-strict F1 for the tagger I trained, best of 15 models tested
+partial F1 for EarlyModernNER, the name tagger (NER) I trained
 :::
 :::
 
 ::: notes
-4–5. Source: thesis chapter 2. Strict F1 on a hand-annotated gold standard of 100 pages of olmOCR-2 output, four entity types (place, person, commodity, organisation). Strict means a boundary error counts as a miss. Six of the 15 models shown.
+4–5. NER is named entity recognition: tagging the names of people, places, goods and organisations. Source: thesis chapter 2. I tested 15 existing models against a hand-annotated gold standard of 100 pages of olmOCR-2 output.
 
-EarlyModernNER is Qwen3-4B fine-tuned with LoRA: one specialist per entity type, about 27,000 hand-reviewed training entities. It runs on 6.5 GB of GPU memory, faster than Gemini (26.7 vs 34.4 seconds a document) and with no API fee.
+Partial F1 uses the same formula as F1 but forgives boundary errors: if the gold standard tags "Mr. John Smith" and the model tags "John Smith", it counts as a match. Strict F1, which counts that as a miss, is lower for every model: EarlyModernNER 0.775, Gemini 0.665.
 
-I tuned for precision over recall: a false name creates a false pattern; a missed one only loses data. Honest limit: its recall is still below Gemini's.
+The chart shows the five models whose partial F1 the thesis states exactly. Gemini 3 Pro was the best existing model but cost $8.88 per 100 documents; gemma2-9B was the best free one but too large for most computers; MacBERTh is the only one trained on documents from the period. The standard tool, spaCy, scored 0.198 strict F1.
+
+EarlyModernNER is Qwen3-4B, the bottom bar, fine-tuned with LoRA: one specialist per entity type, about 27,000 hand-reviewed training entities. It runs on 6.5 GB of GPU memory, faster than Gemini (26.7 vs 34.4 seconds a document), with no API fee.
+
+I tuned for precision over recall (partial precision 0.885): a false name creates a false pattern, while a missed one only loses data. Honest limit: its recall is still below Gemini's (partial recall 0.767 vs 0.816).
 :::
 
 ## How I modelled the graph {#jacob-schema .visual label="Method"}

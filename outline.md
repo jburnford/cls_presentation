@@ -62,7 +62,7 @@ Rebuilt 7 December 2026 in Jessica's style, from a plan Jacob agreed. Story: a r
 13. **Statement:** People who already code could build these systems far better than I did.
 14. **Statement:** Faster search gives us more time for what we do with the results. Hand to Jim.
 
-## 4. Jim: closing (about 16 min, 20 slides)
+## 4. Jim: closing (about 16.5 min, 21 slides)
 
 Rebuilt in the new look on 8 December 2026, drawing on the SSHA 2026 deck (jimclifford.ca/ssha-2026). Restructured 11 December 2026: the divider now carries Jessica's "migrated" quotation; the identifier test (recall, Thoth) and the three quinine slides were cut (the quinine chain now lives in section 1's SQL and knowledge-graph slides); the Colonial Office List page follows the counts; a Ceylon project introduction was added. Later the same day the wheat map and "Machine and hand reading compared" were replaced by three slides from the "One biscuit, six continents" demo (Peek Frean's Chocolate Table, 1899). Labels: Judgement · Projects · Checking · Standards. Cut candidates if short of time: 9, 12. Rebuilt again 11 December 2026 from the Open Empire brief (spark-drive-archive reviews/2026-12-11/cls_slides_open_empire_brief.md): the biscuit map became three map slides (country, port, region), the cocoa-fix slide was cut, so the divider route drops "Checking".
 
@@ -76,16 +76,17 @@ Rebuilt in the new look on 8 December 2026, drawing on the SSHA 2026 deck (jimcl
 8. **Two botanists in The Tropical Agriculturist** (full-screen A video, 24 s). images/jim/ta-two-botanists.mp4 and .webm (SSHA slide 22).
 9. **Two days of text mining, drawn as a graph** (full-screen A image). Ceylon institutions by place (SSHA slide 25).
 10. **Eight minutes from question to source** (visual, animated): the 30 November 2026 exchange from the session log. 15:13 Jim's question (quoted); 15:14 Claude's two progress messages (Mono); 15:21 "The source was strongest for rubber, the other lowland crop. So I widened the paper to coconut and rubber plantations." Jim wrote the abstract himself.
-11. **I can't search a million pages in five minutes to find a key source. Claude can.** (statement, Jim's words, 11 December 2026).
-12. **The same methods, for world trade** (big numbers). 2,617 commodity concepts; 356,177 CUST 4 ledger lines, 34 years, 1809–1899; 3,682 ports; 103,255 pages of period sources read so far. Corpus and gazetteer detail in the notes.
-13. **A century of customs ledgers** (visual, animated). By hand 43 years; by machine 30 complete years; the other 60 dashed as planned by the end of December; linked to ports: 1899.
-14. **What the ledger says: countries** (visual, animated map). The six biscuit ingredients as country dots sized by value, one colour per ingredient, Europe enlarged. "£74 million, six ingredients, 1899: every figure is a country."
-15. **Which ports ship it: Urquhart, 1910** (visual, animated map). Country dots become rings; Urquhart's exporting ports appear inside them; Portugal marked "?": no cocoa port. "Urquhart names an exporting port for 94% of the value."
-16. **Where it grew: the period texts** (visual, animated map). Minneapolis flour, Argentine wheat, US lard, Trinidad cocoa, Danish butter, German beet sugar; a line from São Tomé to Lisbon. "35% of the raw cocoa was entered from countries that grow none."
-17. **Portuguese cocoa grew on São Tomé** (source beside its record). The ledger line beside Nevinson (1906), with a chain strip: Ledger: Portugal → Urquhart: no cocoa port → van Hall: São Tomé → Nevinson: the owners.
-18. **More history, or better history?** (fork returned).
-19. **How should a journal reward the checking, when the writing is free?** (statement).
-20. **Questions** (closing). Jacob's link: AI and Collaboration (activehistory.ca/blog/series/ai-and-collaboration).
+11. **Crown claims moved north after 1910** (three visuals side by side, animated). Ceylon by district, shaded by share of Waste Lands notices: 1899–1909 Matara 44%, Hambantota 17% · 1910–1919 Kurunegala 42%, Hambantota 19% · 1920–1929 Kurunegala 38%, Ratnapura 18%. From ceylon/inwood_2027/gazette_land/wlo_dist.tsv (11 December 2026 run; OCR pattern matches, trends not totals).
+12. **I can't search a million pages in five minutes to find a key source. Claude can.** (statement, Jim's words, 11 December 2026).
+13. **The same methods, for world trade** (big numbers). 2,617 commodity concepts; 356,177 CUST 4 ledger lines, 34 years, 1809–1899; 3,682 ports; 103,255 pages of period sources read so far. Corpus and gazetteer detail in the notes.
+14. **A century of customs ledgers** (visual, animated). By hand 43 years; by machine 30 complete years; the other 60 dashed as planned by the end of December; linked to ports: 1899.
+15. **What the ledger says: countries** (visual, animated map). The six biscuit ingredients as country dots sized by value, one colour per ingredient, Europe enlarged. "£74 million, six ingredients, 1899: every figure is a country."
+16. **Which ports ship it: Urquhart, 1910** (visual, animated map). Country dots become rings; Urquhart's exporting ports appear inside them; Portugal marked "?": no cocoa port. "Urquhart names an exporting port for 94% of the value."
+17. **Where it grew: the period texts** (visual, animated map). Minneapolis flour, Argentine wheat, US lard, Trinidad cocoa, Danish butter, German beet sugar; a line from São Tomé to Lisbon. "35% of the raw cocoa was entered from countries that grow none."
+18. **Portuguese cocoa grew on São Tomé** (source beside its record). The ledger line beside Nevinson (1906), with a chain strip: Ledger: Portugal → Urquhart: no cocoa port → van Hall: São Tomé → Nevinson: the owners.
+19. **More history, or better history?** (fork returned).
+20. **How should a journal reward the checking, when the writing is free?** (statement).
+21. **Questions** (closing). Jacob's link: AI and Collaboration (activehistory.ca/blog/series/ai-and-collaboration).
 
 ## Open questions
 
